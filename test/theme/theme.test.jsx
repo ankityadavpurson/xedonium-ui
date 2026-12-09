@@ -257,6 +257,37 @@ describe('useAppTheme', () => {
 			expect(document.startViewTransition).not.toHaveBeenCalled()
 			expect(result.current.activeTheme).toBe('dark')
 		})
+
+		it('skips the view transition while the document is hidden', () => {
+			mockMedia(false)
+			Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+			document.startViewTransition = vi.fn()
+			const { result } = renderHook(() => useAppTheme({ storageKey: 'k' }))
+			act(() => result.current.toggleTheme())
+			expect(document.startViewTransition).not.toHaveBeenCalled()
+			expect(result.current.activeTheme).toBe('dark')
+			expect(document.documentElement).not.toHaveAttribute('data-theme-switching')
+			delete document.hidden
+		})
+
+		it('still switches, without an unhandled rejection, when the browser aborts the transition', async () => {
+			mockMedia(false)
+			const aborted = () =>
+				Promise.reject(new Error('Transition was aborted because of invalid state (Document hidden)'))
+			const unhandled = vi.fn()
+			globalThis.process.on('unhandledRejection', unhandled)
+			document.startViewTransition = vi.fn(update => {
+				update()
+				return { finished: aborted(), ready: aborted(), updateCallbackDone: aborted() }
+			})
+			const { result } = renderHook(() => useAppTheme({ storageKey: 'k' }))
+			act(() => result.current.toggleTheme())
+			await act(async () => new Promise(resolve => setTimeout(resolve)))
+			globalThis.process.off('unhandledRejection', unhandled)
+			expect(unhandled).not.toHaveBeenCalled()
+			expect(result.current.activeTheme).toBe('dark')
+			expect(document.documentElement).not.toHaveAttribute('data-theme-switching')
+		})
 	})
 
 	it('toggles from a dark system theme to light', () => {
@@ -279,9 +310,18 @@ describe('useAppTheme', () => {
 		expect(result.current.activeTheme).toBe('dark')
 	})
 
+	it('leaves the favicon alone by default, like ThemeProvider', () => {
+		mockMedia(false)
+		document.head.innerHTML = '<link rel="icon" href="/x.ico">'
+		renderHook(() => useAppTheme())
+		expect(document.getElementById('app-favicon')).toBeNull()
+		expect(document.head.querySelectorAll('link')).toHaveLength(1)
+		expect(document.head.querySelector('link').getAttribute('href')).toBe('/x.ico')
+	})
+
 	it('creates and updates the favicon link', () => {
 		mockMedia(false)
-		const { result } = renderHook(() => useAppTheme({ faviconTitle: 'T' }))
+		const { result } = renderHook(() => useAppTheme({ favicon: true, faviconTitle: 'T' }))
 		const link = document.getElementById('app-favicon')
 		expect(link).not.toBeNull()
 		expect(link.getAttribute('type')).toBe('image/svg+xml')
@@ -290,12 +330,24 @@ describe('useAppTheme', () => {
 		expect(document.getElementById('app-favicon').getAttribute('href')).not.toBe(before)
 	})
 
-	it('reuses an existing icon link', () => {
+	it('reuses an app-favicon link', () => {
 		mockMedia(false)
-		document.head.innerHTML = '<link rel="icon" href="/x.ico">'
-		renderHook(() => useAppTheme())
+		document.head.innerHTML = '<link id="app-favicon" rel="icon" href="/x.ico">'
+		renderHook(() => useAppTheme({ favicon: true }))
 		expect(document.head.querySelectorAll('link')).toHaveLength(1)
 		expect(document.head.querySelector('link').getAttribute('href')).toContain('data:image/svg+xml')
+	})
+
+	it("never rewrites the app's own icon links, and adds its link after them", () => {
+		mockMedia(false)
+		document.head.innerHTML = '<link rel="icon" href="/x.ico"><link rel="apple-touch-icon" href="/t.png">'
+		renderHook(() => useAppTheme({ favicon: true }))
+		const links = document.head.querySelectorAll('link')
+		expect(links).toHaveLength(3)
+		expect(links[0].getAttribute('href')).toBe('/x.ico')
+		expect(links[1].getAttribute('href')).toBe('/t.png')
+		expect(links[2].id).toBe('app-favicon')
+		expect(links[2].getAttribute('href')).toContain('data:image/svg+xml')
 	})
 })
 

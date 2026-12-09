@@ -8,7 +8,7 @@ export interface ThemeProviderProps {
 	children?: ReactNode
 	/** localStorage key that remembers the user's choice. */
 	storageKey?: string
-	/** Also set the fan favicon for the active theme. */
+	/** Also set the fan favicon for the active theme, on `<link id="app-favicon">` (added when missing). */
 	favicon?: boolean
 	faviconTitle?: string
 	/** Offer a third `system` mode that follows the device theme, and make it the default. */

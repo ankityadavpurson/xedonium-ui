@@ -292,7 +292,7 @@ export const theme = [
 					'favicon',
 					'boolean',
 					'false',
-					'Set the fan favicon for the active theme (adds a <link rel="icon"> if the page has none).',
+					'Set the fan favicon for the active theme on `<link id="app-favicon">`, adding it if the page has none. Other icon links are left alone.',
 				],
 				['faviconTitle', 'string', "''", 'Title embedded in the favicon SVG.'],
 				[
@@ -352,12 +352,17 @@ createRoot(document.getElementById('root')).render(
 		summary: 'The hook behind ThemeProvider, without a context.',
 		name: 'useAppTheme',
 		signature:
-			'const { activeTheme, themeMode, setThemeMode, toggleTheme } = useAppTheme({ storageKey, favicon = true, faviconTitle, allowSystem, defaultTheme })',
-		md: 'The hook behind `ThemeProvider`. Use it directly when you want the same behavior without a context provider, for example in a single top-level component. Note that `favicon` defaults to `true` here (it is `false` on `ThemeProvider`).',
+			'const { activeTheme, themeMode, setThemeMode, toggleTheme } = useAppTheme({ storageKey, favicon, faviconTitle, allowSystem, defaultTheme })',
+		md: 'The hook behind `ThemeProvider`. Use it directly when you want the same behavior without a context provider, for example in a single top-level component. It takes the same options with the same defaults.',
 		api: {
 			Parameters: [
 				['storageKey', 'string', "'xedonium-theme-override'", "Where the user's choice is stored."],
-				['favicon', 'boolean', 'true', 'Set the fan favicon for the active theme.'],
+				[
+					'favicon',
+					'boolean',
+					'false',
+					'Set the fan favicon for the active theme on `<link id="app-favicon">`, adding it if the page has none. Other icon links are left alone.',
+				],
 				['faviconTitle', 'string', "''", 'Title embedded in the favicon SVG.'],
 				['allowSystem', 'boolean', 'false', 'Offer a `system` mode that follows the device theme.'],
 				['defaultTheme', "'light' | 'dark' | 'system'", "'system'", 'The theme used until the user chooses one.'],
