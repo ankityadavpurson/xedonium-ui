@@ -484,6 +484,99 @@ THEME_FAVICON_COLORS.dark.outer // '#3a3a3a'`,
 	},
 ]
 
+export const setup = [
+	{
+		id: 'linkprovider',
+		summary: 'Set the router link once for every component.',
+		name: 'LinkProvider',
+		signature: '<LinkProvider linkComponent={Link} linkProp="to">…</LinkProvider>',
+		md: 'Components that render links (`ButtonLink`, `TextLink`, `Sidebar`, `Navbar`, `AppBar`, `Breadcrumb`, `Avatar`, `StatCard`, `NotificationCenter`, `NotFoundPage`, `Menu`, `ActionMenu`, `ContextMenu` and site links in `Markdown`) take `linkComponent` and `linkProp`. Wrap the app once instead of passing them to each one.\n\nA component\'s own `linkComponent` still wins, so `linkComponent="a"` makes one link a plain anchor. A nested provider overrides only what it sets, and a new `linkComponent` without `linkProp` means `href`. Without a provider, links are plain `<a href>`. Links to other sites (`https://…`, `mailto:`) stay plain anchors in menus and Markdown.',
+		api: {
+			Props: [
+				[
+					'linkComponent',
+					'ElementType',
+					"'a'",
+					"The link every component renders, e.g. react-router's `Link` or Next.js `Link`.",
+				],
+				['linkProp', 'string', "'href'", 'The destination prop of `linkComponent`: `"to"` for react-router.'],
+				['children', 'ReactNode', '', 'Your app.'],
+			],
+		},
+		code: `import { Link } from 'react-router-dom'
+import { LinkProvider } from 'xedonium'
+
+createRoot(document.getElementById('root')).render(
+	<BrowserRouter>
+		<LinkProvider linkComponent={Link} linkProp="to">
+			<App />
+		</LinkProvider>
+	</BrowserRouter>
+)
+
+// Then no linkComponent anywhere:
+<Sidebar items={[{ key: 'lair', label: "Gru's lair", href: '/lair' }]} />
+<ButtonLink href="/bananas">Count the bananas</ButtonLink>`,
+		usedBy: ['ButtonLink', 'TextLink', 'Sidebar', 'Navbar', 'AppBar', 'Breadcrumb', 'Menu', 'ActionMenu', 'Markdown'],
+	},
+	{
+		id: 'uselinkcomponent',
+		summary: "Follow LinkProvider's link in your own components.",
+		name: 'useLinkComponent',
+		signature: 'const { linkComponent, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)',
+		md: 'Returns the link a component should render: the arguments when given, otherwise the nearest [`LinkProvider`](/setup/linkprovider), otherwise `<a href>`. Xedonium components use it; use it in your own link components to follow the same setting.',
+		api: {
+			Parameters: [
+				['linkComponent', 'ElementType', '', "The component's own link prop, if any."],
+				['linkProp', 'string', '', "The component's own destination prop, if any."],
+			],
+			Returns: [
+				['linkComponent', 'ElementType', "'a'", 'The link to render.'],
+				['linkProp', 'string', "'href'", 'Its destination prop.'],
+			],
+		},
+		code: `import { useLinkComponent } from 'xedonium'
+
+const MinionCard = ({ href, name }) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent()
+	return <Link {...{ [linkProp]: href }}>{name}</Link>
+}`,
+	},
+	{
+		id: 'testing',
+		summary: 'Find dialog buttons and read tooltips in your tests.',
+		name: 'Testing helpers',
+		signature:
+			"import { getDialogButton, findDialogButton, queryDialogButton, getOpenDialog, queryOpenDialog, getTooltipText } from 'xedonium/testing'",
+		md: 'Helpers for tests of apps built with Xedonium, in a separate entry so they never reach your app bundle. They use `@testing-library/dom`, which comes with `@testing-library/react`.\n\n- `getDialogButton(name)` finds a button by its accessible name inside the open `dialog` or `alertdialog` on top (a ConfirmDialog over a Modal, say), not in the page behind it. `queryDialogButton` returns `null` instead of throwing, and `findDialogButton` waits for the dialog to open. Pass `{ dialog }` to search a given one.\n- `getOpenDialog()` and `queryOpenDialog()` return that dialog.\n- `getTooltipText(element)` returns the text of the `Tooltip` on an element, or on any element inside its trigger, without hovering; `null` when it has none.\n\nThe open tooltip has `role="tooltip"`, so after hovering, `screen.getByRole(\'tooltip\')` works too.',
+		api: {
+			Functions: [
+				['getDialogButton', '(name, { dialog?, role? }) => HTMLElement', '', 'Throws when there is no such button.'],
+				['queryDialogButton', '(name, { dialog?, role? }) => HTMLElement | null', '', 'Never throws.'],
+				[
+					'findDialogButton',
+					'(name, { dialog?, role? }, waitForOptions?) => Promise<HTMLElement>',
+					'',
+					'Waits for it, like `findByRole`.',
+				],
+				['getOpenDialog', '() => HTMLElement', '', 'The dialog on top. Throws when none is open.'],
+				['queryOpenDialog', '() => HTMLElement | null', '', 'The dialog on top, or `null`.'],
+				['getTooltipText', '(element: Element) => string | null', '', "The element's tooltip text."],
+			],
+		},
+		code: `import { render, screen, fireEvent } from '@testing-library/react'
+import { findDialogButton, getTooltipText } from 'xedonium/testing'
+
+it('asks before deleting the bananas', async () => {
+	render(<BananaVault />)
+	expect(getTooltipText(screen.getByRole('button', { name: 'Delete' }))).toBe('Delete every banana')
+	fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
+	// the "Delete" in the dialog, not the one in the page
+	fireEvent.click(await findDialogButton('Delete'))
+})`,
+	},
+]
+
 export const guideSections = [
 	{
 		slug: 'hooks',
@@ -499,6 +592,13 @@ export const guideSections = [
 		path: '/theme',
 		description: 'Light and dark theming: the provider, the hooks behind it and the favicon helpers.',
 		items: sortByName(theme),
+	},
+	{
+		slug: 'setup',
+		label: 'App setup',
+		path: '/setup',
+		description: 'App-wide settings, such as the router link, and helpers for your tests.',
+		items: sortByName(setup),
 	},
 ]
 

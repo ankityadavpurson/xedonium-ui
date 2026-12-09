@@ -2,6 +2,7 @@ import type { ElementType, ReactElement, ReactNode } from 'react'
 import PanelLeftCloseIcon from './icons/PanelLeftClose'
 import PanelLeftOpenIcon from './icons/PanelLeftOpen'
 import Tooltip from './Tooltip'
+import { useLinkComponent } from './LinkProvider'
 
 export interface SidebarItem {
 	key: string
@@ -97,8 +98,8 @@ const Sidebar = ({
 	collapsedHeader,
 	collapseLabel = 'Collapse sidebar',
 	expandLabel = 'Expand sidebar',
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	label = 'Sidebar',
 	bordered = true,
 	borderRight = bordered,
@@ -111,6 +112,7 @@ const Sidebar = ({
 	listClassName = 'py-2',
 	className = '',
 }: SidebarProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const renderItem = (item: SidebarItem, depth = 0): ReactNode => {
 		if (item.divider || (item.section && !item.label))
 			return <li key={item.key} role="separator" className="mx-2 my-2 border-t border-app-border" />

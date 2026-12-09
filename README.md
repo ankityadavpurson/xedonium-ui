@@ -127,8 +127,11 @@ import { Accordion, type AccordionProps, type SelectOption } from 'xedonium'
 - Media and utilities: `Avatar`, `Image`, `Video`, `Sound`, `Portal`, `FocusTrap`, `ThemeToggle`, plus 479 icons (outlines, plus filled brand logos for operating systems and databases) (see the Icons page; each is also importable as `xedonium/icons/<Name>`)
 - Hooks: `useTimedToast`, `useEscapeKey`, `useDialogFocus`, `useDismissable`, `useFlipAlign`, `useKeyboardShortcuts`, `useLeaveWarning`, `useUnsavedChanges`, `useDocumentTitle(title, suffix)`, `useDebouncedValue(value, delay, options)`, `useNetworkStatus`, `useMediaQuery(query)`, `useScrollProgress(target)`.
 - Theme: `ThemeProvider`, `useTheme`, `useAppTheme`, `buildFaviconHref`.
+- App setup: `LinkProvider`, `useLinkComponent`.
 
-`AppBar` has no router dependency. For react-router pass `linkComponent={Link} linkProp="to"`.
+Xedonium has no router dependency. For react-router, wrap the app once in `<LinkProvider linkComponent={Link} linkProp="to">` and every component that renders a link (`ButtonLink`, `Sidebar`, `Navbar`, `AppBar`, `Menu` …) uses it; a component's own `linkComponent` prop still wins.
+
+For tests, `xedonium/testing` has `getDialogButton`, `findDialogButton` and `getTooltipText` (it needs `@testing-library/dom`, which comes with `@testing-library/react`).
 
 Overlay z-indexes can be overridden with `--xd-z-modal`, `--xd-z-popover`, `--xd-z-toast`, `--xd-z-tooltip`.
 

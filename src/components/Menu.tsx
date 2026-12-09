@@ -17,6 +17,7 @@ import FloatingPanel from './FloatingPanel'
 import type { ButtonVariant } from './buttonClass'
 import ChevronRightIcon from './icons/ChevronRight'
 import { ABSOLUTE, ItemBody, MenuGroup, flattenItems, groupItems, isExternalLink, type MenuLook } from './menuItemParts'
+import { useLinkComponent } from './LinkProvider'
 
 export type { MenuLook }
 
@@ -377,10 +378,11 @@ const Menu = ({
 	onOpenChange,
 	anchorRef,
 	look = 'default',
-	linkComponent = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	className = '',
 }: MenuProps) => {
+	const { linkComponent, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const [inner, setInner] = useState(defaultOpen)
 	const isOpen = open ?? inner
 	const rootRef = useRef<HTMLDivElement>(null)

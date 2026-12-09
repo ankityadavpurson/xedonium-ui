@@ -6,6 +6,7 @@ import Button from './Button'
 import FloatingPanel from './FloatingPanel'
 import { ABSOLUTE, ItemBody, MenuGroup, groupItems, isExternalLink } from './menuItemParts'
 import type { ButtonVariant } from './buttonClass'
+import { useLinkComponent } from './LinkProvider'
 
 export interface ActionMenuItem {
 	key: string
@@ -68,10 +69,11 @@ const ActionMenu = ({
 	variant = 'secondary',
 	items,
 	placement = 'bottom-start',
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	className = '',
 }: ActionMenuProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const [open, setOpen] = useState(false)
 	const rootRef = useRef<HTMLDivElement>(null)
 	const panelRef = useRef<HTMLDivElement>(null)

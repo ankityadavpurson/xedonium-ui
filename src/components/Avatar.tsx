@@ -1,4 +1,5 @@
 import { useState, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react'
+import { useLinkComponent } from './LinkProvider'
 
 type AvatarSize = 'sm' | 'md' | 'lg'
 type AvatarShape = 'circle' | 'rounded' | 'square'
@@ -48,12 +49,13 @@ const Avatar = ({
 	size = 'md',
 	shape = 'circle',
 	href,
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	className = '',
 	children,
 	...rest
 }: AvatarProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const [failedSrc, setFailedSrc] = useState<string | null>(null)
 	const showImage = src && failedSrc !== src
 	const linked = href !== undefined

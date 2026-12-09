@@ -53,6 +53,11 @@
 			"import": "./dist/theme/initScript.js",
 			"require": "./dist/theme/initScript.cjs"
 		},
+		"./testing": {
+			"types": "./dist/testing/index.d.ts",
+			"import": "./dist/testing/index.js",
+			"require": "./dist/testing/index.cjs"
+		},
 		"./hooks/*": {
 			"types": "./dist/hooks/*.d.ts",
 			"import": "./dist/hooks/*.js",
@@ -88,14 +93,21 @@
 		"check:exports": "node scripts/check-exports.mjs"
 	},
 	"peerDependencies": {
+		"@testing-library/dom": ">=9",
 		"react": ">=18",
 		"react-dom": ">=18",
 		"tailwindcss": "^3.4.0 || ^4.0.0"
+	},
+	"peerDependenciesMeta": {
+		"@testing-library/dom": {
+			"optional": true
+		}
 	},
 	"devDependencies": {
 		"@astrojs/react": "^7.1.2",
 		"@eslint/js": "^9",
 		"@fontsource-variable/archivo": "^5.3.0",
+		"@testing-library/dom": "^9.3.4",
 		"@testing-library/jest-dom": "^7.0.1",
 		"@testing-library/react": "^14",
 		"@testing-library/user-event": "^14.6.7",

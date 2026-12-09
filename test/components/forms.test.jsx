@@ -124,7 +124,7 @@ describe('Tooltip', () => {
 		)
 		const wrapper = screen.getByRole('button').parentElement
 		fireEvent.mouseEnter(wrapper)
-		expect(document.body.querySelector('[aria-hidden="true"]')).toHaveTextContent('Tip')
+		expect(screen.getByRole('tooltip')).toHaveTextContent('Tip')
 		fireEvent.mouseLeave(wrapper)
 		expect(screen.queryByText('Tip', { selector: 'div' })).toBeNull()
 		fireEvent.mouseEnter(wrapper)

@@ -1005,6 +1005,12 @@ const props = {
 	tooltip: {
 		Tooltip: [
 			['onlyIfTruncated', 'boolean', 'false', 'Show only when text inside the trigger is cut off (ellipsis).'],
+			[
+				'fullWidth',
+				'boolean',
+				'false',
+				'Stretch the wrapper and the trigger to the full width, e.g. sidebar rows. Without it the wrapper is `inline-flex`.',
+			],
 			['text', 'string', '', 'Tooltip text.'],
 			['as', 'ElementType', "'span'", 'Wrapper element. Use "g" to put a tooltip on SVG shapes.'],
 			[

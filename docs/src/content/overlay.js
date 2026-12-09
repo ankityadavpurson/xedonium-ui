@@ -8,7 +8,7 @@ export default {
 			name: 'Tooltip',
 			blocks: [
 				{
-					md: 'Shows on hover and keyboard focus. `placement` is `top`, `bottom`, `left`, `right` or `auto` (best fit), optionally with `-start` / `-end`; it flips when there is no room. On a `Button`, use `tooltip` and `tooltipPlacement`. For SVG shapes wrap them with `as="g"`, and add `followPointer` to place the tooltip at the mouse (the pie chart does this).\n\n`onlyIfTruncated` shows the tooltip only when text inside the trigger is cut off, for example a label with an ellipsis.',
+					md: 'Shows on hover and keyboard focus. `placement` is `top`, `bottom`, `left`, `right` or `auto` (best fit), optionally with `-start` / `-end`; it flips when there is no room. On a `Button`, use `tooltip` and `tooltipPlacement`. For SVG shapes wrap them with `as="g"`, and add `followPointer` to place the tooltip at the mouse (the pie chart does this).\n\n`onlyIfTruncated` shows the tooltip only when text inside the trigger is cut off, for example a label with an ellipsis.\n\nThe wrapper is an `inline-flex` span, so it is as wide as the trigger. For a full-width trigger, such as a sidebar row, pass `fullWidth`; a display class in `className` (`block`, `flex`) also replaces `inline-flex`.\n\nThe open tip has `role="tooltip"`, and the trigger is described by the same text, so screen readers read it. In tests, hover and use `getByRole(\'tooltip\')`, or read it without hovering with `getTooltipText` from [`xedonium/testing`](/setup/testing).',
 				},
 				{
 					example: 1,

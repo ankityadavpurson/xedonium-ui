@@ -24,6 +24,9 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 - `getThemeInitScript`: also sets `color-scheme` for the theme before the stylesheet loads, so scrollbars and form controls do not flash in the other scheme (`colorScheme: false` turns it off). `background: { light, dark }` sets the page colour for that moment too. Both are zero-specificity rules, so `styles.css` takes over once it loads (#141).
 - `xedonium/theme-init.js`: the theme init script with the default options, as a file, for a static `index.html` (Vite, Nx, plain HTML) that cannot call the function (#141).
 - `ThemeProvider` / `useAppTheme`: `faviconHref: { light, dark }` uses your own icons instead of the fan, and `faviconMode="system"` makes the favicon follow the browser's colour scheme (which the tab strip uses) with two `<link media>` tags, instead of the app's theme (#141).
+- `LinkProvider`: set the router link once, `<LinkProvider linkComponent={Link} linkProp="to">`, instead of passing `linkComponent` / `linkProp` to every `ButtonLink`, `TextLink`, `Sidebar`, `Navbar`, `AppBar`, `Breadcrumb`, `Avatar`, `StatCard`, `NotificationCenter`, `NotFoundPage`, `Menu`, `ActionMenu`, `ContextMenu` and `Markdown`. A component's own props still win. `useLinkComponent()` gives your own components the same setting (#141).
+- `xedonium/testing`: test helpers. `getDialogButton(name)`, `queryDialogButton` and `findDialogButton` find a button inside the open dialog on top; `getOpenDialog` and `queryOpenDialog` return that dialog; `getTooltipText(element)` reads a Tooltip's text without hovering. They use `@testing-library/dom`, now an optional peer dependency (#141).
+- `Tooltip`: `fullWidth` stretches the wrapper and the trigger, for sidebar rows and full-width buttons (#141).
 
 ### Changed
 
@@ -34,6 +37,7 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
   - Soft `Alert`, `Chip` and `NetworkConnection` banner text uses the shared shades. Danger and info text is a little lighter in light mode and a little brighter in dark mode.
   - `StatCard` "up" trends and warning items in `ActionMenu` and `Menu` are a shade darker, for AA contrast on the page background.
 - `app-soft` is documented as a text colour. Components that used it as a background now use `app-tint` (#141).
+- `Tooltip`: the open tip has `role="tooltip"` and is no longer hidden from screen readers, so tests can use `getByRole('tooltip')`. The wrapper carries the text in `data-xd-tooltip` (#141).
 
 ### Fixed
 

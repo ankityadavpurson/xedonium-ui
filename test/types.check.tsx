@@ -218,3 +218,28 @@ export const RichTextChecks = () => {
 		</>
 	)
 }
+
+// PR 5 (#141): LinkProvider, Tooltip fullWidth and the testing helpers
+import { Tooltip, LinkProvider, useLinkComponent } from '../src/index'
+import { findDialogButton, getDialogButton, getTooltipText, queryOpenDialog } from '../src/testing'
+
+const RouterLink = ({ to, children }: { to: string; children?: React.ReactNode }) => <a href={to}>{children}</a>
+
+export const AppSetupChecks = () => {
+	const { linkComponent: Link, linkProp } = useLinkComponent()
+	const button: HTMLElement = getDialogButton('Delete', { dialog: document.body, role: { hidden: true } })
+	const pending: Promise<HTMLElement> = findDialogButton(/delete/i, {}, { timeout: 500 })
+	const text: string | null = getTooltipText(button)
+	const dialog: HTMLElement | null = queryOpenDialog()
+	void [pending, text, dialog]
+	return (
+		<LinkProvider linkComponent={RouterLink} linkProp="to">
+			<Link {...{ [linkProp]: '/lair' }}>Lair</Link>
+			<Tooltip text="Kevin" fullWidth>
+				<button>Row</button>
+			</Tooltip>
+			{/* @ts-expect-error linkProp is a prop name */}
+			<LinkProvider linkProp={1} />
+		</LinkProvider>
+	)
+}

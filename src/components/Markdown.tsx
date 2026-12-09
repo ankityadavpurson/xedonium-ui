@@ -11,6 +11,7 @@ import {
 import Checkbox from './Checkbox'
 import CodeDisplay from './CodeDisplay'
 import type { Highlighter } from '../utils/highlight'
+import { useLinkComponent } from './LinkProvider'
 
 export interface MarkdownProps {
 	/** The Markdown source. */
@@ -83,8 +84,8 @@ const defaultInternal = (href: string) => href.startsWith('/') && !href.startsWi
  */
 const Markdown = ({
 	children = '',
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	isInternalLink = defaultInternal,
 	openLinksInNewTab = false,
 	headingIds = true,
@@ -92,6 +93,7 @@ const Markdown = ({
 	inline = false,
 	className = '',
 }: MarkdownProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const seen = new Map<string, number>()
 	const idFor = (text: string) => {
 		const slug = slugify(text)
