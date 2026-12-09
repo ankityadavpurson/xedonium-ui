@@ -33,7 +33,7 @@ export interface SelectProps extends Omit<ComponentPropsWithoutRef<'button'>, 'o
 // Borderless trigger: transparent until hovered, ring only for keyboard focus
 const flatClass = (invalid = false) =>
 	`w-full bg-transparent border px-3 py-2 text-sm text-app-text outline-none transition hover:bg-app-card focus-visible:ring-2 focus-visible:ring-app-strong disabled:cursor-not-allowed disabled:opacity-50 ${
-		invalid ? 'border-red-500' : 'border-transparent'
+		invalid ? 'border-status-danger' : 'border-transparent'
 	}`
 
 const Chevron = ({ open }: { open: boolean }) => (
@@ -239,7 +239,7 @@ const Select = ({
 				</ul>
 			</FloatingPanel>
 			{error && (
-				<span id={errorId} className="text-xs text-red-700 dark:text-red-400">
+				<span id={errorId} className="text-xs text-status-danger-text">
 					{error}
 				</span>
 			)}

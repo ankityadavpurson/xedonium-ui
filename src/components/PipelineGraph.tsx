@@ -80,7 +80,7 @@ const BORDER: Record<PipelineStatus, string> = {
 	queued: 'border-app-border',
 	running: 'border-app-strong',
 	success: 'border-app-border',
-	failed: 'border-red-500',
+	failed: 'border-status-danger',
 	skipped: 'border-app-border border-dashed',
 	cancelled: 'border-app-border border-dashed',
 }
@@ -89,7 +89,7 @@ const ICON_TONE: Record<PipelineStatus, string> = {
 	queued: 'text-app-muted',
 	running: 'text-app-strong',
 	success: 'text-emerald-600 dark:text-emerald-400',
-	failed: 'text-red-500',
+	failed: 'text-status-danger',
 	skipped: 'text-app-muted',
 	cancelled: 'text-app-muted',
 }

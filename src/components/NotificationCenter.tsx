@@ -157,7 +157,7 @@ const NotificationCenter = ({
 								>
 									<span
 										aria-hidden="true"
-										className={`mt-1.5 h-2 w-2 shrink-0 ${n.read ? 'bg-transparent' : 'bg-red-500'}`}
+										className={`mt-1.5 h-2 w-2 shrink-0 ${n.read ? 'bg-transparent' : 'bg-status-danger'}`}
 									/>
 									<span className="min-w-0 flex-1">
 										<span className={`block text-sm text-app-text ${n.read ? '' : 'font-semibold'}`}>{n.title}</span>

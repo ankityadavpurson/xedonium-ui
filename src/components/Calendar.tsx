@@ -390,7 +390,7 @@ const Calendar = ({
 								const disabled = isOutOfRange(day, lo, hi)
 								let tone = 'text-app-text hover:bg-app-bg'
 								if (selected) tone = 'bg-app-strong text-app-bg'
-								else if (inRange) tone = 'bg-app-soft/20 text-app-text'
+								else if (inRange) tone = 'bg-app-tint/20 text-app-text'
 								else if (outside) tone = 'text-app-muted hover:bg-app-bg'
 								return (
 									<td key={day.getTime()} role="gridcell" aria-selected={selected} className="p-0">

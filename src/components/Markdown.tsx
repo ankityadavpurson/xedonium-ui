@@ -42,7 +42,7 @@ const HEADINGS = {
 
 const ALIGN: Record<Exclude<Align, null>, string> = { left: 'text-left', center: 'text-center', right: 'text-right' }
 
-const LINK_CLASS = 'underline underline-offset-2 transition hover:text-app-strong'
+const LINK_CLASS = 'text-app-link underline underline-offset-2 transition hover:text-app-link-hover'
 
 const slugify = (text: string) =>
 	text

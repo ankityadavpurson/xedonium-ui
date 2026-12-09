@@ -31,12 +31,38 @@
 	--color-app-border: 181 181 181;
 	--color-app-text: 21 21 21;
 	--color-app-muted: 98 98 98;
+	/* A secondary text colour (headings of dialogs, icons), between `text` and `muted`. Not a surface: see `tint`. */
 	--color-app-soft: 58 58 58;
 	--color-app-strong: 34 34 34;
 	/* Primary action colours (Button, ButtonLink, focus ring). Override on :root for a brand colour; they follow the theme until you do. */
 	--color-app-primary: var(--color-app-strong);
 	--color-app-primary-hover: var(--color-app-text);
 	--color-app-primary-text: var(--color-app-bg);
+	/* Faint highlight behind selected or hovered rows (used at 10-20% opacity: Calendar range, DataGrid, Tree, ...). */
+	--color-app-tint: var(--color-app-soft);
+	/* Links in Markdown and RichTextEditor content. */
+	--color-app-link: var(--color-app-text);
+	--color-app-link-hover: var(--color-app-strong);
+	/*
+	 * Status colours. `status-*` tints backgrounds and borders (at low opacity), `*-text` is text on the page or on that
+	 * tint, and `*-solid` / `*-solid-text` are a filled background and the text on it (Badge, Chip, Toast, solid Alert).
+	 */
+	--color-status-success: 16 185 129;
+	--color-status-success-text: 6 95 70;
+	--color-status-success-solid: 4 120 87;
+	--color-status-success-solid-text: 255 255 255;
+	--color-status-warning: 245 158 11;
+	--color-status-warning-text: 146 64 14;
+	--color-status-warning-solid: 251 191 36;
+	--color-status-warning-solid-text: 0 0 0;
+	--color-status-danger: 239 68 68;
+	--color-status-danger-text: 185 28 28;
+	--color-status-danger-solid: 185 28 28;
+	--color-status-danger-solid-text: 255 255 255;
+	--color-status-info: 14 165 233;
+	--color-status-info-text: 3 105 161;
+	--color-status-info-solid: 3 105 161;
+	--color-status-info-solid-text: 255 255 255;
 }
 
 html[data-theme='dark'] {
@@ -54,6 +80,10 @@ html[data-theme='dark'] {
 	--color-app-muted: 163 163 163;
 	--color-app-soft: 216 216 216;
 	--color-app-strong: 232 232 232;
+	--color-status-success-text: 52 211 153;
+	--color-status-warning-text: 251 191 36;
+	--color-status-danger-text: 248 113 113;
+	--color-status-info-text: 56 189 248;
 }
 
 html {

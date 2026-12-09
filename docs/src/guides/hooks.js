@@ -294,7 +294,19 @@ export const theme = [
 					'false',
 					'Set the fan favicon for the active theme on `<link id="app-favicon">`, adding it if the page has none. Other icon links are left alone.',
 				],
-				['faviconTitle', 'string', "''", 'Title embedded in the favicon SVG.'],
+				['faviconTitle', 'string', "''", 'Title embedded in the fan favicon SVG.'],
+				[
+					'faviconHref',
+					'{ light: string; dark: string }',
+					'',
+					'Your own icon URLs for the light and dark theme, instead of the fan.',
+				],
+				[
+					'faviconMode',
+					"'theme' | 'system'",
+					"'theme'",
+					"What the favicon follows: the app's theme, or the browser's colour scheme, which the tab strip uses. `system` writes a light and a dark `<link media>`.",
+				],
 				[
 					'allowSystem',
 					'boolean',
@@ -352,7 +364,7 @@ createRoot(document.getElementById('root')).render(
 		summary: 'The hook behind ThemeProvider, without a context.',
 		name: 'useAppTheme',
 		signature:
-			'const { activeTheme, themeMode, setThemeMode, toggleTheme } = useAppTheme({ storageKey, favicon, faviconTitle, allowSystem, defaultTheme })',
+			'const { activeTheme, themeMode, setThemeMode, toggleTheme } = useAppTheme({ storageKey, favicon, faviconTitle, faviconHref, faviconMode, allowSystem, defaultTheme })',
 		md: 'The hook behind `ThemeProvider`. Use it directly when you want the same behavior without a context provider, for example in a single top-level component. It takes the same options with the same defaults.',
 		api: {
 			Parameters: [
@@ -363,7 +375,19 @@ createRoot(document.getElementById('root')).render(
 					'false',
 					'Set the fan favicon for the active theme on `<link id="app-favicon">`, adding it if the page has none. Other icon links are left alone.',
 				],
-				['faviconTitle', 'string', "''", 'Title embedded in the favicon SVG.'],
+				['faviconTitle', 'string', "''", 'Title embedded in the fan favicon SVG.'],
+				[
+					'faviconHref',
+					'{ light: string; dark: string }',
+					'',
+					'Your own icon URLs for the light and dark theme, instead of the fan.',
+				],
+				[
+					'faviconMode',
+					"'theme' | 'system'",
+					"'theme'",
+					"What the favicon follows: the app's theme, or the browser's colour scheme, which the tab strip uses.",
+				],
 				['allowSystem', 'boolean', 'false', 'Offer a `system` mode that follows the device theme.'],
 				['defaultTheme', "'light' | 'dark' | 'system'", "'system'", 'The theme used until the user chooses one.'],
 			],
@@ -415,12 +439,19 @@ function Root({ children }) {
 		id: 'getthemeinitscript',
 		summary: 'Set the theme before the first paint, to avoid a flash.',
 		name: 'getThemeInitScript',
-		signature: 'getThemeInitScript({ storageKey, defaultTheme })',
-		md: 'Returns JavaScript source that sets `<html data-theme>` before the page paints, with the same rules as [`ThemeProvider`](/theme/themeprovider): the saved choice, otherwise `defaultTheme`, with `system` resolved from the device. `ThemeProvider` only applies the theme after the app has hydrated, so without this a visitor whose saved or default theme differs from the browser default can see the wrong theme for a moment. Put the result in an inline script in the document head, and pass the same `storageKey` and `defaultTheme` as the provider. The values are JSON-encoded, so any key is safe.\n\nIt is also exported from `xedonium/theme/initScript`, a module without React, for code that only runs on the server, such as a Next.js App Router layout. See [Server rendering](/foundations/server-rendering) for each framework.',
+		signature: 'getThemeInitScript({ storageKey, defaultTheme, colorScheme, background })',
+		md: 'Returns JavaScript source that sets `<html data-theme>` before the page paints, with the same rules as [`ThemeProvider`](/theme/themeprovider): the saved choice, otherwise `defaultTheme`, with `system` resolved from the device. `ThemeProvider` only applies the theme after the app has hydrated, so without this a visitor whose saved or default theme differs from the browser default can see the wrong theme for a moment. Put the result in an inline script in the document head, and pass the same `storageKey` and `defaultTheme` as the provider. The values are encoded for an inline script, so any key is safe.\n\nIt also sets `color-scheme` for the theme, so scrollbars and form controls do not flash in the other scheme, and with `background` the page colour, until the stylesheet loads (then `styles.css` takes over). A `background` that is not a plain CSS colour throws.\n\n**Static `index.html`** (Vite, Nx, plain HTML): `xedonium/theme-init.js` is this script with the default options (storage key `xedonium-theme-override`, default theme `system`). Copy `node_modules/xedonium/dist/theme-init.js` next to the page (in Vite, into `public/`) and load it with a plain `<script src="/theme-init.js"></script>` in `<head>`, or paste its contents into an inline `<script>`. For other options, call the function once and paste its output.\n\nIt is also exported from `xedonium/theme/initScript`, a module without React, for code that only runs on the server, such as a Next.js App Router layout. See [Server rendering](/foundations/server-rendering) for each framework.',
 		api: {
 			Parameters: [
 				['storageKey', 'string', "'xedonium-theme-override'", 'Must match the ThemeProvider.'],
 				['defaultTheme', "'light' | 'dark' | 'system'", "'system'", 'Must match the ThemeProvider.'],
+				['colorScheme', 'boolean', 'true', 'Also set `color-scheme` for the theme until the stylesheet loads.'],
+				[
+					'background',
+					'{ light?: string; dark?: string }',
+					'',
+					'Page background per theme until the stylesheet loads, e.g. your `--color-app-bg`.',
+				],
 			],
 			Returns: [['script', 'string', '', 'JavaScript source for an inline <script>.']],
 		},
@@ -431,8 +462,11 @@ function Root({ children }) {
 	<script dangerouslySetInnerHTML={{ __html: getThemeInitScript({ storageKey: 'my-app-theme', defaultTheme: 'light' }) }} />
 </Head>
 
-// Vite / plain HTML: build the string once and paste it into index.html
-// <script>…the returned source…</script>`,
+// With the page colour too, so nothing flashes white before the CSS loads
+getThemeInitScript({ storageKey: 'my-app-theme', background: { light: '#efeff0', dark: '#252529' } })
+
+// Vite / plain HTML with the default options: copy node_modules/xedonium/dist/theme-init.js to public/, then
+// <script src="/theme-init.js"></script>`,
 		see: [
 			['Foundations: Theme', '/foundations/theme'],
 			['Foundations: Server rendering', '/foundations/server-rendering'],

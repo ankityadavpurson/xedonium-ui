@@ -47,6 +47,7 @@
 			"import": "./dist/theme/index.js",
 			"require": "./dist/theme/index.cjs"
 		},
+		"./theme-init.js": "./dist/theme-init.js",
 		"./theme/initScript": {
 			"types": "./dist/theme/initScript.d.ts",
 			"import": "./dist/theme/initScript.js",
@@ -70,7 +71,7 @@
 	},
 	"scripts": {
 		"docs": "astro dev --root docs",
-		"build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.js",
+		"build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.js && node scripts/write-theme-init.mjs",
 		"build:types": "tsc -p tsconfig.build.json",
 		"lint": "eslint .",
 		"typecheck": "tsc --noEmit",

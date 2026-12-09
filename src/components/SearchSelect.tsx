@@ -198,7 +198,7 @@ const SearchSelect = ({
 				{matches.length === 0 && <div className="px-3 py-2 text-sm text-app-muted">{emptyText}</div>}
 			</FloatingPanel>
 			{error && (
-				<span id={errorId} className="text-xs text-red-700 dark:text-red-400">
+				<span id={errorId} className="text-xs text-status-danger-text">
 					{error}
 				</span>
 			)}

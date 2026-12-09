@@ -140,7 +140,7 @@ const ConfirmDialog = ({
 			<div className="flex flex-col gap-3 px-6 py-5 text-sm text-app-text">
 				{children}
 				{error && (
-					<p role="alert" className="text-red-700 dark:text-red-400">
+					<p role="alert" className="text-status-danger-text">
 						{error}
 					</p>
 				)}

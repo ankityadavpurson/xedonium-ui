@@ -35,10 +35,10 @@ export interface NetworkConnectionProps extends Omit<UseNetworkStatusOptions, 'e
 }
 
 const STATUS: Record<NetworkConnectionStatus, { color: string; dot: string }> = {
-	connected: { color: 'text-emerald-700 dark:text-emerald-400', dot: 'bg-emerald-500' },
-	connecting: { color: 'text-amber-700 dark:text-amber-400', dot: 'bg-amber-500' },
+	connected: { color: 'text-status-success-text', dot: 'bg-status-success' },
+	connecting: { color: 'text-status-warning-text', dot: 'bg-status-warning' },
 	disconnected: { color: 'text-app-muted', dot: 'bg-app-muted' },
-	error: { color: 'text-red-700 dark:text-red-400', dot: 'bg-red-500' },
+	error: { color: 'text-status-danger-text', dot: 'bg-status-danger' },
 }
 
 // What the status is called when it comes from a status you set, and when it is detected from the browser
@@ -181,10 +181,10 @@ const NetworkConnection = ({
 					solid
 						? `border-transparent ${SOLID_TONES[BANNER_TONE[status]]}`
 						: status === 'error'
-							? 'border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-300'
+							? 'border-status-danger/40 bg-status-danger/10 text-status-danger-text'
 							: status === 'connected'
-								? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
-								: 'border-amber-500/50 bg-amber-400/15 text-amber-900 dark:text-amber-200'
+								? 'border-status-success/40 bg-status-success/10 text-status-success-text'
+								: 'border-status-warning/50 bg-status-warning/15 text-status-warning-text'
 				} ${className}`}
 			>
 				<span className="flex min-w-0 items-center gap-2">

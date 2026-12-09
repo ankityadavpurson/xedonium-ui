@@ -638,7 +638,7 @@ describe('Select flat variant', () => {
 		fireEvent.click(screen.getByRole('option', { name: 'Beta' }))
 		expect(onChange).toHaveBeenCalledWith('b')
 		rerender(<Select aria-label="Pick" variant="flat" value="a" error="Bad" onChange={onChange} options={options} />)
-		expect(screen.getByRole('combobox', { name: 'Pick' })).toHaveClass('border-red-500')
+		expect(screen.getByRole('combobox', { name: 'Pick' })).toHaveClass('border-status-danger')
 	})
 })
 

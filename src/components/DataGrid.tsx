@@ -338,7 +338,7 @@ const DataGrid = <Row extends object = Record<string, unknown>>({
 											aria-selected={selectable ? checked : undefined}
 											aria-rowindex={virtualized ? windowStart + offset + 2 : undefined}
 											style={virtualized ? { height: rowHeight } : undefined}
-											className={`border-b border-app-border last:border-b-0 hover:bg-app-bg ${checked ? 'bg-app-soft/10' : ''}`}
+											className={`border-b border-app-border last:border-b-0 hover:bg-app-bg ${checked ? 'bg-app-tint/10' : ''}`}
 										>
 											{selectable && (
 												<td className={`${d.x} ${cellY}`}>

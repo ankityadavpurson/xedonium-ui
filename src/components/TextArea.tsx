@@ -46,7 +46,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
 				{(error || helperText || maxLength !== undefined) && (
 					<div className="flex justify-between gap-2 text-xs">
 						{error ? (
-							<span id={errorId} className="text-red-700 dark:text-red-400">
+							<span id={errorId} className="text-status-danger-text">
 								{error}
 							</span>
 						) : (

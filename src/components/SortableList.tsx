@@ -74,7 +74,7 @@ const SortableList = <Item extends SortableItem = SortableItem>({
 						}}
 						className={`flex items-center gap-3 border-b border-app-border px-3 py-2.5 last:border-b-0 ${
 							dragKey === item.key ? 'opacity-40' : ''
-						} ${overKey === item.key && dragKey !== item.key ? 'bg-app-soft/20' : ''}`}
+						} ${overKey === item.key && dragKey !== item.key ? 'bg-app-tint/20' : ''}`}
 					>
 						<button
 							type="button"

@@ -24,7 +24,7 @@ export interface ScrollProgressProps {
 	position?: BackToTopPosition
 	/** Button: size of the button. */
 	size?: Size
-	/** Classes for the bar's fill (e.g. `bg-red-500`). Set the `--xd-progress` CSS variable to colour the bar and the ring without classes. */
+	/** Classes for the bar's fill (e.g. `bg-status-danger`). Set the `--xd-progress` CSS variable to colour the bar and the ring without classes. */
 	barClassName?: string
 	className?: string
 }

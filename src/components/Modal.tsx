@@ -81,7 +81,7 @@ const HEADER_BUTTON = 'inline-flex h-9 w-9 items-center justify-center !p-0'
 
 const TONES: Record<'default' | 'danger', string> = {
 	default: 'text-app-soft',
-	danger: 'text-red-700 dark:text-red-400',
+	danger: 'text-status-danger-text',
 }
 
 /**

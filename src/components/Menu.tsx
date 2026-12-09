@@ -97,13 +97,13 @@ interface PanelProps {
 const TONES: Record<MenuLook, Record<'default' | 'warning' | 'danger', string>> = {
 	default: {
 		default: 'text-app-text',
-		warning: 'text-amber-700 dark:text-amber-400',
-		danger: 'text-red-700 dark:text-red-400',
+		warning: 'text-status-warning-text',
+		danger: 'text-status-danger-text',
 	},
 	actions: {
 		default: 'text-app-text hover:bg-app-bg',
-		warning: 'text-amber-700 hover:bg-amber-400/10 dark:text-amber-400',
-		danger: 'text-red-700 hover:bg-red-500/10 focus-visible:bg-red-500/10 dark:text-red-400',
+		warning: 'text-status-warning-text hover:bg-status-warning/10',
+		danger: 'text-status-danger-text hover:bg-status-danger/10 focus-visible:bg-status-danger/10',
 	},
 }
 

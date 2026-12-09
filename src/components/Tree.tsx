@@ -137,7 +137,7 @@ const Tree = ({
 						<div
 							style={{ paddingLeft: `${depth * 1.25 + 0.5}rem` }}
 							className={`flex cursor-pointer items-center gap-1 py-1.5 pr-3 transition hover:bg-app-bg group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:-outline-offset-2 group-focus-visible:outline-app-strong ${
-								isSelected ? 'bg-app-soft/20 font-semibold' : ''
+								isSelected ? 'bg-app-tint/20 font-semibold' : ''
 							}`}
 							onClick={() => {
 								onSelect?.(node.key)

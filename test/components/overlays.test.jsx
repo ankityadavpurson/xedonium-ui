@@ -159,7 +159,7 @@ describe('ActionMenu danger tone', () => {
 			/>
 		)
 		fireEvent.click(screen.getByRole('button', { name: 'Actions' }))
-		expect(screen.getByRole('menuitem', { name: 'Delete' })).toHaveClass('text-red-700')
+		expect(screen.getByRole('menuitem', { name: 'Delete' })).toHaveClass('text-status-danger-text')
 	})
 })
 

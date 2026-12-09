@@ -73,6 +73,8 @@ import { ThemeProvider, AppBar, PageLayout, Button } from 'xedonium'
 }
 ```
 
+**Status and link colours.** `Badge`, `Chip`, `Alert`, `Toast`, field errors and the like read `--color-status-{success,warning,danger,info}` with `-text`, `-solid` and `-solid-text` variants, and Markdown links read `--color-app-link`. Override them the same way; the [Colors & tokens](https://xedonium.com/foundations/colors) page lists every token and what it is for.
+
 `PageLayout` fills the space left in its parent (`flex-1`), so give the parent a full-height flex column (`min-h-screen flex flex-col`), as above. Without it the page sits at the top and content, such as the theme toggle, can overlap.
 
 4. Import only what you use. Every component is its own module, so subpaths load just that module. Each has a default export and a named one with the same name as in the root package:

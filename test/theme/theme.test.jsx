@@ -180,6 +180,48 @@ describe('useAppTheme', () => {
 			expect(getThemeInitScript({ storageKey: '"; alert(1); "' })).toContain('"\\"; alert(1); \\""')
 			expect(getThemeInitScript()).toContain(JSON.stringify(DEFAULT_THEME_STORAGE_KEY))
 		})
+
+		describe('colour scheme and background', () => {
+			const initStyle = () => document.head.querySelector('style[data-xedonium-theme-init]')
+			afterEach(() => initStyle()?.remove())
+
+			it('sets color-scheme per theme by default, at zero specificity so styles.css takes over', () => {
+				run(getThemeInitScript({ storageKey: 'k' }), { dark: true })
+				expect(initStyle().textContent).toBe(
+					':where(html[data-theme=light]){color-scheme:light}:where(html[data-theme=dark]){color-scheme:dark}'
+				)
+			})
+
+			it('adds a page background per theme, and leaves the style out when there is nothing to set', () => {
+				run(getThemeInitScript({ storageKey: 'k', background: { light: '#efeff0', dark: 'rgb(37 37 41)' } }), {})
+				expect(initStyle().textContent).toBe(
+					':where(html[data-theme=light]){color-scheme:light;background-color:#efeff0}' +
+						':where(html[data-theme=dark]){color-scheme:dark;background-color:rgb(37 37 41)}'
+				)
+				initStyle().remove()
+				run(getThemeInitScript({ storageKey: 'k', colorScheme: false, background: { dark: '#252529' } }), {})
+				expect(initStyle().textContent).toBe(':where(html[data-theme=dark]){background-color:#252529}')
+				initStyle().remove()
+				run(getThemeInitScript({ storageKey: 'k', colorScheme: false }), { dark: true })
+				expect(initStyle()).toBeNull()
+				expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+			})
+
+			it('rejects a background that is not a plain colour, and cannot close the script tag', () => {
+				expect(() => getThemeInitScript({ background: { dark: 'red} body{display:none' } })).toThrow(TypeError)
+				expect(() => getThemeInitScript({ background: { light: 'url(x);' } })).toThrow(/background.light/)
+				const script = getThemeInitScript({ storageKey: '</script><script>alert(1)</script>' })
+				expect(script).not.toContain('</script>')
+				expect(script).toContain(String.raw`\u003c/script>`)
+			})
+
+			it('still sets the theme when storage is blocked', () => {
+				vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+					throw new Error('blocked')
+				})
+				expect(run(getThemeInitScript({ storageKey: 'k', defaultTheme: 'dark' }), {})).toBe('dark')
+			})
+		})
 	})
 
 	describe('system mode (allowSystem)', () => {
@@ -336,6 +378,39 @@ describe('useAppTheme', () => {
 		renderHook(() => useAppTheme({ favicon: true }))
 		expect(document.head.querySelectorAll('link')).toHaveLength(1)
 		expect(document.head.querySelector('link').getAttribute('href')).toContain('data:image/svg+xml')
+	})
+
+	it('uses your own icons instead of the fan, leaving their type to the browser', () => {
+		mockMedia(false)
+		const faviconHref = { light: '/gru-light.png', dark: '/gru-dark.png' }
+		const { result } = renderHook(() => useAppTheme({ favicon: true, faviconHref }))
+		const link = document.getElementById('app-favicon')
+		expect(link.getAttribute('href')).toBe('/gru-light.png')
+		expect(link).not.toHaveAttribute('type')
+		act(() => result.current.toggleTheme())
+		expect(link.getAttribute('href')).toBe('/gru-dark.png')
+	})
+
+	it('follows the browser colour scheme with faviconMode="system", and switches back cleanly', () => {
+		mockMedia(false)
+		const { result, rerender } = renderHook(props => useAppTheme({ favicon: true, ...props }), {
+			initialProps: { faviconMode: 'system', faviconHref: { light: '/gru-light.svg', dark: '' } },
+		})
+		const lightLink = document.getElementById('app-favicon')
+		const darkLink = document.getElementById('app-favicon-dark')
+		expect(lightLink).toHaveAttribute('media', '(prefers-color-scheme: light)')
+		expect(lightLink.getAttribute('href')).toBe('/gru-light.svg')
+		expect(darkLink).toHaveAttribute('media', '(prefers-color-scheme: dark)')
+		expect(darkLink.getAttribute('href')).toBe(buildFaviconHref('dark', ''))
+		expect(darkLink).toHaveAttribute('type', 'image/svg+xml')
+		// the app's theme does not move it
+		act(() => result.current.toggleTheme())
+		expect(lightLink.getAttribute('href')).toBe('/gru-light.svg')
+
+		rerender({ faviconMode: 'theme' })
+		expect(document.getElementById('app-favicon-dark')).toBeNull()
+		expect(document.getElementById('app-favicon')).not.toHaveAttribute('media')
+		expect(document.getElementById('app-favicon').getAttribute('href')).toBe(buildFaviconHref('dark', ''))
 	})
 
 	it("never rewrites the app's own icon links, and adds its link after them", () => {

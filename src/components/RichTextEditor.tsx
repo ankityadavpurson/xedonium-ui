@@ -212,7 +212,7 @@ const CONTENT_CLASS = [
 	'[&_blockquote]:my-3 [&_blockquote]:border-l-4 [&_blockquote]:border-app-border [&_blockquote]:pl-4 [&_blockquote]:text-app-muted',
 	'[&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:whitespace-pre-wrap [&_pre]:border [&_pre]:border-app-border [&_pre]:bg-app-card [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs',
 	'[&_code]:border [&_code]:border-app-border [&_code]:bg-app-card [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.85em] [&_pre_code]:border-0 [&_pre_code]:p-0',
-	'[&_a]:underline [&_a]:underline-offset-2 [&_img]:my-2 [&_img]:h-auto [&_img]:max-w-full [&_img]:cursor-pointer [&_hr]:my-4 [&_hr]:border-app-border',
+	'[&_a]:text-app-link [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-app-link-hover [&_img]:my-2 [&_img]:h-auto [&_img]:max-w-full [&_img]:cursor-pointer [&_hr]:my-4 [&_hr]:border-app-border',
 	'[&_table]:my-3 [&_table]:max-w-full [&_table:not([width])]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-app-border [&_td]:p-2 [&_th]:border [&_th]:border-app-border [&_th]:bg-app-card [&_th]:p-2 [&_th]:text-left',
 ].join(' ')
 
@@ -476,9 +476,7 @@ const LinkPanel = ({ state, hasSelection, onDone, onClose, run }: PanelProps) =>
 					/>
 				</>
 			)}
-			{problem && (
-				<span className="text-xs text-red-700 dark:text-red-400">Enter a web, mail or relative address.</span>
-			)}
+			{problem && <span className="text-xs text-status-danger-text">Enter a web, mail or relative address.</span>}
 			<div className="flex gap-2">
 				<button type="submit" className={smallButton}>
 					{state.link ? 'Update' : 'Insert'}
@@ -537,7 +535,7 @@ const ImagePanel = ({ uploadImage, onDone, onClose, run }: PanelProps) => {
 			/>
 			<Label htmlFor="rte-image-alt">Description</Label>
 			<input id="rte-image-alt" value={alt} onChange={event => setAlt(event.target.value)} className={inputClass()} />
-			{problem && <span className="text-xs text-red-700 dark:text-red-400">{problem}</span>}
+			{problem && <span className="text-xs text-status-danger-text">{problem}</span>}
 			<div className="flex flex-wrap gap-2">
 				<button type="submit" disabled={busy} className={smallButton}>
 					Insert
@@ -1059,7 +1057,7 @@ const RichTextEditor = ({
 				</Label>
 			)}
 			<div
-				className={`flex flex-col border bg-app-bg text-sm text-app-text ${fullScreen ? 'min-h-0 flex-1' : ''} ${error ? 'border-red-500' : 'border-app-border'} ${
+				className={`flex flex-col border bg-app-bg text-sm text-app-text ${fullScreen ? 'min-h-0 flex-1' : ''} ${error ? 'border-status-danger' : 'border-app-border'} ${
 					disabled ? 'opacity-50' : 'focus-within:border-app-strong focus-within:ring-2 focus-within:ring-app-strong'
 				}`}
 			>
@@ -1189,7 +1187,7 @@ const RichTextEditor = ({
 				{panel === 'table' && <TablePanel {...panelProps} />}
 			</FloatingPanel>
 			{error ? (
-				<span id={errorId} className="text-xs text-red-700 dark:text-red-400">
+				<span id={errorId} className="text-xs text-status-danger-text">
 					{error}
 				</span>
 			) : (
