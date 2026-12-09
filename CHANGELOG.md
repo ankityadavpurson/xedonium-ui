@@ -14,6 +14,10 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 - `ConfirmDialog`: `secondaryAction: { label, onClick, variant?, disabled?, busy?, busyLabel? }` adds a third button between Cancel and Confirm, for example "Delete read" next to "Delete all". It is disabled while the dialog is `busy`. Set `busy` on it too and the spinner shows on it instead of on Confirm (#141).
 - `ConfirmDialog`: `busyIcon` replaces the fan spinner shown while `busy`, for example with the app's `Loader`. `null` shows the busy label alone (#141).
 - `Modal`: `stackFooterBelow="sm" | "md"` stacks the footer's buttons full width below that breakpoint, with the last one (the main action) on top (#141).
+- Icons: `PanelLeftCloseIcon`, `PanelLeftOpenIcon`, `PanelRightCloseIcon` and `PanelRightOpenIcon`, in the same square style as `PanelLeftIcon` (#141).
+- `AppShell`: the user can collapse and expand the sidebar. The `sidebar` function also receives `setCollapsed` (undefined in the drawer), to pass to `Sidebar onCollapsedChange`. The user's choice wins over `sidebarCollapsedBelow`. `sidebarCollapsed` with `onSidebarCollapsedChange` controls it, `defaultSidebarCollapsed` sets where it starts, and `sidebarCollapsedStorageKey` remembers it in `localStorage`, shared by every shell with the same key (#141).
+- `AppShell`: `drawerBelow` sets where the drawer takes over (`sm`, `md`, `lg` or `xl`, default `md`), and `sidebarCollapsedBelow` now takes `md`, `lg`, `xl` or `2xl`. A sidebar shown inline only from `xl` is `drawerBelow="xl"` (#141).
+- `Sidebar`: `onCollapsedChange` adds a collapse / expand toggle to the header. While collapsed, the header shows `collapsedHeader` (for example just the logo), which turns into the expand button on hover and keyboard focus, with a tooltip. `collapseLabel` and `expandLabel` rename the two buttons (#141).
 
 ### Changed
 

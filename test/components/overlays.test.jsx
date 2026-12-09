@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import ActionMenu from '../../src/components/ActionMenu'
 import AppBar from '../../src/components/AppBar'
 import AppShell from '../../src/components/AppShell'
+import Sidebar from '../../src/components/Sidebar'
 import ConfirmDialog from '../../src/components/ConfirmDialog'
 import Drawer from '../../src/components/Drawer'
 import FloatingPanel from '../../src/components/FloatingPanel'
@@ -860,12 +861,12 @@ describe('AppShell', () => {
 				Main
 			</AppShell>
 		)
-		expect(seen).toContainEqual({ inDrawer: false, collapsed: true })
+		expect(seen).toContainEqual(expect.objectContaining({ inDrawer: false, collapsed: true }))
 		fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
-		expect(seen).toContainEqual({ inDrawer: true, collapsed: false })
+		expect(seen).toContainEqual(expect.objectContaining({ inDrawer: true, collapsed: false }))
 		matches = true
 		act(() => listeners.forEach(cb => cb({ matches: true })))
-		expect(seen).toContainEqual({ inDrawer: false, collapsed: false })
+		expect(seen).toContainEqual(expect.objectContaining({ inDrawer: false, collapsed: false }))
 		window.matchMedia = original
 	})
 
@@ -1038,5 +1039,122 @@ describe('ActionMenu groups with items', () => {
 		fireEvent.click(screen.getByRole('button', { name: 'Actions' }))
 		expect(screen.getAllByRole('menuitem')).toHaveLength(2)
 		expect(screen.getByRole('group', { name: 'Page' })).toHaveTextContent('Add site')
+	})
+})
+
+describe('AppShell sidebar collapse', () => {
+	const items = [
+		{ key: 'lab', label: 'Lab', icon: <span>L</span> },
+		{ key: 'bananas', label: 'Bananas', icon: <span>B</span> },
+	]
+	// The query that matches, if any; records every query asked
+	const mockMedia = (matching = null) => {
+		const queries = []
+		window.matchMedia = query => {
+			queries.push(query)
+			return { matches: query === matching, media: query, addEventListener: () => {}, removeEventListener: () => {} }
+		}
+		return queries
+	}
+	const Shell = props => (
+		<AppShell
+			header="Gru's lab"
+			sidebar={(close, { collapsed, setCollapsed }) => (
+				<Sidebar items={items} collapsed={collapsed} onCollapsedChange={setCollapsed} header="Minions" />
+			)}
+			{...props}
+		>
+			Main
+		</AppShell>
+	)
+	const inlineNav = () => document.querySelector('aside nav')
+	let original
+	beforeEach(() => {
+		original = window.matchMedia
+		window.localStorage.clear()
+	})
+	afterEach(() => {
+		window.matchMedia = original
+	})
+
+	it('lets the user collapse and expand, and their choice wins over the width', () => {
+		mockMedia() // narrower than lg: the width rule collapses it
+		const onChange = vi.fn()
+		render(<Shell sidebarCollapsedBelow="lg" onSidebarCollapsedChange={onChange} />)
+		expect(inlineNav()).toHaveClass('w-14')
+		fireEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }))
+		expect(onChange).toHaveBeenLastCalledWith(false)
+		expect(inlineNav()).toHaveClass('w-60')
+		fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
+		expect(onChange).toHaveBeenLastCalledWith(true)
+		expect(inlineNav()).toHaveClass('w-14')
+	})
+
+	it('starts from defaultSidebarCollapsed, and follows the controlled value', () => {
+		mockMedia('(min-width: 1024px)')
+		const { unmount } = render(<Shell defaultSidebarCollapsed />)
+		expect(inlineNav()).toHaveClass('w-14')
+		unmount()
+
+		const onChange = vi.fn()
+		const { rerender } = render(<Shell sidebarCollapsed onSidebarCollapsedChange={onChange} />)
+		fireEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }))
+		expect(onChange).toHaveBeenCalledWith(false)
+		expect(inlineNav()).toHaveClass('w-14') // controlled: it waits for the prop
+		rerender(<Shell sidebarCollapsed={false} onSidebarCollapsedChange={onChange} />)
+		expect(inlineNav()).toHaveClass('w-60')
+	})
+
+	it('remembers the choice under sidebarCollapsedStorageKey, shared by every shell with that key', () => {
+		mockMedia('(min-width: 1024px)')
+		const { unmount } = render(
+			<>
+				<Shell sidebarCollapsedStorageKey="gru-sidebar" />
+				<Shell sidebarCollapsedStorageKey="gru-sidebar" />
+			</>
+		)
+		fireEvent.click(screen.getAllByRole('button', { name: 'Collapse sidebar' })[0])
+		expect(window.localStorage.getItem('gru-sidebar')).toBe('true')
+		expect(document.querySelectorAll('aside nav.w-14')).toHaveLength(2)
+		unmount()
+		render(<Shell sidebarCollapsedStorageKey="gru-sidebar" />)
+		expect(inlineNav()).toHaveClass('w-14')
+	})
+
+	it('falls back to the default or the width when nothing valid is stored, or storage is blocked', () => {
+		mockMedia('(min-width: 1024px)')
+		window.localStorage.setItem('gru-sidebar', 'banana')
+		const { unmount } = render(<Shell sidebarCollapsedStorageKey="gru-sidebar" defaultSidebarCollapsed />)
+		expect(inlineNav()).toHaveClass('w-14')
+		unmount()
+
+		vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+			throw new Error('blocked')
+		})
+		vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+			throw new Error('blocked')
+		})
+		render(<Shell sidebarCollapsedStorageKey="gru-sidebar" />)
+		expect(inlineNav()).toHaveClass('w-60')
+		expect(() => fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))).not.toThrow()
+	})
+
+	it('takes other breakpoints for the drawer and the icon rail', () => {
+		const queries = mockMedia()
+		render(<Shell drawerBelow="xl" sidebarCollapsedBelow="2xl" />)
+		expect(screen.getByRole('button', { name: 'Open menu' }).parentElement).toHaveClass('xl:hidden')
+		expect(document.querySelector('aside')).toHaveClass('hidden', 'xl:block')
+		expect(queries).toContain('(min-width: 1280px)')
+		expect(queries).toContain('(min-width: 1536px)')
+		expect(inlineNav()).toHaveClass('w-14')
+	})
+
+	it('gives the drawer copy no collapse toggle', () => {
+		mockMedia()
+		render(<Shell />)
+		fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+		const drawer = screen.getByRole('dialog')
+		expect(drawer.querySelector('[aria-label="Collapse sidebar"]')).toBeNull()
+		expect(drawer.querySelector('[aria-label="Expand sidebar"]')).toBeNull()
 	})
 })

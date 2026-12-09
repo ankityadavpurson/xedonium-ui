@@ -2050,6 +2050,20 @@ const props = {
 			['header', 'ReactNode', '', 'Content above the list.'],
 			['footer', 'ReactNode', '', 'Content below the list.'],
 			['collapsed', 'boolean', 'false', 'Icons only (give every item an `icon`).'],
+			[
+				'onCollapsedChange',
+				'(collapsed: boolean) => void',
+				'',
+				'Adds a collapse / expand toggle to the header. Collapsed, the header turns into the expand button on hover and focus.',
+			],
+			[
+				'collapsedHeader',
+				'ReactNode',
+				'header',
+				'Header shown while collapsed, e.g. just the logo. With `onCollapsedChange` it sits inside a button, so keep it non-interactive.',
+			],
+			['collapseLabel', 'string', "'Collapse sidebar'", 'Name and tooltip of the collapse button.'],
+			['expandLabel', 'string', "'Expand sidebar'", 'Name and tooltip of the expand button.'],
 			...link,
 			['label', 'string', "'Sidebar'", 'Accessible name.'],
 			className,
@@ -2074,10 +2088,40 @@ const props = {
 	appshell: {
 		AppShell: [
 			[
+				'drawerBelow',
+				"'sm' | 'md' | 'lg' | 'xl'",
+				"'md'",
+				'Below this breakpoint the sidebar moves into a drawer behind a menu button.',
+			],
+			[
 				'sidebarCollapsedBelow',
-				"'lg'",
+				"'md' | 'lg' | 'xl' | '2xl'",
 				'',
-				'Show the inline sidebar as an icon rail between `md` and this breakpoint; a `sidebar` function receives `collapsed`.',
+				'Show the inline sidebar as an icon rail from `drawerBelow` up to this breakpoint; a `sidebar` function receives `collapsed`.',
+			],
+			[
+				'sidebarCollapsed',
+				'boolean',
+				'',
+				'Collapse the inline sidebar to the icon rail, whatever the width (controlled).',
+			],
+			[
+				'defaultSidebarCollapsed',
+				'boolean',
+				'',
+				"The user's starting choice when `sidebarCollapsed` is not set; leave it out to follow `sidebarCollapsedBelow`.",
+			],
+			[
+				'onSidebarCollapsedChange',
+				'(collapsed: boolean) => void',
+				'',
+				'Called when the sidebar asks to collapse or expand (through `setCollapsed`).',
+			],
+			[
+				'sidebarCollapsedStorageKey',
+				'string',
+				'',
+				"Remember the user's choice in `localStorage` under this key (when `sidebarCollapsed` is not set).",
 			],
 			[
 				'sidebarFullHeight',
@@ -2095,9 +2139,9 @@ const props = {
 			['header', 'ReactNode', '', 'Header content.'],
 			[
 				'sidebar',
-				'ReactNode | (close, { inDrawer, collapsed }) => ReactNode',
+				'ReactNode | (close, { inDrawer, collapsed, setCollapsed }) => ReactNode',
 				'',
-				'Sidebar; a function receives `close` for the mobile drawer, and whether it is in the drawer or the icon rail.',
+				'Sidebar; a function receives `close` for the mobile drawer, whether it is in the drawer or the icon rail, and `setCollapsed` (undefined in the drawer) to pass to `Sidebar onCollapsedChange`.',
 			],
 			['sidebarTitle', 'string', "'Menu'", 'Title of the mobile drawer.'],
 			['children', 'ReactNode', '', 'Main content.'],

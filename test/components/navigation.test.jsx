@@ -478,3 +478,61 @@ describe('VirtualList', () => {
 		expect(screen.getAllByRole('listitem')).toHaveLength(2)
 	})
 })
+
+describe('Sidebar collapse toggle', () => {
+	const items = [{ key: 'lab', label: 'Lab', icon: <span>L</span> }]
+
+	it('adds a collapse button beside the header when expanded', () => {
+		const onCollapsedChange = vi.fn()
+		render(<Sidebar items={items} header={<span>Minions</span>} onCollapsedChange={onCollapsedChange} />)
+		expect(screen.getByText('Minions')).toBeInTheDocument()
+		fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
+		expect(onCollapsedChange).toHaveBeenCalledWith(true)
+		expect(screen.queryByRole('button', { name: 'Expand sidebar' })).toBeNull()
+	})
+
+	it('turns the collapsed logo into the expand button', () => {
+		const onCollapsedChange = vi.fn()
+		render(
+			<Sidebar
+				items={items}
+				collapsed
+				header={<span>Minions</span>}
+				collapsedHeader={<span data-testid="logo">M</span>}
+				onCollapsedChange={onCollapsedChange}
+			/>
+		)
+		const expand = screen.getByRole('button', { name: 'Expand sidebar' })
+		expect(expand).toContainElement(screen.getByTestId('logo'))
+		expect(screen.queryByText('Minions')).toBeNull()
+		// the logo hides and the expand icon shows on hover and keyboard focus
+		expect(screen.getByTestId('logo').parentElement).toHaveClass(
+			'group-hover:invisible',
+			'group-focus-visible:invisible'
+		)
+		expect(expand.querySelectorAll('svg')).toHaveLength(1)
+		fireEvent.click(expand)
+		expect(onCollapsedChange).toHaveBeenCalledWith(false)
+	})
+
+	it('shows only the expand icon when there is no header, and takes custom labels', () => {
+		const onCollapsedChange = vi.fn()
+		const { rerender } = render(
+			<Sidebar items={items} collapsed onCollapsedChange={onCollapsedChange} expandLabel="Show bananas" />
+		)
+		const expand = screen.getByRole('button', { name: 'Show bananas' })
+		expect(expand.children).toHaveLength(1)
+		rerender(<Sidebar items={items} onCollapsedChange={onCollapsedChange} collapseLabel="Hide bananas" />)
+		fireEvent.click(screen.getByRole('button', { name: 'Hide bananas' }))
+		expect(onCollapsedChange).toHaveBeenCalledWith(true)
+	})
+
+	it('shows the collapsed header without a toggle when onCollapsedChange is not set', () => {
+		const { rerender } = render(<Sidebar items={items} collapsed header="Minions" collapsedHeader="M" />)
+		expect(screen.getByText('M')).toBeInTheDocument()
+		expect(screen.queryByText('Minions')).toBeNull()
+		expect(screen.queryByRole('button', { name: /sidebar/ })).toBeNull()
+		rerender(<Sidebar items={items} collapsed header="Minions" />)
+		expect(screen.getByText('Minions')).toBeInTheDocument()
+	})
+})

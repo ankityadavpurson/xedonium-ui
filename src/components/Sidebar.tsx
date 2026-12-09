@@ -1,4 +1,6 @@
 import type { ElementType, ReactElement, ReactNode } from 'react'
+import PanelLeftCloseIcon from './icons/PanelLeftClose'
+import PanelLeftOpenIcon from './icons/PanelLeftOpen'
 import Tooltip from './Tooltip'
 
 export interface SidebarItem {
@@ -27,6 +29,17 @@ export interface SidebarProps {
 	footer?: ReactNode
 	/** Icons only (give every item an `icon`). */
 	collapsed?: boolean
+	/**
+	 * Adds a collapse / expand toggle to the header and is called with the new value. Collapsed, the header shows
+	 * `collapsedHeader` (e.g. the logo), which turns into the expand button on hover and focus.
+	 */
+	onCollapsedChange?: (collapsed: boolean) => void
+	/** Header shown while collapsed (default `header`). With `onCollapsedChange` it sits inside a button, so keep it non-interactive. */
+	collapsedHeader?: ReactNode
+	/** Name and tooltip of the collapse button (default "Collapse sidebar"). */
+	collapseLabel?: string
+	/** Name and tooltip of the expand button (default "Expand sidebar"). */
+	expandLabel?: string
 	/** Swap in a router link, e.g. `linkComponent={Link} linkProp="to"`. */
 	linkComponent?: ElementType
 	linkProp?: string
@@ -61,7 +74,12 @@ export interface SidebarProps {
  * `bordered={false}` removes the separators; `density` sets the item height; `headerClassName` / `listClassName` replace
  * the header and list padding. `divider: true` adds a plain rule; `borderRight` and `bordered` can differ;
  * `width`, `textCase`, `iconSize` and `itemClassName` adjust the size and look of the rows.
+ * `onCollapsedChange` adds a collapse / expand toggle to the header; collapsed, `collapsedHeader` (the logo) becomes the
+ * expand button on hover and focus.
  */
+const TOGGLE =
+	'relative inline-flex h-8 w-8 shrink-0 items-center justify-center text-app-muted transition hover:bg-app-bg hover:text-app-text focus-visible:-outline-offset-2'
+
 const DENSITY: Record<'dense' | 'default' | 'comfortable', string> = {
 	dense: 'py-1.5',
 	default: 'py-2',
@@ -75,6 +93,10 @@ const Sidebar = ({
 	header,
 	footer,
 	collapsed = false,
+	onCollapsedChange,
+	collapsedHeader,
+	collapseLabel = 'Collapse sidebar',
+	expandLabel = 'Expand sidebar',
 	linkComponent: Link = 'a',
 	linkProp = 'href',
 	label = 'Sidebar',
@@ -169,13 +191,55 @@ const Sidebar = ({
 		)
 	}
 
+	const shownHeader = collapsed ? (collapsedHeader ?? header) : header
+	let headerContent: ReactNode = shownHeader
+	if (onCollapsedChange && collapsed) {
+		// The logo stays in place; on hover or keyboard focus the expand icon replaces it
+		headerContent = (
+			<Tooltip text={expandLabel} placement="right" className="flex w-full justify-center">
+				<button
+					type="button"
+					aria-label={expandLabel}
+					onClick={() => onCollapsedChange(false)}
+					className={`group ${TOGGLE}`}
+				>
+					{shownHeader ? (
+						<>
+							<span className="flex items-center justify-center group-hover:invisible group-focus-visible:invisible">
+								{shownHeader}
+							</span>
+							<span className="absolute inset-0 hidden items-center justify-center group-hover:flex group-focus-visible:flex">
+								<PanelLeftOpenIcon />
+							</span>
+						</>
+					) : (
+						<PanelLeftOpenIcon />
+					)}
+				</button>
+			</Tooltip>
+		)
+	} else if (onCollapsedChange) {
+		headerContent = (
+			<div className="flex items-center gap-2">
+				<div className="min-w-0 flex-1">{shownHeader}</div>
+				<Tooltip text={collapseLabel} placement="right">
+					<button type="button" aria-label={collapseLabel} onClick={() => onCollapsedChange(true)} className={TOGGLE}>
+						<PanelLeftCloseIcon />
+					</button>
+				</Tooltip>
+			</div>
+		)
+	}
+
 	return (
 		<nav
 			aria-label={label}
 			className={`flex h-full flex-col bg-app-card ${borderRight ? 'border-r border-app-border' : ''} ${collapsed ? 'w-14' : width} ${className}`}
 		>
-			{header && (
-				<div className={`shrink-0 ${bordered ? 'border-b border-app-border' : ''} ${headerClassName}`}>{header}</div>
+			{headerContent && (
+				<div className={`shrink-0 ${bordered ? 'border-b border-app-border' : ''} ${headerClassName}`}>
+					{headerContent}
+				</div>
 			)}
 			<ul className={`m-0 flex-1 list-none overflow-y-auto p-0 ${listClassName}`}>
 				{items.map(item => renderItem(item))}

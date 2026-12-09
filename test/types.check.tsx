@@ -2,6 +2,7 @@
 // reject what they should. Every `@ts-expect-error` below fails the typecheck if the line starts to compile.
 import {
 	Accordion,
+	AppShell,
 	Button,
 	ButtonGroup,
 	ConfirmDialog,
@@ -16,6 +17,7 @@ import {
 	PipelineGraph,
 	PasswordStrengthInfo,
 	Select,
+	Sidebar,
 	Toast,
 	useDebouncedValue,
 	useNetworkStatus,
@@ -79,6 +81,20 @@ export const valid = (
 		<NetworkConnection variant="banner" probeUrl="/ping" onStatusChange={status => status.toUpperCase()} />
 		<Modal open onClose={() => {}} fullScreenToggle defaultFullScreen />
 		<Modal open onClose={() => {}} stackFooterBelow="sm" />
+		<AppShell
+			drawerBelow="xl"
+			sidebarCollapsedBelow="2xl"
+			defaultSidebarCollapsed
+			sidebarCollapsedStorageKey="minion-hq-sidebar"
+			onSidebarCollapsedChange={collapsed => void collapsed}
+			sidebar={(close, { collapsed, setCollapsed }) => (
+				<Sidebar items={[]} collapsed={collapsed} onCollapsedChange={setCollapsed} collapsedHeader="M" />
+			)}
+		/>
+		{/* @ts-expect-error the drawer is never shown from 2xl only */}
+		<AppShell drawerBelow="2xl" />
+		{/* @ts-expect-error the icon rail cannot end below the smallest drawer breakpoint */}
+		<AppShell sidebarCollapsedBelow="sm" />
 		<ConfirmDialog
 			open
 			onClose={() => {}}
