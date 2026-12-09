@@ -8,7 +8,14 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+### Changed
+
+- `useAppTheme`: `favicon` now defaults to `false`, the same as on `ThemeProvider`. Calling the hook directly no longer replaces the page's favicon with the fan icon. Pass `favicon: true` to keep it (#141).
+- With `favicon` on, the theme only writes `<link id="app-favicon">`, which it adds after the page's icon links if it is missing. It no longer rewrites the first `<link rel="icon">` of the page, so an app's own icons are left alone (#141).
+
 ### Fixed
+
+- Theme: switching the theme while the tab is hidden, for example from another tab or a script, no longer logs `InvalidStateError: Transition was aborted because of invalid state (Document hidden)`. The view transition is skipped while the page is hidden, and an aborted transition's `ready` and `updateCallbackDone` rejections are caught. The theme still changes in both cases (#141).
 
 - `Tooltip`: long text with no spaces, such as a hash or a URL, now wraps inside the tooltip instead of running past its right edge. The overflowing text had no background behind it, so content beside the tooltip, such as a `Badge`, showed through and looked as if it were drawn on top (#139).
 

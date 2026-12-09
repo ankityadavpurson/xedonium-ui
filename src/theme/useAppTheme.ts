@@ -6,9 +6,13 @@ import { buildFaviconHref } from './favicon'
 import { getStoredThemeOverride, getSystemTheme } from './systemTheme'
 
 // Tracks the OS theme plus a user override (persisted), mirrors the result to <html data-theme>,
-// and, when `favicon` is true, sets the fan favicon for the active theme (adding the <link rel="icon"> if missing).
+// and, when `favicon` is true, sets the fan favicon for the active theme on <link id="app-favicon"> (adding it if missing).
 export interface UseAppThemeOptions {
 	storageKey?: string
+	/**
+	 * Set the fan favicon for the active theme (default `false`, as on ThemeProvider). Only `<link id="app-favicon">`
+	 * is written; it is added when missing, and any other icon link on the page is left alone.
+	 */
 	favicon?: boolean
 	faviconTitle?: string
 	/**
@@ -23,7 +27,10 @@ export interface UseAppThemeOptions {
 	defaultTheme?: ThemeMode
 }
 
-type ViewTransitionDocument = Document & { startViewTransition?: (update: () => void) => { finished: Promise<void> } }
+type ViewTransition = { finished: Promise<void>; ready?: Promise<void>; updateCallbackDone?: Promise<void> }
+type ViewTransitionDocument = Document & { startViewTransition?: (update: () => void) => ViewTransition }
+
+const ignore = () => {}
 
 const isMode = (value: unknown): value is ThemeMode => value === 'light' || value === 'dark' || value === 'system'
 
@@ -31,7 +38,7 @@ const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion:
 
 const useAppTheme = ({
 	storageKey = DEFAULT_THEME_STORAGE_KEY,
-	favicon = true,
+	favicon = false,
 	faviconTitle = '',
 	allowSystem = false,
 	defaultTheme: requestedDefault = 'system',
@@ -66,9 +73,9 @@ const useAppTheme = ({
 		document.documentElement.setAttribute('data-theme', activeTheme)
 		if (!favicon) return
 
-		// Create the <link> when the page has none, so the fan icon works without any index.html setup
-		let link = (document.getElementById('app-favicon') ??
-			document.querySelector("link[rel~='icon']")) as HTMLLinkElement | null
+		// Only the link marked `app-favicon` is managed; it is added (after any icon links of the app's own, so it
+		// wins) when missing, so the fan icon works without any index.html setup
+		let link = document.getElementById('app-favicon') as HTMLLinkElement | null
 		if (!link) {
 			link = document.createElement('link')
 			link.id = 'app-favicon'
@@ -80,15 +87,15 @@ const useAppTheme = ({
 	}, [activeTheme, favicon, faviconTitle])
 
 	// Crossfades the whole page with the View Transitions API (the colour transitions are paused meanwhile so the
-	// new snapshot is not captured half-faded). Browsers without it, and users who prefer reduced motion, just
-	// get the per-element colour transitions from styles.css.
+	// new snapshot is not captured half-faded). Browsers without it, users who prefer reduced motion, and hidden
+	// tabs (where the browser aborts the transition) just get the per-element colour transitions from styles.css.
 	const setThemeMode = (mode: ThemeMode) => {
 		// Choosing the default clears the saved choice; anything else is saved (including `system` under a light / dark default)
 		const override = mode === defaultTheme ? null : mode
 		const next: Theme = mode === 'system' ? systemTheme : mode
 		const root = document.documentElement
 		const doc = document as ViewTransitionDocument
-		if (next === activeTheme || !doc.startViewTransition || prefersReducedMotion()) {
+		if (next === activeTheme || !doc.startViewTransition || doc.hidden || prefersReducedMotion()) {
 			setChoice(override)
 			return
 		}
@@ -101,6 +108,10 @@ const useAppTheme = ({
 		)
 		const done = () => root.removeAttribute('data-theme-switching')
 		transition.finished.then(done, done)
+		// An aborted transition (for example the tab is hidden mid-switch) rejects these too; the update callback
+		// still runs, so the theme changes either way and the rejections are only noise
+		transition.ready?.catch(ignore)
+		transition.updateCallbackDone?.catch(ignore)
 	}
 
 	const toggleTheme = () => {
