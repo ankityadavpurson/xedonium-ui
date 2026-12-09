@@ -8,6 +8,8 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+## [1.30.2] - 2026-12-09
+
 ### Changed
 
 - `useAppTheme`: `favicon` now defaults to `false`, the same as on `ThemeProvider`. Calling the hook directly no longer replaces the page's favicon with the fan icon. Pass `favicon: true` to keep it (#141).
