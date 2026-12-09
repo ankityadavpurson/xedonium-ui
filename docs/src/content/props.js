@@ -1005,6 +1005,12 @@ const props = {
 	tooltip: {
 		Tooltip: [
 			['onlyIfTruncated', 'boolean', 'false', 'Show only when text inside the trigger is cut off (ellipsis).'],
+			[
+				'fullWidth',
+				'boolean',
+				'false',
+				'Stretch the wrapper and the trigger to the full width, e.g. sidebar rows. Without it the wrapper is `inline-flex`.',
+			],
 			['text', 'string', '', 'Tooltip text.'],
 			['as', 'ElementType', "'span'", 'Wrapper element. Use "g" to put a tooltip on SVG shapes.'],
 			[
@@ -1187,6 +1193,12 @@ const props = {
 			],
 			['as', 'ElementType', "'div'", 'Container element; use "form" with `onSubmit` for a form dialog.'],
 			['footer', 'ReactNode', '', 'Footer actions.'],
+			[
+				'stackFooterBelow',
+				"'sm' | 'md'",
+				'',
+				"Below this breakpoint, stack the footer's direct children full width, the last one on top.",
+			],
 			className,
 			children,
 			['...containerProps', '', '', 'Passed to the container element.'],
@@ -1202,7 +1214,21 @@ const props = {
 			['busy', 'boolean', 'false', 'Shows a spinner on the confirm button and ignores dismissal.'],
 			['confirmLabel', 'string', "'Confirm'", 'Confirm button text.'],
 			['busyLabel', 'string', '', 'Confirm button text while busy.'],
+			['busyIcon', 'ReactNode', '<FanFavicon />', 'Indicator next to the busy label; `null` shows the label alone.'],
 			['cancelLabel', 'string', "'Cancel'", 'Cancel button text.'],
+			[
+				'confirmButtonProps',
+				'ConfirmDialogButtonProps',
+				'',
+				'Props for the confirm button, such as `aria-label`, `data-testid`, `className` or `tooltip`.',
+			],
+			['cancelButtonProps', 'ConfirmDialogButtonProps', '', 'Props for the cancel button.'],
+			[
+				'secondaryAction',
+				'{ label, onClick, variant?, disabled?, busy?, busyLabel?, ...buttonProps }',
+				'',
+				'A third button between Cancel and Confirm (`secondary` style by default). Set `busy` on it while its action runs to move the spinner to it.',
+			],
 			['confirmDisabled', 'boolean', 'false', 'Disables the confirm button, e.g. until the user types a phrase.'],
 			[
 				'confirmVariant',
@@ -1211,6 +1237,12 @@ const props = {
 				'Style of the confirm button; defaults to "danger" for the danger tone, otherwise "default".',
 			],
 			['maxWidth', 'string', "'max-w-md'", 'Tailwind max-width class for the dialog.'],
+			[
+				'stackFooterBelow',
+				"'sm' | 'md' | false",
+				"'sm'",
+				'Below this breakpoint the buttons stack full width with Confirm on top; `false` keeps one row.',
+			],
 			['error', 'string', '', 'Error message shown in the dialog.'],
 			children,
 		],
@@ -2024,6 +2056,20 @@ const props = {
 			['header', 'ReactNode', '', 'Content above the list.'],
 			['footer', 'ReactNode', '', 'Content below the list.'],
 			['collapsed', 'boolean', 'false', 'Icons only (give every item an `icon`).'],
+			[
+				'onCollapsedChange',
+				'(collapsed: boolean) => void',
+				'',
+				'Adds a collapse / expand toggle to the header. Collapsed, the header turns into the expand button on hover and focus.',
+			],
+			[
+				'collapsedHeader',
+				'ReactNode',
+				'header',
+				'Header shown while collapsed, e.g. just the logo. With `onCollapsedChange` it sits inside a button, so keep it non-interactive.',
+			],
+			['collapseLabel', 'string', "'Collapse sidebar'", 'Name and tooltip of the collapse button.'],
+			['expandLabel', 'string', "'Expand sidebar'", 'Name and tooltip of the expand button.'],
 			...link,
 			['label', 'string', "'Sidebar'", 'Accessible name.'],
 			className,
@@ -2048,10 +2094,40 @@ const props = {
 	appshell: {
 		AppShell: [
 			[
+				'drawerBelow',
+				"'sm' | 'md' | 'lg' | 'xl'",
+				"'md'",
+				'Below this breakpoint the sidebar moves into a drawer behind a menu button.',
+			],
+			[
 				'sidebarCollapsedBelow',
-				"'lg'",
+				"'md' | 'lg' | 'xl' | '2xl'",
 				'',
-				'Show the inline sidebar as an icon rail between `md` and this breakpoint; a `sidebar` function receives `collapsed`.',
+				'Show the inline sidebar as an icon rail from `drawerBelow` up to this breakpoint; a `sidebar` function receives `collapsed`.',
+			],
+			[
+				'sidebarCollapsed',
+				'boolean',
+				'',
+				'Collapse the inline sidebar to the icon rail, whatever the width (controlled).',
+			],
+			[
+				'defaultSidebarCollapsed',
+				'boolean',
+				'',
+				"The user's starting choice when `sidebarCollapsed` is not set; leave it out to follow `sidebarCollapsedBelow`.",
+			],
+			[
+				'onSidebarCollapsedChange',
+				'(collapsed: boolean) => void',
+				'',
+				'Called when the sidebar asks to collapse or expand (through `setCollapsed`).',
+			],
+			[
+				'sidebarCollapsedStorageKey',
+				'string',
+				'',
+				"Remember the user's choice in `localStorage` under this key (when `sidebarCollapsed` is not set).",
 			],
 			[
 				'sidebarFullHeight',
@@ -2069,9 +2145,9 @@ const props = {
 			['header', 'ReactNode', '', 'Header content.'],
 			[
 				'sidebar',
-				'ReactNode | (close, { inDrawer, collapsed }) => ReactNode',
+				'ReactNode | (close, { inDrawer, collapsed, setCollapsed }) => ReactNode',
 				'',
-				'Sidebar; a function receives `close` for the mobile drawer, and whether it is in the drawer or the icon rail.',
+				'Sidebar; a function receives `close` for the mobile drawer, whether it is in the drawer or the icon rail, and `setCollapsed` (undefined in the drawer) to pass to `Sidebar onCollapsedChange`.',
 			],
 			['sidebarTitle', 'string', "'Menu'", 'Title of the mobile drawer.'],
 			['children', 'ReactNode', '', 'Main content.'],

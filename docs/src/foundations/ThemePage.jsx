@@ -103,7 +103,7 @@ function ThemeMenu() {
 		<H2>Avoiding a flash</H2>
 		<Markdown>
 			{
-				'`ThemeProvider` sets `data-theme` once the app has hydrated, so server-rendered pages can show the wrong theme for a moment. [`getThemeInitScript`](/theme/getthemeinitscript) returns a small inline script that applies the saved choice, or the default, before the first paint. Pass it the same `storageKey` and `defaultTheme` as the provider.'
+				'`ThemeProvider` sets `data-theme` once the app has hydrated, so server-rendered pages can show the wrong theme for a moment. [`getThemeInitScript`](/theme/getthemeinitscript) returns a small inline script that applies the saved choice, or the default, before the first paint. Pass it the same `storageKey` and `defaultTheme` as the provider. It also sets `color-scheme`, and with `background` the page colour, until the stylesheet loads. For a static `index.html`, load `xedonium/theme-init.js` (the script with the default options) instead.'
 			}
 		</Markdown>
 		<CodeBlock
@@ -125,7 +125,7 @@ function ThemeMenu() {
 		<H2>Reference</H2>
 		<Markdown>
 			{
-				"- [`ThemeProvider`](/theme/themeprovider) takes `storageKey`, `favicon`, `faviconTitle`, `allowSystem` and `defaultTheme`.\n- [`useTheme()`](/theme/usetheme) returns `{ activeTheme, themeMode, setThemeMode, allowSystem, toggleTheme }`.\n- [`ThemeToggle`](/theme/themetoggle) is a ready-made button for `toggleTheme`.\n- [`useAppTheme`](/theme/useapptheme) is the hook behind the provider, for use without a context.\n- [`buildFaviconHref(theme)`](/theme/buildfaviconhref) builds a theme-colored favicon data URL.\n- [`getThemeInitScript()`](/theme/getthemeinitscript) returns an inline script that sets the theme before the first paint.\n\nAll of them are documented, with examples, in the [Theme](/theme) section.\n\nTailwind's `dark:` variant is wired to the same attribute by the preset (`darkMode: ['selector', '[data-theme=\"dark\"]']`). `data-theme` always holds the resolved theme (`light` or `dark`), never `system`, so your own CSS only needs to handle those two."
+				"- [`ThemeProvider`](/theme/themeprovider) takes `storageKey`, `favicon`, `faviconTitle`, `faviconHref`, `faviconMode`, `allowSystem` and `defaultTheme`.\n- [`useTheme()`](/theme/usetheme) returns `{ activeTheme, themeMode, setThemeMode, allowSystem, toggleTheme }`.\n- [`ThemeToggle`](/theme/themetoggle) is a ready-made button for `toggleTheme`.\n- [`useAppTheme`](/theme/useapptheme) is the hook behind the provider, for use without a context.\n- [`buildFaviconHref(theme)`](/theme/buildfaviconhref) builds a theme-colored favicon data URL. `faviconHref` swaps in your own light and dark icons, and `faviconMode=\"system\"` makes the favicon follow the browser's colour scheme, as the tab strip does, instead of the app's theme.\n- [`getThemeInitScript()`](/theme/getthemeinitscript) returns an inline script that sets the theme before the first paint.\n\nAll of them are documented, with examples, in the [Theme](/theme) section.\n\nTailwind's `dark:` variant is wired to the same attribute by the preset (`darkMode: ['selector', '[data-theme=\"dark\"]']`). `data-theme` always holds the resolved theme (`light` or `dark`), never `system`, so your own CSS only needs to handle those two."
 			}
 		</Markdown>
 	</Page>

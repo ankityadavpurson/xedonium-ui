@@ -6,6 +6,7 @@ import Button from './Button'
 import FloatingPanel from './FloatingPanel'
 import { ABSOLUTE, ItemBody, MenuGroup, groupItems, isExternalLink } from './menuItemParts'
 import type { ButtonVariant } from './buttonClass'
+import { useLinkComponent } from './LinkProvider'
 
 export interface ActionMenuItem {
 	key: string
@@ -47,8 +48,8 @@ export interface ActionMenuProps {
 
 const TONES: Record<'default' | 'warning' | 'danger', string> = {
 	default: 'text-app-text hover:bg-app-bg',
-	warning: 'text-amber-700 hover:bg-amber-400/10 dark:text-amber-400',
-	danger: 'text-red-700 hover:bg-red-500/10 focus-visible:bg-red-500/10 dark:text-red-400',
+	warning: 'text-status-warning-text hover:bg-status-warning/10',
+	danger: 'text-status-danger-text hover:bg-status-danger/10 focus-visible:bg-status-danger/10',
 }
 
 /**
@@ -68,10 +69,11 @@ const ActionMenu = ({
 	variant = 'secondary',
 	items,
 	placement = 'bottom-start',
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	className = '',
 }: ActionMenuProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const [open, setOpen] = useState(false)
 	const rootRef = useRef<HTMLDivElement>(null)
 	const panelRef = useRef<HTMLDivElement>(null)

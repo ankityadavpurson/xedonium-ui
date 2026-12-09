@@ -27,10 +27,10 @@ export interface BadgeProps extends ComponentPropsWithoutRef<'span'> {
 const colorClasses: Record<BadgeColor, string> = {
 	default: 'bg-app-strong text-app-bg',
 	secondary: 'bg-app-muted text-app-bg',
-	success: 'bg-emerald-700 text-white',
-	danger: 'bg-red-600 text-white',
-	warning: 'bg-amber-400 text-black',
-	info: 'bg-sky-700 text-white',
+	success: 'bg-status-success-solid text-status-success-solid-text',
+	danger: 'bg-status-danger-solid text-status-danger-solid-text',
+	warning: 'bg-status-warning-solid text-status-warning-solid-text',
+	info: 'bg-status-info-solid text-status-info-solid-text',
 }
 
 const shapeClasses: Record<BadgeShape, string> = { square: '', rounded: 'rounded', pill: 'rounded-full' }

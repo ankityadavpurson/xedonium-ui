@@ -621,7 +621,7 @@ describe('brand logos', () => {
 
 describe('icons', () => {
 	it('exports every icon', () => {
-		expect(icons.length).toBe(475)
+		expect(icons.length).toBe(479)
 	})
 
 	it.each(icons)('%s renders a decorative svg with default and custom classes', (_, Icon) => {

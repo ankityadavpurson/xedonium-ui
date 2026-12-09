@@ -827,12 +827,12 @@ describe('NetworkConnection', () => {
 
 	it('has an opaque banner with `solid`', () => {
 		const { rerender } = render(<NetworkConnection status="error" variant="banner" />)
-		expect(screen.getByRole('alert')).toHaveClass('bg-red-500/10')
+		expect(screen.getByRole('alert')).toHaveClass('bg-status-danger/10')
 		const expected = {
-			error: ['bg-red-700', 'text-white'],
-			disconnected: ['bg-amber-400', 'text-black'],
-			connecting: ['bg-amber-400', 'text-black'],
-			connected: ['bg-emerald-700', 'text-white'],
+			error: ['bg-status-danger-solid', 'text-status-danger-solid-text'],
+			disconnected: ['bg-status-warning-solid', 'text-status-warning-solid-text'],
+			connecting: ['bg-status-warning-solid', 'text-status-warning-solid-text'],
+			connected: ['bg-status-success-solid', 'text-status-success-solid-text'],
 		}
 		for (const [status, classes] of Object.entries(expected)) {
 			rerender(<NetworkConnection status={status} variant="banner" solid alwaysShow onRetry={() => {}} />)
@@ -841,13 +841,13 @@ describe('NetworkConnection', () => {
 			expect(banner.className).not.toMatch(/bg-\w+-\d+\/\d+/)
 		}
 		rerender(<NetworkConnection status="error" variant="banner" solid onRetry={() => {}} />)
-		expect(screen.getByRole('alert')).toHaveClass('bg-red-700')
+		expect(screen.getByRole('alert')).toHaveClass('bg-status-danger-solid')
 		expect(screen.getByRole('button', { name: 'Retry' })).toHaveClass('text-current')
 	})
 
 	it('ignores `solid` outside the banner', () => {
 		const { container } = render(<NetworkConnection status="error" variant="badge" solid />)
-		expect(container.innerHTML).not.toContain('bg-red-700')
+		expect(container.innerHTML).not.toContain('bg-status-danger-solid')
 	})
 
 	it('does not report the status it starts with, only changes', () => {

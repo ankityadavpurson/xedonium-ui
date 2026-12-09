@@ -2,8 +2,10 @@
 // reject what they should. Every `@ts-expect-error` below fails the typecheck if the line starts to compile.
 import {
 	Accordion,
+	AppShell,
 	Button,
 	ButtonGroup,
+	ConfirmDialog,
 	DataGrid,
 	FileExplorer,
 	Loader,
@@ -15,6 +17,7 @@ import {
 	PipelineGraph,
 	PasswordStrengthInfo,
 	Select,
+	Sidebar,
 	Toast,
 	useDebouncedValue,
 	useNetworkStatus,
@@ -77,6 +80,41 @@ export const valid = (
 		/>
 		<NetworkConnection variant="banner" probeUrl="/ping" onStatusChange={status => status.toUpperCase()} />
 		<Modal open onClose={() => {}} fullScreenToggle defaultFullScreen />
+		<Modal open onClose={() => {}} stackFooterBelow="sm" />
+		<AppShell
+			drawerBelow="xl"
+			sidebarCollapsedBelow="2xl"
+			defaultSidebarCollapsed
+			sidebarCollapsedStorageKey="minion-hq-sidebar"
+			onSidebarCollapsedChange={collapsed => void collapsed}
+			sidebar={(close, { collapsed, setCollapsed }) => (
+				<Sidebar items={[]} collapsed={collapsed} onCollapsedChange={setCollapsed} collapsedHeader="M" />
+			)}
+		/>
+		{/* @ts-expect-error the drawer is never shown from 2xl only */}
+		<AppShell drawerBelow="2xl" />
+		{/* @ts-expect-error the icon rail cannot end below the smallest drawer breakpoint */}
+		<AppShell sidebarCollapsedBelow="sm" />
+		<ConfirmDialog
+			open
+			onClose={() => {}}
+			onConfirm={() => {}}
+			confirmButtonProps={{ 'aria-label': 'Give Kevin a banana', 'data-testid': 'ok', className: 'x', tooltip: 'Hi' }}
+			cancelButtonProps={{ 'aria-label': 'Keep the bananas' }}
+			secondaryAction={{
+				label: 'Delete read',
+				onClick: () => {},
+				variant: 'warning',
+				busy: false,
+				'data-testid': 'read',
+			}}
+			busyIcon={null}
+			stackFooterBelow={false}
+		/>
+		{/* @ts-expect-error the confirm handler is onConfirm, not a button prop */}
+		<ConfirmDialog open onClose={() => {}} onConfirm={() => {}} confirmButtonProps={{ onClick: () => {} }} />
+		{/* @ts-expect-error a secondary action needs a label */}
+		<ConfirmDialog open onClose={() => {}} onConfirm={() => {}} secondaryAction={{ onClick: () => {} }} />
 		<Button variant="danger" tooltip="Hi" tooltipPlacement="top-end" onClick={() => {}} />
 		<Toast position="top-center" toasts={[{ msg: 'Saved', type: 'success' }]} />
 		<DataGrid<{ id: number; name: string }>
@@ -178,5 +216,30 @@ export const RichTextChecks = () => {
 			{/* @ts-expect-error onChange receives the value, not an event */}
 			<RichTextEditor onChange={(value: number) => void value} />
 		</>
+	)
+}
+
+// PR 5 (#141): LinkProvider, Tooltip fullWidth and the testing helpers
+import { Tooltip, LinkProvider, useLinkComponent } from '../src/index'
+import { findDialogButton, getDialogButton, getTooltipText, queryOpenDialog } from '../src/testing'
+
+const RouterLink = ({ to, children }: { to: string; children?: React.ReactNode }) => <a href={to}>{children}</a>
+
+export const AppSetupChecks = () => {
+	const { linkComponent: Link, linkProp } = useLinkComponent()
+	const button: HTMLElement = getDialogButton('Delete', { dialog: document.body, role: { hidden: true } })
+	const pending: Promise<HTMLElement> = findDialogButton(/delete/i, {}, { timeout: 500 })
+	const text: string | null = getTooltipText(button)
+	const dialog: HTMLElement | null = queryOpenDialog()
+	void [pending, text, dialog]
+	return (
+		<LinkProvider linkComponent={RouterLink} linkProp="to">
+			<Link {...{ [linkProp]: '/lair' }}>Lair</Link>
+			<Tooltip text="Kevin" fullWidth>
+				<button>Row</button>
+			</Tooltip>
+			{/* @ts-expect-error linkProp is a prop name */}
+			<LinkProvider linkProp={1} />
+		</LinkProvider>
 	)
 }

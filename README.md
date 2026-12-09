@@ -73,6 +73,8 @@ import { ThemeProvider, AppBar, PageLayout, Button } from 'xedonium'
 }
 ```
 
+**Status and link colours.** `Badge`, `Chip`, `Alert`, `Toast`, field errors and the like read `--color-status-{success,warning,danger,info}` with `-text`, `-solid` and `-solid-text` variants, and Markdown links read `--color-app-link`. Override them the same way; the [Colors & tokens](https://xedonium.com/foundations/colors) page lists every token and what it is for.
+
 `PageLayout` fills the space left in its parent (`flex-1`), so give the parent a full-height flex column (`min-h-screen flex flex-col`), as above. Without it the page sits at the top and content, such as the theme toggle, can overlap.
 
 4. Import only what you use. Every component is its own module, so subpaths load just that module. Each has a default export and a named one with the same name as in the root package:
@@ -122,11 +124,14 @@ import { Accordion, type AccordionProps, type SelectOption } from 'xedonium'
 - Forms: `Button`, `ButtonGroup`, `ButtonLink`, `FloatingActionButton`, `ToggleButton`, `ToggleButtonGroup`, `Field`, `Input`, `NumberField`, `PasswordInput`, `PasswordStrengthInfo`, `TextArea`, `RichTextEditor` (beta), `Select`, `MultiSelect`, `SearchSelect`, `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `Slider`, `Rating`, `TransferList`, `DatePicker`, `DateRangePicker`, `TimePicker`, `FileUpload`
 - Data: `Accordion`, `Badge`, `Chip`, `CodeDisplay`, `Table`, `DataGrid`, `List`, `SortableList`, `VirtualList`, `Tree`, `Pagination`, `Calendar`, `RelativeTime`, `Carousel`, `Timeline`, `Stepper`, `StatCard`, `NestedTable`, `LogViewer`, `FileExplorer`, and charts (`LineChart`, `AreaChart`, `BarChart`, `PieChart`)
 - Feedback and overlays: `Alert`, `Toast`, `Tooltip`, `Modal`, `ConfirmDialog`, `Drawer`, `Popover`, `Menu`, `ContextMenu`, `ActionMenu`, `SpeedDial`, `Backdrop`, `CommandPalette`, `NotificationCenter`, `NetworkConnection`, `Progress`, `Skeleton`, `Loader`, `FanFavicon`, `LoadingScreen`, `RackServer`
-- Media and utilities: `Avatar`, `Image`, `Video`, `Sound`, `Portal`, `FocusTrap`, `ThemeToggle`, plus 475 icons (outlines, plus filled brand logos for operating systems and databases) (see the Icons page; each is also importable as `xedonium/icons/<Name>`)
+- Media and utilities: `Avatar`, `Image`, `Video`, `Sound`, `Portal`, `FocusTrap`, `ThemeToggle`, plus 479 icons (outlines, plus filled brand logos for operating systems and databases) (see the Icons page; each is also importable as `xedonium/icons/<Name>`)
 - Hooks: `useTimedToast`, `useEscapeKey`, `useDialogFocus`, `useDismissable`, `useFlipAlign`, `useKeyboardShortcuts`, `useLeaveWarning`, `useUnsavedChanges`, `useDocumentTitle(title, suffix)`, `useDebouncedValue(value, delay, options)`, `useNetworkStatus`, `useMediaQuery(query)`, `useScrollProgress(target)`.
 - Theme: `ThemeProvider`, `useTheme`, `useAppTheme`, `buildFaviconHref`.
+- App setup: `LinkProvider`, `useLinkComponent`.
 
-`AppBar` has no router dependency. For react-router pass `linkComponent={Link} linkProp="to"`.
+Xedonium has no router dependency. For react-router, wrap the app once in `<LinkProvider linkComponent={Link} linkProp="to">` and every component that renders a link (`ButtonLink`, `Sidebar`, `Navbar`, `AppBar`, `Menu` …) uses it; a component's own `linkComponent` prop still wins.
+
+For tests, `xedonium/testing` has `getDialogButton`, `findDialogButton` and `getTooltipText` (it needs `@testing-library/dom`, which comes with `@testing-library/react`).
 
 Overlay z-indexes can be overridden with `--xd-z-modal`, `--xd-z-popover`, `--xd-z-toast`, `--xd-z-tooltip`.
 

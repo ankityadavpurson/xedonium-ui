@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
 import ThemeToggle from './ThemeToggle'
+import { useLinkComponent } from './LinkProvider'
 
 export interface AppBarLink extends Omit<ComponentPropsWithoutRef<'a'>, 'href'> {
 	href: string
@@ -47,11 +48,12 @@ const AppBar = ({
 	actions,
 	themeToggle = true,
 	hideBrandOnMobile = false,
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	maxWidth = 'max-w-5xl',
 	embedded = false,
 }: AppBarProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const Frame = embedded ? 'div' : 'header'
 	return (
 		<Frame className={embedded ? undefined : 'sticky top-0 z-40 border-b border-app-border bg-app-bg/95 backdrop-blur'}>

@@ -42,7 +42,7 @@ const Field = ({
 				aria-invalid={!!error}
 				aria-describedby={error ? errorId : helperText ? helperId : undefined}
 				className={`bg-app-bg border px-3 py-2 text-sm text-app-text placeholder:text-app-muted outline-none transition focus:ring-2 focus:ring-app-strong focus:border-app-strong ${
-					error ? 'border-red-500' : 'border-app-border'
+					error ? 'border-status-danger' : 'border-app-border'
 				}`}
 				placeholder={placeholder}
 				value={value}
@@ -50,7 +50,7 @@ const Field = ({
 				{...inputProps}
 			/>
 			{error && (
-				<span id={errorId} className="text-xs text-red-700 dark:text-red-400">
+				<span id={errorId} className="text-xs text-status-danger-text">
 					{error}
 				</span>
 			)}

@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
+import { useLinkComponent } from './LinkProvider'
 
 export interface TextLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'href'> {
 	href?: string
@@ -14,20 +15,23 @@ export interface TextLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'href
  */
 const TextLink = ({
 	href,
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	className = '',
 	children,
 	...rest
-}: TextLinkProps) => (
-	<Link
-		{...{ [linkProp]: href }}
-		className={`text-app-text underline underline-offset-2 transition hover:text-app-strong ${className}`}
-		{...rest}
-	>
-		{children}
-	</Link>
-)
+}: TextLinkProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
+	return (
+		<Link
+			{...{ [linkProp]: href }}
+			className={`text-app-text underline underline-offset-2 transition hover:text-app-strong ${className}`}
+			{...rest}
+		>
+			{children}
+		</Link>
+	)
+}
 
 export { TextLink }
 export default TextLink

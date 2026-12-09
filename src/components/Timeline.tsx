@@ -35,9 +35,9 @@ export interface TimelineProps {
 
 const DOTS: Record<TimelineTone, string> = {
 	default: 'bg-app-strong',
-	success: 'bg-emerald-500',
+	success: 'bg-status-success',
 	warning: 'bg-amber-400',
-	danger: 'bg-red-500',
+	danger: 'bg-status-danger',
 }
 
 // one color per lane, used for its line and for the dots that have no tone of their own

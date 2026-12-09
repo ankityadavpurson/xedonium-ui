@@ -2,6 +2,7 @@ import type { ElementType, MouseEventHandler, ReactNode } from 'react'
 import type { Tone } from '../types'
 import Chip from './Chip'
 import Label from './Label'
+import { useLinkComponent } from './LinkProvider'
 
 export type Trend = 'up' | 'down' | 'flat'
 
@@ -34,8 +35,8 @@ export interface StatCardProps {
 }
 
 const TRENDS: Record<Trend, string> = {
-	up: 'text-emerald-700 dark:text-emerald-400',
-	down: 'text-red-700 dark:text-red-400',
+	up: 'text-status-success-text',
+	down: 'text-status-danger-text',
 	flat: 'text-app-muted',
 }
 
@@ -54,14 +55,15 @@ const StatCard = ({
 	status,
 	statusTone = 'default',
 	href,
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	onClick,
 	disabled = false,
 	loading = false,
 	size = 'default',
 	className = '',
 }: StatCardProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const wantsLink = href !== undefined
 	const interactive = (wantsLink || !!onClick) && !disabled
 	const compact = size === 'compact'

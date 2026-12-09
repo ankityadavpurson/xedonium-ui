@@ -691,20 +691,20 @@ describe('Chip', () => {
 	it('colours by tone, optionally filled, and selection wins over tone', () => {
 		const { rerender } = render(<Chip tone="success">Active</Chip>)
 		const chip = () => screen.getByText('Active').closest('span[class*="border"]')
-		expect(chip()).toHaveClass('text-emerald-800')
+		expect(chip()).toHaveClass('text-status-success-text')
 		rerender(
 			<Chip tone="danger" filled>
 				Active
 			</Chip>
 		)
-		expect(chip()).toHaveClass('bg-red-600', 'text-white')
+		expect(chip()).toHaveClass('bg-status-danger-solid', 'text-status-danger-solid-text')
 		rerender(
 			<Chip tone="info" onClick={() => {}} selected>
 				Active
 			</Chip>
 		)
 		expect(chip()).toHaveClass('bg-app-strong')
-		expect(chip()).not.toHaveClass('bg-sky-500/10')
+		expect(chip()).not.toHaveClass('bg-status-info/10')
 	})
 
 	it('renders static text with a leading element', () => {
@@ -771,9 +771,9 @@ describe('Chip', () => {
 describe('Badge colour contrast', () => {
 	it('uses backgrounds dark enough for white text on success and info', () => {
 		const { container, rerender } = render(<Badge color="success" badgeContent="Verified" />)
-		expect(indicatorOf(container)).toHaveClass('bg-emerald-700', 'text-white')
+		expect(indicatorOf(container)).toHaveClass('bg-status-success-solid', 'text-status-success-solid-text')
 		rerender(<Badge color="info" badgeContent="New" />)
-		expect(indicatorOf(container)).toHaveClass('bg-sky-700', 'text-white')
+		expect(indicatorOf(container)).toHaveClass('bg-status-info-solid', 'text-status-info-solid-text')
 	})
 })
 

@@ -8,6 +8,41 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+### Added
+
+- `ConfirmDialog`: `confirmButtonProps` and `cancelButtonProps` pass props such as `aria-label`, `data-testid`, `className` or `tooltip` to the two buttons. The dialog keeps its own `onClick`, `disabled` and `variant` (#141).
+- `ConfirmDialog`: `secondaryAction: { label, onClick, variant?, disabled?, busy?, busyLabel? }` adds a third button between Cancel and Confirm, for example "Delete read" next to "Delete all". It is disabled while the dialog is `busy`. Set `busy` on it too and the spinner shows on it instead of on Confirm (#141).
+- `ConfirmDialog`: `busyIcon` replaces the fan spinner shown while `busy`, for example with the app's `Loader`. `null` shows the busy label alone (#141).
+- `Modal`: `stackFooterBelow="sm" | "md"` stacks the footer's buttons full width below that breakpoint, with the last one (the main action) on top (#141).
+- Icons: `PanelLeftCloseIcon`, `PanelLeftOpenIcon`, `PanelRightCloseIcon` and `PanelRightOpenIcon`, in the same square style as `PanelLeftIcon` (#141).
+- `AppShell`: the user can collapse and expand the sidebar. The `sidebar` function also receives `setCollapsed` (undefined in the drawer), to pass to `Sidebar onCollapsedChange`. The user's choice wins over `sidebarCollapsedBelow`. `sidebarCollapsed` with `onSidebarCollapsedChange` controls it, `defaultSidebarCollapsed` sets where it starts, and `sidebarCollapsedStorageKey` remembers it in `localStorage`, shared by every shell with the same key (#141).
+- `AppShell`: `drawerBelow` sets where the drawer takes over (`sm`, `md`, `lg` or `xl`, default `md`), and `sidebarCollapsedBelow` now takes `md`, `lg`, `xl` or `2xl`. A sidebar shown inline only from `xl` is `drawerBelow="xl"` (#141).
+- `Sidebar`: `onCollapsedChange` adds a collapse / expand toggle to the header. While collapsed, the header shows `collapsedHeader` (for example just the logo), which turns into the expand button on hover and keyboard focus, with a tooltip. `collapseLabel` and `expandLabel` rename the two buttons (#141).
+- Theme tokens for status colours: `--color-status-{success,warning,danger,info}` (tints and borders), with `-text` (text on the page or the tint), `-solid` (a filled background) and `-solid-text` (text on it). Tailwind classes such as `bg-status-danger/10`, `text-status-success-text` and `bg-status-info-solid` come with the preset and `tailwind-v4.css`. The defaults meet WCAG AA contrast in both themes, and a test checks it (#141).
+- Theme tokens `--color-app-link` and `--color-app-link-hover`, used by links in `Markdown` and `RichTextEditor` content. They default to `app-text` and `app-strong`, so links look the same until you set them (#141).
+- Theme token `--color-app-tint` for faint highlights (the Calendar range, selected DataGrid and Tree rows, the FileUpload drop target, the SortableList drop slot). It defaults to `app-soft`, so nothing changes until you set it (#141).
+- `getThemeInitScript`: also sets `color-scheme` for the theme before the stylesheet loads, so scrollbars and form controls do not flash in the other scheme (`colorScheme: false` turns it off). `background: { light, dark }` sets the page colour for that moment too. Both are zero-specificity rules, so `styles.css` takes over once it loads (#141).
+- `xedonium/theme-init.js`: the theme init script with the default options, as a file, for a static `index.html` (Vite, Nx, plain HTML) that cannot call the function (#141).
+- `ThemeProvider` / `useAppTheme`: `faviconHref: { light, dark }` uses your own icons instead of the fan, and `faviconMode="system"` makes the favicon follow the browser's colour scheme (which the tab strip uses) with two `<link media>` tags, instead of the app's theme (#141).
+- `LinkProvider`: set the router link once, `<LinkProvider linkComponent={Link} linkProp="to">`, instead of passing `linkComponent` / `linkProp` to every `ButtonLink`, `TextLink`, `Sidebar`, `Navbar`, `AppBar`, `Breadcrumb`, `Avatar`, `StatCard`, `NotificationCenter`, `NotFoundPage`, `Menu`, `ActionMenu`, `ContextMenu` and `Markdown`. A component's own props still win. `useLinkComponent()` gives your own components the same setting (#141).
+- `xedonium/testing`: test helpers. `getDialogButton(name)`, `queryDialogButton` and `findDialogButton` find a button inside the open dialog on top; `getOpenDialog` and `queryOpenDialog` return that dialog; `getTooltipText(element)` reads a Tooltip's text without hovering. They use `@testing-library/dom`, now an optional peer dependency (#141).
+- `Tooltip`: `fullWidth` stretches the wrapper and the trigger, for sidebar rows and full-width buttons (#141).
+
+### Changed
+
+- `ConfirmDialog`: on phones the buttons now stack full width with Confirm on top. `stackFooterBelow` moves the breakpoint to `md`, or `false` keeps them in one row (#141).
+- Status colours now come from the new tokens, and the defaults match `Toast`. Most components look the same. These change slightly (#141):
+  - `Badge` `danger` is red-700 instead of red-600.
+  - Filled `Chip`s in the dark theme keep the darker fill with white text instead of a light fill with black text.
+  - Soft `Alert`, `Chip` and `NetworkConnection` banner text uses the shared shades. Danger and info text is a little lighter in light mode and a little brighter in dark mode.
+  - `StatCard` "up" trends and warning items in `ActionMenu` and `Menu` are a shade darker, for AA contrast on the page background.
+- `app-soft` is documented as a text colour. Components that used it as a background now use `app-tint` (#141).
+- `Tooltip`: the open tip has `role="tooltip"` and is no longer hidden from screen readers, so tests can use `getByRole('tooltip')`. The wrapper carries the text in `data-xd-tooltip` (#141).
+
+### Fixed
+
+- `getThemeInitScript`: the theme is still applied when `localStorage` is blocked (it was skipped), and values can no longer end the inline `<script>` early (`</script>` in a storage key is escaped) (#141).
+
 ## [1.30.2] - 2026-12-09
 
 ### Changed

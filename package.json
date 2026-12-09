@@ -47,10 +47,16 @@
 			"import": "./dist/theme/index.js",
 			"require": "./dist/theme/index.cjs"
 		},
+		"./theme-init.js": "./dist/theme-init.js",
 		"./theme/initScript": {
 			"types": "./dist/theme/initScript.d.ts",
 			"import": "./dist/theme/initScript.js",
 			"require": "./dist/theme/initScript.cjs"
+		},
+		"./testing": {
+			"types": "./dist/testing/index.d.ts",
+			"import": "./dist/testing/index.js",
+			"require": "./dist/testing/index.cjs"
 		},
 		"./hooks/*": {
 			"types": "./dist/hooks/*.d.ts",
@@ -70,7 +76,7 @@
 	},
 	"scripts": {
 		"docs": "astro dev --root docs",
-		"build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.js",
+		"build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.js && node scripts/write-theme-init.mjs",
 		"build:types": "tsc -p tsconfig.build.json",
 		"lint": "eslint .",
 		"typecheck": "tsc --noEmit",
@@ -87,14 +93,21 @@
 		"check:exports": "node scripts/check-exports.mjs"
 	},
 	"peerDependencies": {
+		"@testing-library/dom": ">=9",
 		"react": ">=18",
 		"react-dom": ">=18",
 		"tailwindcss": "^3.4.0 || ^4.0.0"
+	},
+	"peerDependenciesMeta": {
+		"@testing-library/dom": {
+			"optional": true
+		}
 	},
 	"devDependencies": {
 		"@astrojs/react": "^7.1.2",
 		"@eslint/js": "^9",
 		"@fontsource-variable/archivo": "^5.3.0",
+		"@testing-library/dom": "^9.3.4",
 		"@testing-library/jest-dom": "^7.0.1",
 		"@testing-library/react": "^14",
 		"@testing-library/user-event": "^14.6.7",

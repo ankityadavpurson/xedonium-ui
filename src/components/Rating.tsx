@@ -33,9 +33,9 @@ const SIZES: Record<Size, string> = { sm: 'h-4 w-4', md: 'h-6 w-6', lg: 'h-8 w-8
 const COLORS: Record<RatingColor, string> = {
 	default: 'text-app-strong',
 	warning: 'text-amber-400',
-	danger: 'text-red-500',
-	success: 'text-emerald-500',
-	info: 'text-sky-500',
+	danger: 'text-status-danger',
+	success: 'text-status-success',
+	info: 'text-status-info',
 }
 
 /**

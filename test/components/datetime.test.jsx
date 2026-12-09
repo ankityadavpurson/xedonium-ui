@@ -203,12 +203,12 @@ describe('Calendar', () => {
 			<Calendar rangeStart={new Date(2024, 4, 10)} rangeEnd={new Date(2024, 4, 14)} locale="en-US" />
 		)
 		expect(day(2024, 4, 10).closest('td')).toHaveAttribute('aria-selected', 'true')
-		expect(day(2024, 4, 12)).toHaveClass('bg-app-soft/20')
-		expect(day(2024, 4, 15)).not.toHaveClass('bg-app-soft/20')
+		expect(day(2024, 4, 12)).toHaveClass('bg-app-tint/20')
+		expect(day(2024, 4, 15)).not.toHaveClass('bg-app-tint/20')
 		rerender(<Calendar rangeStart={new Date(2024, 4, 14)} rangeEnd={new Date(2024, 4, 10)} />)
-		expect(day(2024, 4, 12)).toHaveClass('bg-app-soft/20')
+		expect(day(2024, 4, 12)).toHaveClass('bg-app-tint/20')
 		rerender(<Calendar rangeStart={new Date(2024, 4, 14)} />)
-		expect(day(2024, 4, 12)).not.toHaveClass('bg-app-soft/20')
+		expect(day(2024, 4, 12)).not.toHaveClass('bg-app-tint/20')
 	})
 
 	describe('jumpMode', () => {

@@ -75,19 +75,19 @@ describe('accessibility fixes from the audit', () => {
 				x
 			</Chip>
 		)
-		expect(screen.getByText('x').closest('span.inline-flex.max-w-full')).toHaveClass('bg-emerald-700')
+		expect(screen.getByText('x').closest('span.inline-flex.max-w-full')).toHaveClass('bg-status-success-solid')
 		rerender(
 			<Chip tone="info" filled>
 				x
 			</Chip>
 		)
-		expect(screen.getByText('x').closest('span.inline-flex.max-w-full')).toHaveClass('bg-sky-700')
+		expect(screen.getByText('x').closest('span.inline-flex.max-w-full')).toHaveClass('bg-status-info-solid')
 		rerender(
 			<Chip tone="danger" filled>
 				x
 			</Chip>
 		)
-		expect(screen.getByText('x').closest('span.inline-flex.max-w-full')).toHaveClass('dark:text-black')
+		expect(screen.getByText('x').closest('span.inline-flex.max-w-full')).toHaveClass('bg-status-danger-solid')
 	})
 
 	it('draws the CodeDisplay caption, button and line numbers in the custom text color', () => {

@@ -15,6 +15,17 @@ export default {
 				'app-primary': 'rgb(var(--color-app-primary) / <alpha-value>)',
 				'app-primary-hover': 'rgb(var(--color-app-primary-hover) / <alpha-value>)',
 				'app-primary-text': 'rgb(var(--color-app-primary-text) / <alpha-value>)',
+				'app-tint': 'rgb(var(--color-app-tint) / <alpha-value>)',
+				'app-link': 'rgb(var(--color-app-link) / <alpha-value>)',
+				'app-link-hover': 'rgb(var(--color-app-link-hover) / <alpha-value>)',
+				...Object.fromEntries(
+					['success', 'warning', 'danger', 'info'].flatMap(tone =>
+						['', '-text', '-solid', '-solid-text'].map(part => [
+							`status-${tone}${part}`,
+							`rgb(var(--color-status-${tone}${part}) / <alpha-value>)`,
+						])
+					)
+				),
 			},
 			keyframes: {
 				'fade-up': {

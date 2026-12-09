@@ -3,6 +3,7 @@ import useDismissable from '../hooks/useDismissable'
 import Badge from './Badge'
 import Button from './Button'
 import FloatingPanel from './FloatingPanel'
+import { useLinkComponent } from './LinkProvider'
 
 export interface Notification {
 	id: string | number
@@ -74,12 +75,13 @@ const NotificationCenter = ({
 	onViewAll,
 	viewAllHref,
 	viewAllLabel = 'View all',
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	maxItems,
 	empty = 'You are all caught up',
 	align = 'end',
 }: NotificationCenterProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
 	const [open, setOpen] = useState(false)
 	const rootRef = useRef<HTMLDivElement>(null)
 	const panelRef = useRef<HTMLDivElement>(null)
@@ -157,7 +159,7 @@ const NotificationCenter = ({
 								>
 									<span
 										aria-hidden="true"
-										className={`mt-1.5 h-2 w-2 shrink-0 ${n.read ? 'bg-transparent' : 'bg-red-500'}`}
+										className={`mt-1.5 h-2 w-2 shrink-0 ${n.read ? 'bg-transparent' : 'bg-status-danger'}`}
 									/>
 									<span className="min-w-0 flex-1">
 										<span className={`block text-sm text-app-text ${n.read ? '' : 'font-semibold'}`}>{n.title}</span>

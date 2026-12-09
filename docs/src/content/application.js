@@ -20,13 +20,16 @@ export default {
 			name: 'Sidebar',
 			blocks: [
 				{
-					md: '`items: [{ key, label, icon?, href?, onClick?, badge?, children? }]`. `collapsed` shows icons only.\n\nAn item with `section: true` is a caption such as "Main Menu" (a divider when collapsed). Labels cut off by the width show a tooltip. `bordered={false}` removes the separators, `density` is `dense`, `default` or `comfortable`, and `headerClassName` / `listClassName` replace the header and list padding.',
+					md: '`items: [{ key, label, icon?, href?, onClick?, badge?, children? }]`. `collapsed` shows icons only.\n\nAn item with `section: true` is a caption such as "Main Menu" (a divider when collapsed). Labels cut off by the width show a tooltip. `bordered={false}` removes the separators, `density` is `dense`, `default` or `comfortable`, and `headerClassName` / `listClassName` replace the header and list padding.\n\n`onCollapsedChange` adds a collapse / expand toggle to the header. While collapsed, the header shows `collapsedHeader` (just the logo, say), which turns into the expand button on hover and keyboard focus, with a tooltip. `collapseLabel` and `expandLabel` rename the two buttons.',
 				},
 				{
 					example: 1,
 				},
 				{
 					example: 2,
+				},
+				{
+					example: 3,
 				},
 			],
 		},
@@ -42,6 +45,12 @@ export default {
 				},
 				{
 					example: 2,
+				},
+				{
+					md: '**Collapsible sidebar.** The function form also receives `setCollapsed`: pass it to `Sidebar onCollapsedChange` for a collapse / expand toggle in the sidebar header (it is undefined in the drawer, so the drawer gets no toggle). The user\'s choice wins over `sidebarCollapsedBelow`. `sidebarCollapsedStorageKey` remembers it in `localStorage`, `defaultSidebarCollapsed` sets where it starts, and `sidebarCollapsed` with `onSidebarCollapsedChange` controls it.\n\n`drawerBelow` moves the drawer breakpoint (`sm` to `xl`, default `md`), and `sidebarCollapsedBelow` takes `md` to `2xl`, so a sidebar that only shows inline from `xl` is `drawerBelow="xl"`. With server rendering, a stored choice applies right after hydration.',
+				},
+				{
+					example: 3,
 				},
 			],
 		},

@@ -294,7 +294,19 @@ export const theme = [
 					'false',
 					'Set the fan favicon for the active theme on `<link id="app-favicon">`, adding it if the page has none. Other icon links are left alone.',
 				],
-				['faviconTitle', 'string', "''", 'Title embedded in the favicon SVG.'],
+				['faviconTitle', 'string', "''", 'Title embedded in the fan favicon SVG.'],
+				[
+					'faviconHref',
+					'{ light: string; dark: string }',
+					'',
+					'Your own icon URLs for the light and dark theme, instead of the fan.',
+				],
+				[
+					'faviconMode',
+					"'theme' | 'system'",
+					"'theme'",
+					"What the favicon follows: the app's theme, or the browser's colour scheme, which the tab strip uses. `system` writes a light and a dark `<link media>`.",
+				],
 				[
 					'allowSystem',
 					'boolean',
@@ -352,7 +364,7 @@ createRoot(document.getElementById('root')).render(
 		summary: 'The hook behind ThemeProvider, without a context.',
 		name: 'useAppTheme',
 		signature:
-			'const { activeTheme, themeMode, setThemeMode, toggleTheme } = useAppTheme({ storageKey, favicon, faviconTitle, allowSystem, defaultTheme })',
+			'const { activeTheme, themeMode, setThemeMode, toggleTheme } = useAppTheme({ storageKey, favicon, faviconTitle, faviconHref, faviconMode, allowSystem, defaultTheme })',
 		md: 'The hook behind `ThemeProvider`. Use it directly when you want the same behavior without a context provider, for example in a single top-level component. It takes the same options with the same defaults.',
 		api: {
 			Parameters: [
@@ -363,7 +375,19 @@ createRoot(document.getElementById('root')).render(
 					'false',
 					'Set the fan favicon for the active theme on `<link id="app-favicon">`, adding it if the page has none. Other icon links are left alone.',
 				],
-				['faviconTitle', 'string', "''", 'Title embedded in the favicon SVG.'],
+				['faviconTitle', 'string', "''", 'Title embedded in the fan favicon SVG.'],
+				[
+					'faviconHref',
+					'{ light: string; dark: string }',
+					'',
+					'Your own icon URLs for the light and dark theme, instead of the fan.',
+				],
+				[
+					'faviconMode',
+					"'theme' | 'system'",
+					"'theme'",
+					"What the favicon follows: the app's theme, or the browser's colour scheme, which the tab strip uses.",
+				],
 				['allowSystem', 'boolean', 'false', 'Offer a `system` mode that follows the device theme.'],
 				['defaultTheme', "'light' | 'dark' | 'system'", "'system'", 'The theme used until the user chooses one.'],
 			],
@@ -415,12 +439,19 @@ function Root({ children }) {
 		id: 'getthemeinitscript',
 		summary: 'Set the theme before the first paint, to avoid a flash.',
 		name: 'getThemeInitScript',
-		signature: 'getThemeInitScript({ storageKey, defaultTheme })',
-		md: 'Returns JavaScript source that sets `<html data-theme>` before the page paints, with the same rules as [`ThemeProvider`](/theme/themeprovider): the saved choice, otherwise `defaultTheme`, with `system` resolved from the device. `ThemeProvider` only applies the theme after the app has hydrated, so without this a visitor whose saved or default theme differs from the browser default can see the wrong theme for a moment. Put the result in an inline script in the document head, and pass the same `storageKey` and `defaultTheme` as the provider. The values are JSON-encoded, so any key is safe.\n\nIt is also exported from `xedonium/theme/initScript`, a module without React, for code that only runs on the server, such as a Next.js App Router layout. See [Server rendering](/foundations/server-rendering) for each framework.',
+		signature: 'getThemeInitScript({ storageKey, defaultTheme, colorScheme, background })',
+		md: 'Returns JavaScript source that sets `<html data-theme>` before the page paints, with the same rules as [`ThemeProvider`](/theme/themeprovider): the saved choice, otherwise `defaultTheme`, with `system` resolved from the device. `ThemeProvider` only applies the theme after the app has hydrated, so without this a visitor whose saved or default theme differs from the browser default can see the wrong theme for a moment. Put the result in an inline script in the document head, and pass the same `storageKey` and `defaultTheme` as the provider. The values are encoded for an inline script, so any key is safe.\n\nIt also sets `color-scheme` for the theme, so scrollbars and form controls do not flash in the other scheme, and with `background` the page colour, until the stylesheet loads (then `styles.css` takes over). A `background` that is not a plain CSS colour throws.\n\n**Static `index.html`** (Vite, Nx, plain HTML): `xedonium/theme-init.js` is this script with the default options (storage key `xedonium-theme-override`, default theme `system`). Copy `node_modules/xedonium/dist/theme-init.js` next to the page (in Vite, into `public/`) and load it with a plain `<script src="/theme-init.js"></script>` in `<head>`, or paste its contents into an inline `<script>`. For other options, call the function once and paste its output.\n\nIt is also exported from `xedonium/theme/initScript`, a module without React, for code that only runs on the server, such as a Next.js App Router layout. See [Server rendering](/foundations/server-rendering) for each framework.',
 		api: {
 			Parameters: [
 				['storageKey', 'string', "'xedonium-theme-override'", 'Must match the ThemeProvider.'],
 				['defaultTheme', "'light' | 'dark' | 'system'", "'system'", 'Must match the ThemeProvider.'],
+				['colorScheme', 'boolean', 'true', 'Also set `color-scheme` for the theme until the stylesheet loads.'],
+				[
+					'background',
+					'{ light?: string; dark?: string }',
+					'',
+					'Page background per theme until the stylesheet loads, e.g. your `--color-app-bg`.',
+				],
 			],
 			Returns: [['script', 'string', '', 'JavaScript source for an inline <script>.']],
 		},
@@ -431,8 +462,11 @@ function Root({ children }) {
 	<script dangerouslySetInnerHTML={{ __html: getThemeInitScript({ storageKey: 'my-app-theme', defaultTheme: 'light' }) }} />
 </Head>
 
-// Vite / plain HTML: build the string once and paste it into index.html
-// <script>…the returned source…</script>`,
+// With the page colour too, so nothing flashes white before the CSS loads
+getThemeInitScript({ storageKey: 'my-app-theme', background: { light: '#efeff0', dark: '#252529' } })
+
+// Vite / plain HTML with the default options: copy node_modules/xedonium/dist/theme-init.js to public/, then
+// <script src="/theme-init.js"></script>`,
 		see: [
 			['Foundations: Theme', '/foundations/theme'],
 			['Foundations: Server rendering', '/foundations/server-rendering'],
@@ -447,6 +481,99 @@ function Root({ children }) {
 		code: `import { THEME_FAVICON_COLORS } from 'xedonium'
 
 THEME_FAVICON_COLORS.dark.outer // '#3a3a3a'`,
+	},
+]
+
+export const setup = [
+	{
+		id: 'linkprovider',
+		summary: 'Set the router link once for every component.',
+		name: 'LinkProvider',
+		signature: '<LinkProvider linkComponent={Link} linkProp="to">…</LinkProvider>',
+		md: 'Components that render links (`ButtonLink`, `TextLink`, `Sidebar`, `Navbar`, `AppBar`, `Breadcrumb`, `Avatar`, `StatCard`, `NotificationCenter`, `NotFoundPage`, `Menu`, `ActionMenu`, `ContextMenu` and site links in `Markdown`) take `linkComponent` and `linkProp`. Wrap the app once instead of passing them to each one.\n\nA component\'s own `linkComponent` still wins, so `linkComponent="a"` makes one link a plain anchor. A nested provider overrides only what it sets, and a new `linkComponent` without `linkProp` means `href`. Without a provider, links are plain `<a href>`. Links to other sites (`https://…`, `mailto:`) stay plain anchors in menus and Markdown.',
+		api: {
+			Props: [
+				[
+					'linkComponent',
+					'ElementType',
+					"'a'",
+					"The link every component renders, e.g. react-router's `Link` or Next.js `Link`.",
+				],
+				['linkProp', 'string', "'href'", 'The destination prop of `linkComponent`: `"to"` for react-router.'],
+				['children', 'ReactNode', '', 'Your app.'],
+			],
+		},
+		code: `import { Link } from 'react-router-dom'
+import { LinkProvider } from 'xedonium'
+
+createRoot(document.getElementById('root')).render(
+	<BrowserRouter>
+		<LinkProvider linkComponent={Link} linkProp="to">
+			<App />
+		</LinkProvider>
+	</BrowserRouter>
+)
+
+// Then no linkComponent anywhere:
+<Sidebar items={[{ key: 'lair', label: "Gru's lair", href: '/lair' }]} />
+<ButtonLink href="/bananas">Count the bananas</ButtonLink>`,
+		usedBy: ['ButtonLink', 'TextLink', 'Sidebar', 'Navbar', 'AppBar', 'Breadcrumb', 'Menu', 'ActionMenu', 'Markdown'],
+	},
+	{
+		id: 'uselinkcomponent',
+		summary: "Follow LinkProvider's link in your own components.",
+		name: 'useLinkComponent',
+		signature: 'const { linkComponent, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)',
+		md: 'Returns the link a component should render: the arguments when given, otherwise the nearest [`LinkProvider`](/setup/linkprovider), otherwise `<a href>`. Xedonium components use it; use it in your own link components to follow the same setting.',
+		api: {
+			Parameters: [
+				['linkComponent', 'ElementType', '', "The component's own link prop, if any."],
+				['linkProp', 'string', '', "The component's own destination prop, if any."],
+			],
+			Returns: [
+				['linkComponent', 'ElementType', "'a'", 'The link to render.'],
+				['linkProp', 'string', "'href'", 'Its destination prop.'],
+			],
+		},
+		code: `import { useLinkComponent } from 'xedonium'
+
+const MinionCard = ({ href, name }) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent()
+	return <Link {...{ [linkProp]: href }}>{name}</Link>
+}`,
+	},
+	{
+		id: 'testing',
+		summary: 'Find dialog buttons and read tooltips in your tests.',
+		name: 'Testing helpers',
+		signature:
+			"import { getDialogButton, findDialogButton, queryDialogButton, getOpenDialog, queryOpenDialog, getTooltipText } from 'xedonium/testing'",
+		md: 'Helpers for tests of apps built with Xedonium, in a separate entry so they never reach your app bundle. They use `@testing-library/dom`, which comes with `@testing-library/react`.\n\n- `getDialogButton(name)` finds a button by its accessible name inside the open `dialog` or `alertdialog` on top (a ConfirmDialog over a Modal, say), not in the page behind it. `queryDialogButton` returns `null` instead of throwing, and `findDialogButton` waits for the dialog to open. Pass `{ dialog }` to search a given one.\n- `getOpenDialog()` and `queryOpenDialog()` return that dialog.\n- `getTooltipText(element)` returns the text of the `Tooltip` on an element, or on any element inside its trigger, without hovering; `null` when it has none.\n\nThe open tooltip has `role="tooltip"`, so after hovering, `screen.getByRole(\'tooltip\')` works too.',
+		api: {
+			Functions: [
+				['getDialogButton', '(name, { dialog?, role? }) => HTMLElement', '', 'Throws when there is no such button.'],
+				['queryDialogButton', '(name, { dialog?, role? }) => HTMLElement | null', '', 'Never throws.'],
+				[
+					'findDialogButton',
+					'(name, { dialog?, role? }, waitForOptions?) => Promise<HTMLElement>',
+					'',
+					'Waits for it, like `findByRole`.',
+				],
+				['getOpenDialog', '() => HTMLElement', '', 'The dialog on top. Throws when none is open.'],
+				['queryOpenDialog', '() => HTMLElement | null', '', 'The dialog on top, or `null`.'],
+				['getTooltipText', '(element: Element) => string | null', '', "The element's tooltip text."],
+			],
+		},
+		code: `import { render, screen, fireEvent } from '@testing-library/react'
+import { findDialogButton, getTooltipText } from 'xedonium/testing'
+
+it('asks before deleting the bananas', async () => {
+	render(<BananaVault />)
+	expect(getTooltipText(screen.getByRole('button', { name: 'Delete' }))).toBe('Delete every banana')
+	fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
+	// the "Delete" in the dialog, not the one in the page
+	fireEvent.click(await findDialogButton('Delete'))
+})`,
 	},
 ]
 
@@ -465,6 +592,13 @@ export const guideSections = [
 		path: '/theme',
 		description: 'Light and dark theming: the provider, the hooks behind it and the favicon helpers.',
 		items: sortByName(theme),
+	},
+	{
+		slug: 'setup',
+		label: 'App setup',
+		path: '/setup',
+		description: 'App-wide settings, such as the router link, and helpers for your tests.',
+		items: sortByName(setup),
 	},
 ]
 

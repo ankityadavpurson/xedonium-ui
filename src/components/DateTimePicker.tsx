@@ -96,7 +96,7 @@ const DateTimePicker = ({
 				</div>
 			</div>
 			{error && (
-				<span id={errorId} className="text-xs text-red-700 dark:text-red-400">
+				<span id={errorId} className="text-xs text-status-danger-text">
 					{error}
 				</span>
 			)}

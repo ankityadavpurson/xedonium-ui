@@ -38,7 +38,7 @@ describe('FloatingActionButton', () => {
 	it('takes a variant name or any CSS color through `color`, with readable text', () => {
 		const { rerender } = render(<FloatingActionButton aria-label="a" color="danger" />)
 		const button = screen.getByRole('button')
-		expect(button.className).toContain('text-red-700')
+		expect(button.className).toContain('text-status-danger-text')
 		expect(button.style.backgroundColor).toBe('')
 		rerender(<FloatingActionButton aria-label="a" color="#2563eb" />)
 		expect(button.style.backgroundColor).toBe('#2563eb')
@@ -418,7 +418,7 @@ describe('Rating', () => {
 		rerender(<Rating value={2} color="warning" />)
 		expect(fill()).toHaveClass('text-amber-400')
 		rerender(<Rating value={2} color="danger" />)
-		expect(fill()).toHaveClass('text-red-500')
+		expect(fill()).toHaveClass('text-status-danger')
 		rerender(<Rating value={2} color="#2563eb" />)
 		expect(fill().className).not.toContain('text-app-strong')
 		expect(fill().style.color).toBe('#2563eb')
@@ -847,7 +847,7 @@ describe('Menu items from ActionMenu', () => {
 		const reset = item(/Reset/)
 		expect(reset).toHaveTextContent('Clears the counters')
 		expect(reset).toHaveTextContent('3')
-		expect(reset).toHaveClass('text-amber-700')
+		expect(reset).toHaveClass('text-status-warning-text')
 		expect(reset).toHaveAttribute('aria-haspopup', 'dialog')
 	})
 

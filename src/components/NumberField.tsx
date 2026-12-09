@@ -170,7 +170,7 @@ const NumberField = ({
 				)}
 			</div>
 			{hint && (
-				<span id={hintId} className={`text-xs ${error ? 'text-red-700 dark:text-red-400' : 'text-app-muted'}`}>
+				<span id={hintId} className={`text-xs ${error ? 'text-status-danger-text' : 'text-app-muted'}`}>
 					{hint}
 				</span>
 			)}

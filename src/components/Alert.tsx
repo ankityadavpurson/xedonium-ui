@@ -18,9 +18,9 @@ export interface AlertProps {
 
 const SOFT_TONES: Record<Tone, string> = {
 	info: 'border-app-border bg-app-card text-app-text',
-	success: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300',
-	warning: 'border-amber-500/50 bg-amber-400/15 text-amber-900 dark:text-amber-200',
-	danger: 'border-red-500/40 bg-red-500/10 text-red-800 dark:text-red-300',
+	success: 'border-status-success/40 bg-status-success/10 text-status-success-text',
+	warning: 'border-status-warning/50 bg-status-warning/15 text-status-warning-text',
+	danger: 'border-status-danger/40 bg-status-danger/10 text-status-danger-text',
 }
 
 /**

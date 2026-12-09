@@ -1,12 +1,12 @@
 // Names for the examples of a component that has several (the toggle at the top of its Playground), in the order of its
 // docs page: '<category>/<component>': [first example, second example, ...]. check-docs keeps this in step with the pages.
 export default {
-	'application/appshell': ['Basic', 'Embedded app bar'],
+	'application/appshell': ['Basic', 'Embedded app bar', 'Collapsible sidebar'],
 	'application/commandpalette': ['Keyboard shortcut', 'Groups and search'],
 	'application/dashboard-and-statcard': ['Dashboard', 'Interactive tiles'],
 	'application/networkconnection': ['Manual status', 'Detect automatically', 'Banner'],
 	'application/notfoundpage': ['Basic', 'Custom status'],
-	'application/sidebar': ['Basic', 'Sections and density'],
+	'application/sidebar': ['Basic', 'Sections and density', 'Collapse toggle'],
 	'charts/areachart': ['Basic', 'Smooth'],
 	'charts/barchart': ['Grouped and stacked', 'Animated data'],
 	'charts/linechart': ['Basic', 'Smooth', 'Animated data'],
@@ -41,7 +41,7 @@ export default {
 	'navigation/backtotop': ['Basic', 'Corners and shapes'],
 	'navigation/menu': ['Actions', 'Nested menus', 'Custom anchor', 'Same look as ActionMenu', 'Headings'],
 	'navigation/scrollprogress': ['Bar', 'Button'],
-	'overlay/confirmdialog': ['Confirm', 'Typed confirmation'],
+	'overlay/confirmdialog': ['Confirm', 'Typed confirmation', 'Third choice'],
 	'overlay/dialog': ['Basic', 'Form', 'Full screen'],
 	'overlay/actionmenu': ['Basic', 'Links and keyboard', 'Headings'],
 	'overlay/drawer': ['Basic', 'Busy state', 'Sides and animation'],

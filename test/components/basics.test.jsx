@@ -235,13 +235,13 @@ describe('Alert', () => {
 
 	it('is a translucent tint by default and opaque with variant="solid"', () => {
 		const { rerender } = render(<Alert tone="danger">soft</Alert>)
-		expect(screen.getByRole('alert')).toHaveClass('bg-red-500/10')
-		expect(screen.getByRole('alert')).not.toHaveClass('bg-red-700')
+		expect(screen.getByRole('alert')).toHaveClass('bg-status-danger/10')
+		expect(screen.getByRole('alert')).not.toHaveClass('bg-status-danger-solid')
 		const solid = {
-			info: ['bg-sky-700', 'text-white'],
-			success: ['bg-emerald-700', 'text-white'],
-			warning: ['bg-amber-400', 'text-black'],
-			danger: ['bg-red-700', 'text-white'],
+			info: ['bg-status-info-solid', 'text-status-info-solid-text'],
+			success: ['bg-status-success-solid', 'text-status-success-solid-text'],
+			warning: ['bg-status-warning-solid', 'text-status-warning-solid-text'],
+			danger: ['bg-status-danger-solid', 'text-status-danger-solid-text'],
 		}
 		for (const [tone, classes] of Object.entries(solid)) {
 			rerender(
@@ -261,7 +261,7 @@ describe('Alert', () => {
 				careful
 			</Alert>
 		)
-		expect(screen.getByRole('alert')).toHaveClass('bg-amber-400', 'mt-4')
+		expect(screen.getByRole('alert')).toHaveClass('bg-status-warning-solid', 'mt-4')
 	})
 })
 
@@ -581,7 +581,7 @@ describe('Toast', () => {
 		const { rerender } = render(<Toast toast={{ msg: 'Saved', type: 'success' }} />)
 		expect(screen.getByText('Saved')).toBeInTheDocument()
 		rerender(<Toast toast={{ msg: 'Bad', type: 'error', link: { href: '/log', label: 'View' } }} />)
-		expect(screen.getByText('Bad').closest('.bg-red-700')).toBeInTheDocument()
+		expect(screen.getByText('Bad').closest('.bg-status-danger-solid')).toBeInTheDocument()
 		expect(screen.getByText('View')).toHaveAttribute('href', '/log')
 	})
 })
@@ -644,13 +644,13 @@ describe('Toast stacking', () => {
 describe('Toast variants and actions', () => {
 	it('styles each type and falls back to success', () => {
 		const { rerender, container } = render(<Toast toast={{ msg: 'x', type: 'warning' }} />)
-		expect(container.querySelector('.bg-amber-400')).toBeInTheDocument()
+		expect(container.querySelector('.bg-status-warning-solid')).toBeInTheDocument()
 		rerender(<Toast toast={{ msg: 'x', type: 'info' }} />)
-		expect(container.querySelector('.bg-sky-700')).toBeInTheDocument()
+		expect(container.querySelector('.bg-status-info-solid')).toBeInTheDocument()
 		rerender(<Toast toast={{ msg: 'x', type: 'danger' }} />)
-		expect(container.querySelector('.bg-red-700')).toBeInTheDocument()
+		expect(container.querySelector('.bg-status-danger-solid')).toBeInTheDocument()
 		rerender(<Toast toast={{ msg: 'x', type: 'nope' }} />)
-		expect(container.querySelector('.bg-emerald-700')).toBeInTheDocument()
+		expect(container.querySelector('.bg-status-success-solid')).toBeInTheDocument()
 		rerender(<Toast toast={{ msg: 'x', icon: <i data-testid="custom" /> }} />)
 		expect(screen.getByTestId('custom')).toBeInTheDocument()
 	})
@@ -688,7 +688,7 @@ describe('class helpers', () => {
 		expect(toolbarButtonClass(true)).toContain('border-app-strong')
 		expect(toolbarButtonClass(false)).toContain('border-transparent')
 		expect(inputClass()).toContain('border-app-border')
-		expect(inputClass(true)).toContain('border-red-500')
+		expect(inputClass(true)).toContain('border-status-danger')
 	})
 })
 

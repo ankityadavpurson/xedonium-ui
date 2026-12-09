@@ -6,15 +6,24 @@ import { buildFaviconHref } from './favicon'
 import { getStoredThemeOverride, getSystemTheme } from './systemTheme'
 
 // Tracks the OS theme plus a user override (persisted), mirrors the result to <html data-theme>,
-// and, when `favicon` is true, sets the fan favicon for the active theme on <link id="app-favicon"> (adding it if missing).
+// and, when `favicon` is true, sets the favicon for the active theme on <link id="app-favicon"> (adding it if missing).
 export interface UseAppThemeOptions {
 	storageKey?: string
 	/**
-	 * Set the fan favicon for the active theme (default `false`, as on ThemeProvider). Only `<link id="app-favicon">`
-	 * is written; it is added when missing, and any other icon link on the page is left alone.
+	 * Set the favicon for the active theme (default `false`, as on ThemeProvider): the fan, or your own `faviconHref`.
+	 * Only `<link id="app-favicon">` (and `#app-favicon-dark` with `faviconMode="system"`) is written; it is added
+	 * when missing, and any other icon link on the page is left alone.
 	 */
 	favicon?: boolean
+	/** Title embedded in the fan favicon SVG. */
 	faviconTitle?: string
+	/** Your own icon URLs for the light and dark theme, instead of the fan. */
+	faviconHref?: { light: string; dark: string }
+	/**
+	 * What the favicon follows: the app's theme (`theme`, the default), or the browser's colour scheme (`system`), which
+	 * the browser's tab strip uses. `system` writes a light and a dark `<link media="(prefers-color-scheme: ...)">`.
+	 */
+	faviconMode?: 'theme' | 'system'
 	/**
 	 * Offer a `system` mode that follows the device theme, and make it the default. `toggleTheme` then cycles
 	 * system -> light -> dark -> system. Without it, the device theme is followed until the user toggles (the default).
@@ -36,10 +45,29 @@ const isMode = (value: unknown): value is ThemeMode => value === 'light' || valu
 
 const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
+// Only links with these ids are managed. A missing one is added after the app's own icon links, so it wins, and the
+// favicon works without any index.html setup. The fan is an SVG; your own icon's type is left to the browser.
+const setIconLink = (id: string, href: string, media: string | null, isFan: boolean) => {
+	let link = document.getElementById(id) as HTMLLinkElement | null
+	if (!link) {
+		link = document.createElement('link')
+		link.id = id
+		link.rel = 'icon'
+		document.head.appendChild(link)
+	}
+	if (isFan) link.setAttribute('type', 'image/svg+xml')
+	else link.removeAttribute('type')
+	if (media) link.setAttribute('media', media)
+	else link.removeAttribute('media')
+	link.setAttribute('href', href)
+}
+
 const useAppTheme = ({
 	storageKey = DEFAULT_THEME_STORAGE_KEY,
 	favicon = false,
 	faviconTitle = '',
+	faviconHref,
+	faviconMode = 'theme',
 	allowSystem = false,
 	defaultTheme: requestedDefault = 'system',
 }: UseAppThemeOptions = {}) => {
@@ -71,20 +99,24 @@ const useAppTheme = ({
 
 	useEffect(() => {
 		document.documentElement.setAttribute('data-theme', activeTheme)
-		if (!favicon) return
+	}, [activeTheme])
 
-		// Only the link marked `app-favicon` is managed; it is added (after any icon links of the app's own, so it
-		// wins) when missing, so the fan icon works without any index.html setup
-		let link = document.getElementById('app-favicon') as HTMLLinkElement | null
-		if (!link) {
-			link = document.createElement('link')
-			link.id = 'app-favicon'
-			link.rel = 'icon'
-			document.head.appendChild(link)
+	// The theme the favicon shows; null when it follows the browser (both icons are written, each with a media query)
+	const faviconTheme: Theme | null = faviconMode === 'system' ? null : activeTheme
+	const lightHref = faviconHref?.light
+	const darkHref = faviconHref?.dark
+	useEffect(() => {
+		if (!favicon) return
+		const hrefFor = (theme: Theme) =>
+			(theme === 'light' ? lightHref : darkHref) || buildFaviconHref(theme, faviconTitle)
+		if (faviconTheme) {
+			setIconLink('app-favicon', hrefFor(faviconTheme), null, !(faviconTheme === 'light' ? lightHref : darkHref))
+			document.getElementById('app-favicon-dark')?.remove()
+		} else {
+			setIconLink('app-favicon', hrefFor('light'), '(prefers-color-scheme: light)', !lightHref)
+			setIconLink('app-favicon-dark', hrefFor('dark'), '(prefers-color-scheme: dark)', !darkHref)
 		}
-		link.setAttribute('type', 'image/svg+xml')
-		link.setAttribute('href', buildFaviconHref(activeTheme, faviconTitle))
-	}, [activeTheme, favicon, faviconTitle])
+	}, [favicon, faviconTheme, faviconTitle, lightHref, darkHref])
 
 	// Crossfades the whole page with the View Transitions API (the colour transitions are paused meanwhile so the
 	// new snapshot is not captured half-faded). Browsers without it, users who prefer reduced motion, and hidden

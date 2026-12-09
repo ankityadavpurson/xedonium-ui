@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ElementType, MouseEvent } from 'react'
 import buttonClass, { type ButtonVariant } from './buttonClass'
+import { useLinkComponent } from './LinkProvider'
 
 export interface ButtonLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'href'> {
 	href?: string
@@ -18,27 +19,30 @@ const ButtonLink = ({
 	href,
 	variant = 'default',
 	disabled = false,
-	linkComponent: Link = 'a',
-	linkProp = 'href',
+	linkComponent: ownLinkComponent,
+	linkProp: ownLinkProp,
 	className = '',
 	children,
 	onClick,
 	...rest
-}: ButtonLinkProps) => (
-	<Link
-		{...{ [linkProp]: disabled ? undefined : href }}
-		aria-disabled={disabled || undefined}
-		tabIndex={disabled ? -1 : undefined}
-		onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-			if (disabled) event.preventDefault()
-			else onClick?.(event)
-		}}
-		className={buttonClass(variant, disabled ? `pointer-events-none opacity-50 ${className}` : className)}
-		{...rest}
-	>
-		{children}
-	</Link>
-)
+}: ButtonLinkProps) => {
+	const { linkComponent: Link, linkProp } = useLinkComponent(ownLinkComponent, ownLinkProp)
+	return (
+		<Link
+			{...{ [linkProp]: disabled ? undefined : href }}
+			aria-disabled={disabled || undefined}
+			tabIndex={disabled ? -1 : undefined}
+			onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+				if (disabled) event.preventDefault()
+				else onClick?.(event)
+			}}
+			className={buttonClass(variant, disabled ? `pointer-events-none opacity-50 ${className}` : className)}
+			{...rest}
+		>
+			{children}
+		</Link>
+	)
+}
 
 export { ButtonLink }
 export default ButtonLink

@@ -22,6 +22,25 @@
 	--color-app-primary: rgb(var(--color-app-primary));
 	--color-app-primary-hover: rgb(var(--color-app-primary-hover));
 	--color-app-primary-text: rgb(var(--color-app-primary-text));
+	--color-app-tint: rgb(var(--color-app-tint));
+	--color-app-link: rgb(var(--color-app-link));
+	--color-app-link-hover: rgb(var(--color-app-link-hover));
+	--color-status-success: rgb(var(--color-status-success));
+	--color-status-success-text: rgb(var(--color-status-success-text));
+	--color-status-success-solid: rgb(var(--color-status-success-solid));
+	--color-status-success-solid-text: rgb(var(--color-status-success-solid-text));
+	--color-status-warning: rgb(var(--color-status-warning));
+	--color-status-warning-text: rgb(var(--color-status-warning-text));
+	--color-status-warning-solid: rgb(var(--color-status-warning-solid));
+	--color-status-warning-solid-text: rgb(var(--color-status-warning-solid-text));
+	--color-status-danger: rgb(var(--color-status-danger));
+	--color-status-danger-text: rgb(var(--color-status-danger-text));
+	--color-status-danger-solid: rgb(var(--color-status-danger-solid));
+	--color-status-danger-solid-text: rgb(var(--color-status-danger-solid-text));
+	--color-status-info: rgb(var(--color-status-info));
+	--color-status-info-text: rgb(var(--color-status-info-text));
+	--color-status-info-solid: rgb(var(--color-status-info-solid));
+	--color-status-info-solid-text: rgb(var(--color-status-info-solid-text));
 
 	--animate-fade-up: fade-up 0.5s ease-out both;
 	--animate-indeterminate: indeterminate 1.4s ease-in-out infinite;

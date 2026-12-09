@@ -17,7 +17,7 @@ describe('PipelineGraph', () => {
 		expect(screen.getAllByRole('button')).toHaveLength(6)
 		expect(screen.getByRole('button', { name: 'changes 3s, success' })).toBeInTheDocument()
 		expect(screen.getByRole('button', { name: 'verify, running' })).toBeInTheDocument()
-		expect(screen.getByRole('button', { name: 'build 1m, failed' })).toHaveClass('border-red-500')
+		expect(screen.getByRole('button', { name: 'build 1m, failed' })).toHaveClass('border-status-danger')
 	})
 
 	it('defaults the region name to Pipeline and draws a connector per dependency', () => {

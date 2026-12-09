@@ -27,6 +27,8 @@ export interface TooltipProps {
 	className?: string
 	/** Show only when some text inside the trigger is cut off (ellipsis), e.g. a truncated label. */
 	onlyIfTruncated?: boolean
+	/** Stretch the wrapper and the trigger to the full width, e.g. for sidebar rows or full-width buttons. */
+	fullWidth?: boolean
 }
 
 // A display utility in `className` (flex, block, ...) replaces the wrapper's default inline-flex
@@ -48,6 +50,9 @@ const GAP = 6 // px between trigger and tooltip
 // `as` changes the wrapper element: use `as="g"` to put a tooltip on SVG shapes (a span is not valid inside <svg>).
 // `onlyIfTruncated` shows the tip only when the text inside is cut off (the visible label is already the name).
 // `followPointer` places the tooltip at the mouse instead of beside the trigger, for big shapes such as pie slices.
+// `fullWidth` makes the wrapper a full-width grid, so the trigger stretches too (a sidebar row, a full-width button).
+// The open tip has role="tooltip" (tests can find it with getByRole('tooltip')); the wrapper carries the text in
+// `data-xd-tooltip`, which `getTooltipText` from `xedonium/testing` reads without hovering.
 const Tooltip = ({
 	text,
 	children,
@@ -56,6 +61,7 @@ const Tooltip = ({
 	followPointer = false,
 	className = '',
 	onlyIfTruncated = false,
+	fullWidth = false,
 }: TooltipProps) => {
 	const id = useId()
 	const triggerRef = useRef<Element>(null)
@@ -121,12 +127,13 @@ const Tooltip = ({
 	return (
 		<Wrapper
 			ref={triggerRef}
+			data-xd-tooltip={text}
 			// A disabled child ignores the pointer so hover always lands on the wrapper (some browsers
 			// don't fire mouse events for disabled elements); the wrapper keeps the not-allowed cursor
 			className={
 				Wrapper === 'span'
-					? `${hasDisplay(className) ? '' : 'inline-flex'} [&>:disabled]:pointer-events-none has-[>:disabled]:cursor-not-allowed ${className}`
-					: className || undefined
+					? `${hasDisplay(className) ? '' : fullWidth ? 'grid' : 'inline-flex'} ${fullWidth ? 'w-full' : ''} [&>:disabled]:pointer-events-none has-[>:disabled]:cursor-not-allowed ${className}`
+					: `${fullWidth ? 'w-full' : ''} ${className}`.trim() || undefined
 			}
 			onMouseEnter={(event: MouseEvent) => {
 				track(event)
@@ -148,7 +155,8 @@ const Tooltip = ({
 				createPortal(
 					<div
 						ref={tipRef}
-						aria-hidden="true"
+						role="tooltip"
+						id={`${id}-tip`}
 						style={{ top: position?.top ?? 0, left: position?.left ?? 0, visibility: position ? 'visible' : 'hidden' }}
 						className="pointer-events-none fixed z-[var(--xd-z-tooltip,100)] w-max max-w-[16rem] border [overflow-wrap:anywhere] border-app-border bg-app-card px-2.5 py-1.5 text-xs normal-case tracking-normal text-app-text shadow-xl"
 					>
