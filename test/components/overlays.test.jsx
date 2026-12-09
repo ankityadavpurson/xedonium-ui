@@ -543,6 +543,123 @@ describe('ConfirmDialog', () => {
 		rerender(<ConfirmDialog open onClose={() => {}} onConfirm={() => {}} title="t" busy />)
 		expect(screen.getByText('Confirm', { selector: 'span' })).toBeInTheDocument()
 	})
+
+	it('passes props to the confirm and cancel buttons, keeping its own handlers and state', () => {
+		const onConfirm = vi.fn()
+		const onClose = vi.fn()
+		render(
+			<ConfirmDialog
+				open
+				onClose={onClose}
+				onConfirm={onConfirm}
+				confirmLabel="Banana"
+				confirmButtonProps={{ 'aria-label': 'Give Kevin a banana', 'data-testid': 'ok', className: 'kevin' }}
+				cancelButtonProps={{ 'data-testid': 'no', className: 'gru' }}
+			/>
+		)
+		const ok = screen.getByRole('button', { name: 'Give Kevin a banana' })
+		expect(ok).toBe(screen.getByTestId('ok'))
+		expect(ok).toHaveClass('kevin')
+		expect(screen.getByTestId('no')).toHaveClass('gru')
+		expect(screen.getByTestId('no')).toHaveFocus()
+		fireEvent.click(ok)
+		fireEvent.click(screen.getByTestId('no'))
+		expect(onConfirm).toHaveBeenCalledTimes(1)
+		expect(onClose).toHaveBeenCalledTimes(1)
+	})
+
+	it('adds a secondary action between Cancel and Confirm', () => {
+		const onConfirm = vi.fn()
+		const onSecondary = vi.fn()
+		const { rerender } = render(
+			<ConfirmDialog
+				open
+				onClose={() => {}}
+				onConfirm={onConfirm}
+				tone="danger"
+				confirmLabel="Delete all"
+				secondaryAction={{ label: 'Delete read', onClick: onSecondary, 'data-testid': 'read' }}
+			/>
+		)
+		const footer = screen.getByRole('button', { name: 'Delete all' }).parentElement
+		expect([...footer.children].map(b => b.textContent)).toEqual(['Cancel', 'Delete read', 'Delete all'])
+		fireEvent.click(screen.getByTestId('read'))
+		expect(onSecondary).toHaveBeenCalledTimes(1)
+		expect(onConfirm).not.toHaveBeenCalled()
+
+		rerender(
+			<ConfirmDialog
+				open
+				onClose={() => {}}
+				onConfirm={onConfirm}
+				confirmLabel="Delete all"
+				secondaryAction={{ label: 'Delete read', onClick: onSecondary, disabled: true }}
+			/>
+		)
+		expect(screen.getByRole('button', { name: 'Delete read' })).toBeDisabled()
+		expect(screen.getByRole('button', { name: 'Delete all' })).toBeEnabled()
+	})
+
+	it('shows the spinner on the action in flight and disables every button while busy', () => {
+		const props = { open: true, onClose: () => {}, onConfirm: () => {}, confirmLabel: 'Delete all' }
+		const { rerender } = render(
+			<ConfirmDialog {...props} busy secondaryAction={{ label: 'Delete read', onClick: () => {} }} />
+		)
+		for (const name of ['Cancel', 'Delete read', /Delete all/])
+			expect(screen.getByRole('button', { name })).toBeDisabled()
+		expect(screen.getByText('Delete all', { selector: 'span' })).toBeInTheDocument()
+		expect(screen.queryByText('Delete read', { selector: 'span' })).toBeNull()
+
+		rerender(
+			<ConfirmDialog
+				{...props}
+				busy
+				secondaryAction={{ label: 'Delete read', busyLabel: 'Deleting read', busy: true, onClick: () => {} }}
+			/>
+		)
+		expect(screen.getByText('Deleting read', { selector: 'span' })).toBeInTheDocument()
+		expect(screen.queryByText('Delete all', { selector: 'span' })).toBeNull()
+		expect(screen.getByRole('button', { name: /Delete all/ })).toHaveTextContent(/^Delete all$/)
+	})
+
+	it('takes a custom busy indicator, or none', () => {
+		const props = { open: true, onClose: () => {}, onConfirm: () => {}, busy: true, busyLabel: 'Peeling' }
+		const { rerender } = render(<ConfirmDialog {...props} busyIcon={<i data-testid="banana-spinner" />} />)
+		expect(screen.getByTestId('banana-spinner')).toBeInTheDocument()
+		rerender(<ConfirmDialog {...props} busyIcon={null} />)
+		expect(screen.queryByTestId('banana-spinner')).toBeNull()
+		expect(screen.getByText('Peeling', { selector: 'span' }).children).toHaveLength(0)
+	})
+
+	it('stacks the buttons on small screens by default, unless turned off', () => {
+		const props = { open: true, onClose: () => {}, onConfirm: () => {} }
+		const footer = () => screen.getByRole('button', { name: 'Confirm' }).parentElement
+		const { rerender } = render(<ConfirmDialog {...props} />)
+		expect(footer()).toHaveClass('max-sm:flex-col-reverse', 'max-sm:items-stretch')
+		rerender(<ConfirmDialog {...props} stackFooterBelow="md" />)
+		expect(footer()).toHaveClass('max-md:flex-col-reverse')
+		rerender(<ConfirmDialog {...props} stackFooterBelow={false} />)
+		expect(footer().className).not.toMatch(/flex-col-reverse/)
+	})
+})
+
+describe('Modal stackFooterBelow', () => {
+	it('keeps the footer in a row unless asked to stack it', () => {
+		const footer = <button type="button">Bananas</button>
+		const { rerender } = render(
+			<Modal open onClose={() => {}} title="Lair" footer={footer}>
+				body
+			</Modal>
+		)
+		const row = () => screen.getByRole('button', { name: 'Bananas' }).parentElement
+		expect(row().className).not.toMatch(/flex-col-reverse/)
+		rerender(
+			<Modal open onClose={() => {}} title="Lair" footer={footer} stackFooterBelow="sm">
+				body
+			</Modal>
+		)
+		expect(row()).toHaveClass('max-sm:flex-col-reverse', 'max-sm:items-stretch')
+	})
 })
 
 describe('initialFocusRef', () => {

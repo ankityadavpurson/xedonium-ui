@@ -52,6 +52,11 @@ export interface ModalProps extends Omit<ComponentPropsWithoutRef<'div'>, 'title
 	/** Element to render; `form` with `onSubmit` makes the dialog a form. */
 	as?: ElementType
 	footer?: ReactNode
+	/**
+	 * Below this breakpoint the footer's direct children stack full width, the last one on top (put the main action
+	 * last). Off by default, so custom footers keep their layout.
+	 */
+	stackFooterBelow?: 'sm' | 'md'
 }
 
 const FULL_SCREEN: Record<'sm' | 'md', { wrapper: string; dialog: string }> = {
@@ -63,6 +68,12 @@ const FULL_SCREEN_ALWAYS = {
 	wrapper: 'px-0',
 	// the notch and the home bar of a phone must not cover the header or the footer
 	dialog: 'h-[100dvh] max-h-none max-w-none border-0 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]',
+}
+
+// Small screens: actions in a full-width column, the main (last) action on top
+const STACK_FOOTER: Record<'sm' | 'md', string> = {
+	sm: 'max-sm:flex-col-reverse max-sm:items-stretch',
+	md: 'max-md:flex-col-reverse max-md:items-stretch',
 }
 
 // Both header buttons (full screen, close) are the same square, whatever their icon
@@ -101,6 +112,7 @@ const Modal = ({
 	className = '',
 	as: Container = 'div',
 	footer,
+	stackFooterBelow,
 	children,
 	...containerProps
 }: ModalProps) => {
@@ -197,7 +209,11 @@ const Modal = ({
 				<div className="flex-1 overflow-y-auto">{children}</div>
 
 				{footer && (
-					<div className="flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-app-border px-6 pb-6 pt-4">
+					<div
+						className={`flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-app-border px-6 pb-6 pt-4 ${
+							stackFooterBelow ? STACK_FOOTER[stackFooterBelow] : ''
+						}`}
+					>
 						{footer}
 					</div>
 				)}

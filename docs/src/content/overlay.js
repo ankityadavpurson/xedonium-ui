@@ -124,6 +124,12 @@ export default {
 				{
 					example: 2,
 				},
+				{
+					md: '**A third choice.** `secondaryAction` adds a button between Cancel and Confirm, for confirmations with two outcomes. While its action runs, set `busy` on the dialog and on `secondaryAction` so the spinner shows on that button. `confirmButtonProps` and `cancelButtonProps` pass props such as `aria-label` or `data-testid` to the two buttons, and `busyIcon` replaces the spinner (`null` shows the label alone).\n\nOn phones the buttons stack full width with Confirm on top. `stackFooterBelow` moves that to `md`, or `false` keeps one row. A `Modal` footer can do the same with its own `stackFooterBelow` prop (put the main action last).',
+				},
+				{
+					example: 3,
+				},
 			],
 		},
 		{

@@ -646,7 +646,11 @@ export type { CheckboxProps } from './components/Checkbox'
 export type { ChipProps } from './components/Chip'
 export type { CodeColors, CodeDisplayProps } from './components/CodeDisplay'
 export type { Command, CommandPaletteProps } from './components/CommandPalette'
-export type { ConfirmDialogProps } from './components/ConfirmDialog'
+export type {
+	ConfirmDialogButtonProps,
+	ConfirmDialogProps,
+	ConfirmDialogSecondaryAction,
+} from './components/ConfirmDialog'
 export type { ContainerProps } from './components/Container'
 export type { DashboardProps } from './components/Dashboard'
 export type { DataGridColumn, DataGridProps } from './components/DataGrid'

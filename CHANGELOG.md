@@ -8,6 +8,17 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+### Added
+
+- `ConfirmDialog`: `confirmButtonProps` and `cancelButtonProps` pass props such as `aria-label`, `data-testid`, `className` or `tooltip` to the two buttons. The dialog keeps its own `onClick`, `disabled` and `variant` (#141).
+- `ConfirmDialog`: `secondaryAction: { label, onClick, variant?, disabled?, busy?, busyLabel? }` adds a third button between Cancel and Confirm, for example "Delete read" next to "Delete all". It is disabled while the dialog is `busy`. Set `busy` on it too and the spinner shows on it instead of on Confirm (#141).
+- `ConfirmDialog`: `busyIcon` replaces the fan spinner shown while `busy`, for example with the app's `Loader`. `null` shows the busy label alone (#141).
+- `Modal`: `stackFooterBelow="sm" | "md"` stacks the footer's buttons full width below that breakpoint, with the last one (the main action) on top (#141).
+
+### Changed
+
+- `ConfirmDialog`: on phones the buttons now stack full width with Confirm on top. `stackFooterBelow` moves the breakpoint to `md`, or `false` keeps them in one row (#141).
+
 ## [1.30.2] - 2026-12-09
 
 ### Changed

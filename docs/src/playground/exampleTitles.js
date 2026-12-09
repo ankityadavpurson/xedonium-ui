@@ -41,7 +41,7 @@ export default {
 	'navigation/backtotop': ['Basic', 'Corners and shapes'],
 	'navigation/menu': ['Actions', 'Nested menus', 'Custom anchor', 'Same look as ActionMenu', 'Headings'],
 	'navigation/scrollprogress': ['Bar', 'Button'],
-	'overlay/confirmdialog': ['Confirm', 'Typed confirmation'],
+	'overlay/confirmdialog': ['Confirm', 'Typed confirmation', 'Third choice'],
 	'overlay/dialog': ['Basic', 'Form', 'Full screen'],
 	'overlay/actionmenu': ['Basic', 'Links and keyboard', 'Headings'],
 	'overlay/drawer': ['Basic', 'Busy state', 'Sides and animation'],

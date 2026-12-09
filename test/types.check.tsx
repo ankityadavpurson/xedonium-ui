@@ -4,6 +4,7 @@ import {
 	Accordion,
 	Button,
 	ButtonGroup,
+	ConfirmDialog,
 	DataGrid,
 	FileExplorer,
 	Loader,
@@ -77,6 +78,27 @@ export const valid = (
 		/>
 		<NetworkConnection variant="banner" probeUrl="/ping" onStatusChange={status => status.toUpperCase()} />
 		<Modal open onClose={() => {}} fullScreenToggle defaultFullScreen />
+		<Modal open onClose={() => {}} stackFooterBelow="sm" />
+		<ConfirmDialog
+			open
+			onClose={() => {}}
+			onConfirm={() => {}}
+			confirmButtonProps={{ 'aria-label': 'Give Kevin a banana', 'data-testid': 'ok', className: 'x', tooltip: 'Hi' }}
+			cancelButtonProps={{ 'aria-label': 'Keep the bananas' }}
+			secondaryAction={{
+				label: 'Delete read',
+				onClick: () => {},
+				variant: 'warning',
+				busy: false,
+				'data-testid': 'read',
+			}}
+			busyIcon={null}
+			stackFooterBelow={false}
+		/>
+		{/* @ts-expect-error the confirm handler is onConfirm, not a button prop */}
+		<ConfirmDialog open onClose={() => {}} onConfirm={() => {}} confirmButtonProps={{ onClick: () => {} }} />
+		{/* @ts-expect-error a secondary action needs a label */}
+		<ConfirmDialog open onClose={() => {}} onConfirm={() => {}} secondaryAction={{ onClick: () => {} }} />
 		<Button variant="danger" tooltip="Hi" tooltipPlacement="top-end" onClick={() => {}} />
 		<Toast position="top-center" toasts={[{ msg: 'Saved', type: 'success' }]} />
 		<DataGrid<{ id: number; name: string }>
