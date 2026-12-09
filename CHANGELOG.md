@@ -8,6 +8,8 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+## [1.31.0] - 2026-12-09
+
 ### Added
 
 - `ConfirmDialog`: `confirmButtonProps` and `cancelButtonProps` pass props such as `aria-label`, `data-testid`, `className` or `tooltip` to the two buttons. The dialog keeps its own `onClick`, `disabled` and `variant` (#141).
