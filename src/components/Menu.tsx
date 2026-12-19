@@ -18,6 +18,7 @@ import type { ButtonVariant } from './buttonClass'
 import ChevronRightIcon from './icons/ChevronRight'
 import { ABSOLUTE, ItemBody, MenuGroup, flattenItems, groupItems, isExternalLink, type MenuLook } from './menuItemParts'
 import { useLinkComponent } from './LinkProvider'
+import { focusEdge } from './focusClass'
 
 export type { MenuLook }
 
@@ -245,7 +246,7 @@ const MenuPanel = ({
 				)}
 			</ItemBody>
 		)
-		const className = `flex w-full items-center ${ROWS[look]} text-left outline-none transition focus:bg-app-bg ${
+		const className = `flex w-full items-center ${ROWS[look]} text-left transition focus:bg-app-bg ${focusEdge} ${
 			TONES[look][item.tone ?? 'default']
 		} ${openKey === item.key ? 'bg-app-bg' : ''}`
 		const shared = {

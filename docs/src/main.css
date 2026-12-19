@@ -42,6 +42,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Text links have no padding: keep the focus line off the letters */
+a.underline:focus-visible {
+	outline-offset: 2px;
+}
+
 /* Code token colors (see components/highlight.jsx): VS Code's Light Modern and Dark Modern themes */
 :root {
 	--tok-comment: #008000;

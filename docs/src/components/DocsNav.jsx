@@ -46,10 +46,12 @@ const DocsNav = ({ items, activePath: currentPath, onNavigate, onSelect, footer,
 					{beta && <BetaBadge />}
 				</span>
 			)
-		// Pages are real links (open in a new tab, copy address); groups are handled by the row click
+		// Pages are real links (open in a new tab, copy address); groups are handled by the row click.
+		// The row takes the keyboard focus and Enter opens the page, so the link is not a second Tab stop
 		return href ? (
 			<Link
 				to={href}
+				tabIndex={-1}
 				onClick={event => {
 					event.stopPropagation()
 					onSelect?.(node.key)

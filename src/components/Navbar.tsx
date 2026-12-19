@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
 import { useLinkComponent } from './LinkProvider'
+import { focusInset } from './focusClass'
 
 export interface NavbarLink extends Omit<ComponentPropsWithoutRef<'a'>, 'href'> {
 	href: string
@@ -46,7 +47,7 @@ const Navbar = ({
 							{...{ [linkProp]: href }}
 							aria-current={active ? 'page' : undefined}
 							className={`px-2.5 py-1.5 text-xs font-semibold uppercase tracking-widest transition ${
-								active ? 'bg-app-strong text-app-bg' : 'text-app-muted hover:text-app-text'
+								active ? `bg-app-strong text-app-bg ${focusInset}` : 'text-app-muted hover:text-app-text'
 							}`}
 							{...extra}
 						>

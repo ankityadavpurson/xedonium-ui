@@ -15,6 +15,7 @@ import LayoutGridIcon from './icons/LayoutGrid'
 import ListIcon from './icons/List'
 import RefreshIcon from './icons/Refresh'
 import ArrowUpIcon from './icons/ArrowUp'
+import { focusEdge, focusInset, focusText } from './focusClass'
 
 export interface FileExplorerNode {
 	/** Unique among all files and folders in this explorer. */
@@ -181,7 +182,7 @@ const FileExplorer = ({
 					type="button"
 					disabled={loading}
 					onClick={() => open(node)}
-					className={`inline-flex max-w-full items-center gap-2 text-left outline-none hover:underline focus-visible:ring-2 focus-visible:ring-app-strong ${
+					className={`inline-flex max-w-full items-center gap-2 text-left hover:underline ${focusText} ${
 						selected === node.id ? 'font-semibold' : ''
 					}`}
 				>
@@ -317,7 +318,7 @@ const FileExplorer = ({
 												trail[index - 1]
 											)
 										}
-										className="inline-flex items-center gap-1 text-app-muted underline-offset-2 outline-none hover:text-app-text hover:underline focus-visible:ring-2 focus-visible:ring-app-strong"
+										className={`inline-flex items-center gap-1 text-app-muted underline-offset-2 hover:text-app-text hover:underline ${focusText}`}
 									>
 										{index === 0 && <HomeIcon className="h-4 w-4" />}
 										{crumb.name}
@@ -365,8 +366,8 @@ const FileExplorer = ({
 									type="button"
 									onClick={() => open(node)}
 									title={node.name}
-									className={`flex w-full items-center gap-3 border bg-app-bg px-3 py-2.5 text-left outline-none transition hover:border-app-strong focus-visible:ring-2 focus-visible:ring-app-strong ${
-										selected === node.id ? 'border-app-strong' : 'border-app-border'
+									className={`flex w-full items-center gap-3 border bg-app-bg px-3 py-2.5 text-left transition hover:border-app-strong ${focusEdge} ${
+										selected === node.id ? `border-app-strong ${focusInset}` : 'border-app-border'
 									}`}
 								>
 									<NodeIcon node={node} />

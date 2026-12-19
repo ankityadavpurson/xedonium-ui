@@ -5,6 +5,7 @@ import SOLID_TONES from '../utils/solidTones'
 import CheckIcon from './icons/Check'
 import CloseIcon from './icons/Close'
 import InfoIcon from './icons/Info'
+import { focusCurrent, focusEdge, focusInset, focusText } from './focusClass'
 
 export type ToastInput = Omit<ToastItem, 'id' | 'type'> & { id?: number; type?: ToastType }
 
@@ -72,7 +73,12 @@ const Toast = ({ toast, toasts, onClose, position = 'bottom-right' }: ToastProps
 								{item.link && (
 									<>
 										{' '}
-										<a href={item.link.href} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+										<a
+											href={item.link.href}
+											target="_blank"
+											rel="noreferrer"
+											className={`underline underline-offset-2 ${focusText} ${focusCurrent}`}
+										>
 											{item.link.label}
 										</a>
 									</>
@@ -88,7 +94,7 @@ const Toast = ({ toast, toasts, onClose, position = 'bottom-right' }: ToastProps
 												action.onClick?.()
 												onClose?.(item.id)
 											}}
-											className="border border-current px-2 py-1 text-xs font-semibold uppercase tracking-widest transition hover:bg-black/15"
+											className={`border border-current px-2 py-1 text-xs font-semibold uppercase tracking-widest transition hover:bg-black/15 ${focusEdge} ${focusInset}`}
 										>
 											{action.label}
 										</button>
@@ -101,7 +107,7 @@ const Toast = ({ toast, toasts, onClose, position = 'bottom-right' }: ToastProps
 								type="button"
 								onClick={() => onClose(item.id)}
 								aria-label="Dismiss"
-								className="-m-2 shrink-0 p-2 opacity-70 transition hover:opacity-100"
+								className={`-m-2 shrink-0 p-2 opacity-70 transition hover:opacity-100 ${focusEdge} ${focusCurrent}`}
 							>
 								<CloseIcon className="h-4 w-4" />
 							</button>

@@ -62,7 +62,7 @@ const Example = ({ example }) => {
 					type="button"
 					aria-expanded={open}
 					onClick={() => setOpen(o => !o)}
-					className="border border-app-border bg-app-card px-2 py-2 text-[10px] font-semibold uppercase tracking-widest text-app-muted outline-none transition hover:border-app-strong hover:text-app-text focus-visible:border-app-strong sm:py-1"
+					className="border border-app-border bg-app-card px-2 py-2 text-[10px] font-semibold uppercase tracking-widest text-app-muted transition hover:border-app-strong hover:text-app-text sm:py-1"
 				>
 					{open ? 'Hide code' : 'Show code'}
 				</button>

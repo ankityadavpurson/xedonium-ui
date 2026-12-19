@@ -16,6 +16,7 @@ import {
 	startOfDay,
 	weekdayLabels,
 } from '../utils/date'
+import { focusField, focusInset } from './focusClass'
 
 export interface CalendarProps {
 	value?: Date | null
@@ -44,8 +45,7 @@ const navButton =
 const pickCell =
 	'h-9 text-xs font-semibold uppercase tracking-widest transition disabled:cursor-not-allowed disabled:opacity-30'
 
-const fieldClass =
-	'min-h-8 rounded-none border border-app-border bg-app-card px-2 py-1 text-xs text-app-text focus:border-app-strong focus:outline-none'
+const fieldClass = `min-h-8 rounded-none border border-app-border bg-app-card px-2 py-1 text-xs text-app-text ${focusField}`
 
 /**
  * Month calendar. Set `jumpMode` to jump months with dropdowns or by typing a date. `value` is a Date (or null); `onChange` receives the picked Date.
@@ -294,7 +294,7 @@ const Calendar = ({
 												jumpTo(i, browseYear)
 												setPickerOpen(false)
 											}}
-											className={`${pickCell} ${current ? 'bg-app-strong text-app-bg' : 'text-app-text hover:bg-app-bg'}`}
+											className={`${pickCell} ${current ? `bg-app-strong text-app-bg ${focusInset}` : 'text-app-text hover:bg-app-bg'}`}
 										>
 											{name.slice(0, 3)}
 										</button>
@@ -310,7 +310,7 @@ const Calendar = ({
 											setBrowseYear(year)
 											setPickerView('months')
 										}}
-										className={`${pickCell} ${year === view.getFullYear() ? 'bg-app-strong text-app-bg' : 'text-app-text hover:bg-app-bg'}`}
+										className={`${pickCell} ${year === view.getFullYear() ? `bg-app-strong text-app-bg ${focusInset}` : 'text-app-text hover:bg-app-bg'}`}
 									>
 										{year}
 									</button>
@@ -389,7 +389,7 @@ const Calendar = ({
 								const outside = day.getMonth() !== view.getMonth()
 								const disabled = isOutOfRange(day, lo, hi)
 								let tone = 'text-app-text hover:bg-app-bg'
-								if (selected) tone = 'bg-app-strong text-app-bg'
+								if (selected) tone = `bg-app-strong text-app-bg ${focusInset}`
 								else if (inRange) tone = 'bg-app-tint/20 text-app-text'
 								else if (outside) tone = 'text-app-muted hover:bg-app-bg'
 								return (

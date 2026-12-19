@@ -172,7 +172,7 @@ const LiveSection = ({ title, id, keys, names, focused = false, plain = false })
 					type="button"
 					aria-expanded={open}
 					onClick={() => setOpen(o => !o)}
-					className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left text-xs font-semibold uppercase tracking-widest text-app-muted outline-none transition hover:bg-app-bg hover:text-app-text focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-app-strong"
+					className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left text-xs font-semibold uppercase tracking-widest text-app-muted transition hover:bg-app-bg hover:text-app-text"
 				>
 					{title}
 					<ChevronRightIcon className={`h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-90' : ''}`} />

@@ -1678,7 +1678,7 @@ const props = {
 				'renderLabel',
 				'(node, depth) => ReactNode',
 				'',
-				'Custom row content, e.g. a link or different styling per level.',
+				'Custom row content, e.g. a link or different styling per level. Give a link `tabIndex={-1}`, so the row stays the only Tab stop, and open it in `onSelect` for Enter.',
 			],
 			className,
 		],

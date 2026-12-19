@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import Tooltip from './Tooltip'
 import type { Placement } from '../types'
 import { DEFAULT_LOCALE, formatAbsolute, formatRelative, toDate, type DateInput } from '../utils/relativeTime'
+import { focusText } from './focusClass'
 
 export { formatAbsolute, formatRelative }
 export type { DateInput }
@@ -108,7 +109,7 @@ const RelativeTime = ({
 			tabIndex={tooltip ? 0 : undefined}
 			// the server and the browser render at slightly different moments; the label is corrected after hydration
 			suppressHydrationWarning
-			className={`${tooltip ? 'cursor-help underline decoration-app-border decoration-dotted underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-strong' : ''} ${className}`.trim()}
+			className={`${tooltip ? `cursor-help underline decoration-app-border decoration-dotted underline-offset-2 ${focusText}` : ''} ${className}`.trim()}
 		>
 			{formatRelative(time, hydrated ? current : Date.now(), locale)}
 		</time>

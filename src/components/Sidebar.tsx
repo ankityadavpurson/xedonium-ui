@@ -3,6 +3,7 @@ import PanelLeftCloseIcon from './icons/PanelLeftClose'
 import PanelLeftOpenIcon from './icons/PanelLeftOpen'
 import Tooltip from './Tooltip'
 import { useLinkComponent } from './LinkProvider'
+import { focusEdge, focusInset } from './focusClass'
 
 export interface SidebarItem {
 	key: string
@@ -78,8 +79,7 @@ export interface SidebarProps {
  * `onCollapsedChange` adds a collapse / expand toggle to the header; collapsed, `collapsedHeader` (the logo) becomes the
  * expand button on hover and focus.
  */
-const TOGGLE =
-	'relative inline-flex h-8 w-8 shrink-0 items-center justify-center text-app-muted transition hover:bg-app-bg hover:text-app-text focus-visible:-outline-offset-2'
+const TOGGLE = `relative inline-flex h-8 w-8 shrink-0 items-center justify-center text-app-muted transition hover:bg-app-bg hover:text-app-text ${focusEdge}`
 
 const DENSITY: Record<'dense' | 'default' | 'comfortable', string> = {
 	dense: 'py-1.5',
@@ -143,8 +143,8 @@ const Sidebar = ({
 		)
 		const classes = `flex w-full items-center gap-3 ${DENSITY[density]} ${
 			textCase === 'none' ? 'text-sm font-medium' : 'text-xs font-semibold uppercase tracking-widest'
-		} transition focus-visible:-outline-offset-2 ${
-			active ? 'bg-app-strong text-app-bg' : 'text-app-muted hover:bg-app-bg hover:text-app-text'
+		} transition ${focusEdge} ${
+			active ? `bg-app-strong text-app-bg ${focusInset}` : 'text-app-muted hover:bg-app-bg hover:text-app-text'
 		} ${collapsed ? 'justify-center px-2' : 'pr-3'} ${itemClassName}`
 		const style = collapsed ? undefined : { paddingLeft: `${0.75 + depth * 1}rem` }
 		const handle = () => {

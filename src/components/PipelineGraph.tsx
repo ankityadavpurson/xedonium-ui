@@ -14,6 +14,7 @@ import CheckCircleIcon from './icons/CheckCircle'
 import ClockIcon from './icons/Clock'
 import MinusIcon from './icons/Minus'
 import XCircleIcon from './icons/XCircle'
+import { focusEdge, focusInset } from './focusClass'
 
 export type PipelineStatus = 'queued' | 'running' | 'success' | 'failed' | 'skipped' | 'cancelled'
 
@@ -346,9 +347,9 @@ const PipelineGraph = ({
 							}
 							title={node.title ?? STATUS_TEXT[node.status]}
 							style={{ left: left(col), top: top(row), width: nodeWidth, height: nodeHeight }}
-							className={`absolute m-0 flex items-center gap-2 border bg-app-card px-3 text-left text-app-text outline-none transition hover:bg-app-bg focus-visible:ring-2 focus-visible:ring-app-strong ${
+							className={`absolute m-0 flex items-center gap-2 border bg-app-card px-3 text-left text-app-text transition hover:bg-app-bg ${focusEdge} ${
 								BORDER[node.status]
-							} ${selected ? 'ring-2 ring-app-strong' : ''} ${node.disabled ? 'cursor-not-allowed opacity-60' : ''} ${
+							} ${selected ? 'ring-2 ring-app-strong' : ''} ${selected || node.status === 'running' ? focusInset : ''} ${node.disabled ? 'cursor-not-allowed opacity-60' : ''} ${
 								node.className ?? ''
 							}`}
 						>

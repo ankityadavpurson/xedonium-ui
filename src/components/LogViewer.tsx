@@ -9,6 +9,7 @@ import ToggleButtonGroup from './ToggleButtonGroup'
 import ArrowDownIcon from './icons/ArrowDown'
 import FullscreenExitIcon from './icons/FullscreenExit'
 import FullscreenIcon from './icons/Fullscreen'
+import { focusEdge } from './focusClass'
 
 export type { LogEntry, LogLevel }
 
@@ -353,7 +354,7 @@ const LogViewer = ({
 						tabIndex={0}
 						onScroll={handleScroll}
 						style={consoleStyle}
-						className={`min-h-0 overflow-auto font-mono outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-app-strong ${
+						className={`min-h-0 overflow-auto font-mono ${focusEdge} ${
 							fullScreen ? 'flex-1' : ''
 						} ${dark ? DARK_TOKENS : 'bg-app-card'}`}
 					>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import highlight, { TOKEN_KINDS, type Highlighter, type TokenKind } from '../utils/highlight'
+import { focusEdge } from './focusClass'
 
 export type CodeColors = Partial<Record<TokenKind | 'text' | 'background', string>>
 
@@ -92,7 +93,7 @@ const CodeDisplay = ({
 							type="button"
 							onClick={copy}
 							style={ink}
-							className="-mx-2 -my-1 px-2 py-1 text-xs font-semibold uppercase tracking-widest text-app-muted outline-none transition hover:text-app-text focus-visible:ring-2 focus-visible:ring-app-strong [@media(pointer:coarse)]:-my-2.5 [@media(pointer:coarse)]:py-2.5"
+							className={`-mx-2 -my-1 px-2 py-1 text-xs font-semibold uppercase tracking-widest text-app-muted transition hover:text-app-text ${focusEdge} [@media(pointer:coarse)]:-my-2.5 [@media(pointer:coarse)]:py-2.5`}
 						>
 							{copied ? 'Copied' : 'Copy'}
 						</button>
@@ -103,7 +104,7 @@ const CodeDisplay = ({
 				tabIndex={0}
 				data-language={language}
 				style={style as CSSProperties}
-				className={`m-0 overflow-auto p-3 font-mono text-xs leading-relaxed text-app-text outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-app-strong ${
+				className={`m-0 overflow-auto p-3 font-mono text-xs leading-relaxed text-app-text ${focusEdge} ${
 					wrap ? 'whitespace-pre-wrap break-words' : ''
 				}`}
 			>

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import Button from './Button'
 import ChevronLeftIcon from './icons/ChevronLeft'
 import ChevronRightIcon from './icons/ChevronRight'
+import { focusEdge, focusText } from './focusClass'
 
 export interface TabItem {
 	key: string
@@ -147,7 +148,7 @@ const Tabs = ({ items, value, defaultValue, onChange, scrollButtons = 'auto', cl
 								tabIndex={selected ? 0 : -1}
 								disabled={item.disabled}
 								onClick={() => select(item.key)}
-								className={`whitespace-nowrap border-b-2 px-4 py-2 text-xs font-semibold uppercase tracking-widest outline-none transition focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-strong disabled:cursor-not-allowed disabled:opacity-50 ${
+								className={`whitespace-nowrap border-b-2 px-4 py-2 text-xs font-semibold uppercase tracking-widest transition ${focusEdge} disabled:cursor-not-allowed disabled:opacity-50 ${
 									selected ? 'border-app-strong text-app-text' : 'border-transparent text-app-muted hover:text-app-text'
 								}`}
 							>
@@ -179,7 +180,7 @@ const Tabs = ({ items, value, defaultValue, onChange, scrollButtons = 'auto', cl
 					id={`${baseId}-panel-${current.key}`}
 					aria-labelledby={`${baseId}-tab-${current.key}`}
 					tabIndex={0}
-					className="pt-4"
+					className={`pt-4 ${focusText}`}
 				>
 					{current.content}
 				</div>

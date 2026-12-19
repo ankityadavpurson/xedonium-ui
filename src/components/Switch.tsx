@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { focusEdgeGroup, focusGapGroup } from './focusClass'
 
 export interface SwitchProps extends Omit<ComponentPropsWithoutRef<'button'>, 'onChange' | 'role'> {
 	checked: boolean
@@ -25,13 +26,13 @@ const Switch = ({
 		aria-checked={checked}
 		disabled={disabled}
 		onClick={() => onChange?.(!checked)}
-		className={`inline-flex min-h-8 items-center gap-2 text-sm text-app-text disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+		className={`group inline-flex min-h-8 items-center gap-2 text-sm text-app-text focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
 		{...rest}
 	>
 		<span
 			aria-hidden="true"
 			className={`relative inline-block h-5 w-9 shrink-0 border transition ${
-				checked ? 'border-app-strong bg-app-strong' : 'border-app-border bg-app-bg'
+				checked ? `border-app-strong bg-app-strong ${focusGapGroup}` : `border-app-border bg-app-bg ${focusEdgeGroup}`
 			}`}
 		>
 			{showState && (

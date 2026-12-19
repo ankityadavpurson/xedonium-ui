@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { focusEdge } from './focusClass'
 
 export interface VirtualListProps<Item = unknown> {
 	items: Item[]
@@ -40,7 +41,7 @@ const VirtualList = <Item,>({
 			tabIndex={0}
 			onScroll={event => setScrollTop(event.currentTarget.scrollTop)}
 			style={{ height }}
-			className={`overflow-y-auto border border-app-border bg-app-card ${className}`}
+			className={`overflow-y-auto border border-app-border bg-app-card ${focusEdge} ${className}`}
 		>
 			<div style={{ height: items.length * itemHeight, position: 'relative' }}>
 				{items.slice(start, end).map((item, offset) => {

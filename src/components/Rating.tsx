@@ -1,6 +1,7 @@
 import { useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import type { Size } from '../types'
 import StarIcon from './icons/Star'
+import { focusText } from './focusClass'
 
 export type RatingColor = 'default' | 'warning' | 'danger' | 'success' | 'info'
 
@@ -136,9 +137,7 @@ const Rating = ({
 			tabIndex={interactive ? 0 : undefined}
 			onKeyDown={handleKeyDown}
 			onMouseLeave={() => setHover(null)}
-			className={`inline-flex gap-0.5 outline-none focus-visible:ring-2 focus-visible:ring-app-strong ${
-				disabled ? 'cursor-not-allowed opacity-50' : ''
-			} ${className}`}
+			className={`inline-flex gap-0.5 ${focusText} ${disabled ? 'cursor-not-allowed opacity-50' : ''} ${className}`}
 		>
 			{icons}
 		</div>

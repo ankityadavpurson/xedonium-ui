@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from 'react'
 import { useLinkComponent } from './LinkProvider'
+import { focusText } from './focusClass'
 
 export interface BreadcrumbItem {
 	label: ReactNode
@@ -37,7 +38,10 @@ const Breadcrumb = ({
 									{item.label}
 								</span>
 							) : (
-								<Link {...{ [linkProp]: item.href }} className="text-app-muted transition hover:text-app-text">
+								<Link
+									{...{ [linkProp]: item.href }}
+									className={`text-app-muted transition hover:text-app-text ${focusText}`}
+								>
 									{item.label}
 								</Link>
 							)}

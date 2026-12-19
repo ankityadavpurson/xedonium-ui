@@ -13,6 +13,7 @@ import FloatingPanel from './FloatingPanel'
 import HelperText from './HelperText'
 import Label from './Label'
 import inputClass from './inputClass'
+import { focusEdge } from './focusClass'
 
 export interface SelectProps extends Omit<ComponentPropsWithoutRef<'button'>, 'onChange' | 'value'> {
 	label?: ReactNode
@@ -30,9 +31,9 @@ export interface SelectProps extends Omit<ComponentPropsWithoutRef<'button'>, 'o
 	variant?: 'default' | 'flat'
 }
 
-// Borderless trigger: transparent until hovered, ring only for keyboard focus
+// Borderless trigger: transparent until hovered, outline only for keyboard focus
 const flatClass = (invalid = false) =>
-	`w-full bg-transparent border px-3 py-2 text-sm text-app-text outline-none transition hover:bg-app-card focus-visible:ring-2 focus-visible:ring-app-strong disabled:cursor-not-allowed disabled:opacity-50 ${
+	`w-full bg-transparent border px-3 py-2 text-sm text-app-text transition hover:bg-app-card ${focusEdge} disabled:cursor-not-allowed disabled:opacity-50 ${
 		invalid ? 'border-status-danger' : 'border-transparent'
 	}`
 

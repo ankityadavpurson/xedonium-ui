@@ -1,4 +1,5 @@
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { focusEdgeGroup } from './focusClass'
 
 export interface TreeNode {
 	key: string
@@ -132,11 +133,11 @@ const Tree = ({
 						onKeyDown={event => handleKeyDown(event, index)}
 						onFocus={() => setFocusKey(node.key)}
 						// the focus ring goes on the row, inside the list so nothing can clip it
-						className="group list-none outline-none"
+						className="group list-none focus:outline-none"
 					>
 						<div
 							style={{ paddingLeft: `${depth * 1.25 + 0.5}rem` }}
-							className={`flex cursor-pointer items-center gap-1 py-1.5 pr-3 transition hover:bg-app-bg group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:-outline-offset-2 group-focus-visible:outline-app-strong ${
+							className={`flex cursor-pointer items-center gap-1 py-1.5 pr-3 transition hover:bg-app-bg ${focusEdgeGroup} ${
 								isSelected ? 'bg-app-tint/20 font-semibold' : ''
 							}`}
 							onClick={() => {

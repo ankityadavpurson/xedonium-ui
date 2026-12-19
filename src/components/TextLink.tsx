@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
 import { useLinkComponent } from './LinkProvider'
+import { focusText } from './focusClass'
 
 export interface TextLinkProps extends Omit<ComponentPropsWithoutRef<'a'>, 'href'> {
 	href?: string
@@ -25,7 +26,7 @@ const TextLink = ({
 	return (
 		<Link
 			{...{ [linkProp]: href }}
-			className={`text-app-text underline underline-offset-2 transition hover:text-app-strong ${className}`}
+			className={`text-app-text underline underline-offset-2 transition hover:text-app-strong ${focusText} ${className}`}
 			{...rest}
 		>
 			{children}

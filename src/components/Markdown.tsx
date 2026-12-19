@@ -12,6 +12,7 @@ import Checkbox from './Checkbox'
 import CodeDisplay from './CodeDisplay'
 import type { Highlighter } from '../utils/highlight'
 import { useLinkComponent } from './LinkProvider'
+import { focusText } from './focusClass'
 
 export interface MarkdownProps {
 	/** The Markdown source. */
@@ -43,7 +44,7 @@ const HEADINGS = {
 
 const ALIGN: Record<Exclude<Align, null>, string> = { left: 'text-left', center: 'text-center', right: 'text-right' }
 
-const LINK_CLASS = 'text-app-link underline underline-offset-2 transition hover:text-app-link-hover'
+const LINK_CLASS = `text-app-link underline underline-offset-2 transition hover:text-app-link-hover ${focusText}`
 
 const slugify = (text: string) =>
 	text

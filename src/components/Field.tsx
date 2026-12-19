@@ -1,6 +1,7 @@
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import HelperText from './HelperText'
 import Label from './Label'
+import { focusField } from './focusClass'
 
 export interface FieldProps extends Omit<ComponentPropsWithoutRef<'input'>, 'onChange' | 'value'> {
 	label: ReactNode
@@ -44,7 +45,7 @@ const Field = ({
 				aria-required={required}
 				aria-invalid={!!error}
 				aria-describedby={error ? errorId : helperText ? helperId : undefined}
-				className={`bg-app-bg border px-3 py-2 text-sm text-app-text placeholder:text-app-muted outline-none transition focus:ring-2 focus:ring-app-strong focus:border-app-strong ${
+				className={`bg-app-bg border px-3 py-2 text-sm text-app-text placeholder:text-app-muted transition ${focusField} ${
 					error ? 'border-status-danger' : 'border-app-border'
 				} ${className}`}
 				placeholder={placeholder}

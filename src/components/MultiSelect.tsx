@@ -12,6 +12,7 @@ import useDismissable from '../hooks/useDismissable'
 import FloatingPanel from './FloatingPanel'
 import Label from './Label'
 import inputClass from './inputClass'
+import { focusFieldWithin, focusText } from './focusClass'
 
 export interface MultiSelectProps extends Omit<ComponentPropsWithoutRef<'input'>, 'onChange' | 'value' | 'name'> {
 	label?: ReactNode
@@ -82,8 +83,7 @@ const CheckMark = () => (
 	</svg>
 )
 
-const chipButtonClass =
-	'inline-flex items-center text-app-muted outline-none transition hover:text-app-text focus-visible:ring-2 focus-visible:ring-app-strong'
+const chipButtonClass = `inline-flex items-center text-app-muted transition hover:text-app-text ${focusText}`
 
 /**
  * Select that allows several values. `value` is an array of option values; `onChange` receives the new array. Chosen
@@ -273,7 +273,7 @@ const MultiSelect = ({
 					if (open && !searchable) close()
 					else openList()
 				}}
-				className={`${inputClass(!!error)} flex flex-wrap items-center gap-1 focus-within:border-app-strong focus-within:ring-2 focus-within:ring-app-strong ${
+				className={`${inputClass(!!error)} flex flex-wrap items-center gap-1 ${focusFieldWithin} ${
 					disabled ? 'cursor-not-allowed opacity-50' : 'cursor-text'
 				} ${className}`}
 			>
@@ -313,7 +313,7 @@ const MultiSelect = ({
 					value={query}
 					onChange={event => search(event.target.value)}
 					onKeyDown={handleKeyDown}
-					className="min-w-[4rem] flex-1 cursor-[inherit] bg-transparent text-sm text-app-text outline-none placeholder:text-app-muted"
+					className="min-w-[4rem] flex-1 cursor-[inherit] bg-transparent text-sm text-app-text focus:outline-none placeholder:text-app-muted"
 					{...rest}
 				/>
 				{clearable && selectedOptions.length > 0 && !disabled && (

@@ -135,6 +135,8 @@ For tests, `xedonium/testing` has `getDialogButton`, `findDialogButton` and `get
 
 Overlay z-indexes can be overridden with `--xd-z-modal`, `--xd-z-popover`, `--xd-z-toast`, `--xd-z-tooltip`.
 
+`--xd-focus-width` (1px) sets how thick the line is that shows keyboard focus on every component, and `--color-app-primary` sets its colour. Set them on `:root` after importing `xedonium/styles.css`.
+
 ## Develop
 
 ```bash
