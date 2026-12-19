@@ -14,7 +14,6 @@ import {
 	removeLink,
 	setAlign,
 	setBlock,
-	toggleCodeBlock,
 	toggleInline,
 	toggleList,
 	toggleQuote,
@@ -288,15 +287,15 @@ describe('setBlock', () => {
 
 	it('makes and unmakes a code block', () => {
 		setup('<p>x{y}<br>z</p>')
-		toggleCodeBlock(root)
+		setBlock(root, 'pre')
 		expect(root.innerHTML).toBe('<pre>xy\nz</pre>')
-		toggleCodeBlock(root)
+		setBlock(root, 'pre')
 		expect(html()).toBe('<p>xy<br>z</p>')
 		setup('<pre>a\nb\n\nc|</pre>')
-		toggleCodeBlock(root)
+		setBlock(root, 'pre')
 		expect(html()).toBe('<p>a<br>b<br><br>c</p>')
 		setup('<pre>|</pre>')
-		toggleCodeBlock(root)
+		setBlock(root, 'pre')
 		expect(root.innerHTML).toBe('<p><br></p>')
 	})
 })

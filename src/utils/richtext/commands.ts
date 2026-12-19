@@ -574,9 +574,6 @@ export const setAlign = (root: HTMLElement, align: Alignment) => {
 	for (const block of blocksIn(root, range)) setStyle(block, 'text-align', align === 'left' ? null : align)
 }
 
-/** Turns the selected blocks into a code block, or back into paragraphs. */
-export const toggleCodeBlock = (root: HTMLElement) => setBlock(root, 'pre')
-
 // ---------------------------------------------------------------------------------------------------------------
 // Links, images and other inserts
 

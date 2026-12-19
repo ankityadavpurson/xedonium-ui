@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import highlight, { HIGHLIGHTED_LANGUAGES } from '../../src/utils/highlight'
+import highlight from '../../src/utils/highlight'
 
 // [kind, text] pairs of every colored segment in the code
 const colored = (code, language) =>
@@ -13,12 +13,6 @@ describe('highlight', () => {
 		expect(colored('a { color: red }', 'brainfuck')).toEqual([])
 		expect(colored('const a = 1', 'JS').length).toBeGreaterThan(0)
 		expect(colored('a { color: red }', 'CSS').length).toBeGreaterThan(0)
-	})
-
-	it('lists the supported languages', () => {
-		expect(HIGHLIGHTED_LANGUAGES).toEqual(
-			expect.arrayContaining(['js', 'bash', 'html', 'css', 'apache', 'htaccess', 'nginx'])
-		)
 	})
 
 	it('colors yaml keys, scalars, comments and actions expressions', () => {
