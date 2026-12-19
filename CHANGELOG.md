@@ -8,6 +8,8 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-12-19
+
 ### Added
 
 - `LogViewer`: `density="compact"` tightens the rows and drops the lines between them, and `showTimestamps={false}` hides the times (the search then skips them too) (#147).
