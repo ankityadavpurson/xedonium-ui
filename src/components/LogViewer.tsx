@@ -20,6 +20,10 @@ export interface LogViewerProps {
 	onAutoScrollChange?: (following: boolean) => void
 	/** Font size of the entries, in px (default `13`). */
 	fontSize?: number
+	/** `compact` tightens the rows and drops the lines between them, for busy logs (default `comfortable`). */
+	density?: 'comfortable' | 'compact'
+	/** Show the time of each entry (default `true`). While hidden, the search does not match it. */
+	showTimestamps?: boolean
 	/** Fixed height of the log area. */
 	height?: number | string
 	/** Maximum height of the log area (default `24rem` when there is no `height`). */
@@ -97,10 +101,18 @@ const detailsText = (data: unknown) => {
 	return typeof data === 'string' ? data : (JSON.stringify(data) ?? String(data))
 }
 
-const searchText = (log: LogEntry) =>
-	`${log.message} ${log.source ?? ''} ${log.level} ${formatLogTime(log.timestamp)} ${detailsText(log.data)} ${log.stack ?? ''}`.toLowerCase()
+const searchText = (log: LogEntry, showTimestamps: boolean) =>
+	`${log.message} ${log.source ?? ''} ${log.level} ${showTimestamps ? formatLogTime(log.timestamp) : ''} ${detailsText(log.data)} ${log.stack ?? ''}`.toLowerCase()
 
-const Row = ({ log, query, dark }: { log: LogEntry; query: string; dark: boolean }) => {
+interface RowProps {
+	log: LogEntry
+	query: string
+	dark: boolean
+	compact: boolean
+	showTimestamps: boolean
+}
+
+const Row = ({ log, query, dark, compact, showTimestamps }: RowProps) => {
 	const [moreData, setMoreData] = useState(false)
 	const [moreBody, setMoreBody] = useState(false)
 	const [headline, ...body] = log.message.split('\n')
@@ -110,13 +122,13 @@ const Row = ({ log, query, dark }: { log: LogEntry; query: string; dark: boolean
 	const shownLines = moreBody || hiddenLines <= 0 ? extra : extra.slice(0, BODY_LINES)
 	const data = detailsText(log.data)
 	const long = data.length > DETAILS_LIMIT
-	const time = formatLogTime(log.timestamp)
+	const time = showTimestamps && formatLogTime(log.timestamp)
 	const date = log.timestamp === undefined ? undefined : new Date(log.timestamp)
 
 	return (
 		<li
 			data-level={log.level}
-			className={`px-3 py-2 ${log.level === 'error' ? 'bg-red-500/10' : ''} hover:bg-app-bg/60`}
+			className={`px-3 ${compact ? 'py-0.5' : 'py-2'} ${log.level === 'error' ? 'bg-red-500/10' : ''} hover:bg-app-bg/60`}
 		>
 			<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
 				{time && (
@@ -179,6 +191,7 @@ const Row = ({ log, query, dark }: { log: LogEntry; query: string; dark: boolean
  * highlighted), errors stand out, long details and stack traces are cut with "Show all", and it can go full screen
  * (Escape leaves). With `autoScroll` it follows new entries until the reader scrolls up, then offers "Jump to latest".
  * Entries are `{ id, level, message, timestamp?, source?, data?, stack? }`; `parseLogFile` turns a log file into them.
+ * `density="compact"` fits more rows, and `showTimestamps={false}` hides the times.
  * `appearance="dark"` is a terminal-style console in either theme; `toolbarStart` / `toolbarEnd` take your own controls.
  */
 const LogViewer = ({
@@ -186,6 +199,8 @@ const LogViewer = ({
 	autoScroll = true,
 	onAutoScrollChange,
 	fontSize = 13,
+	density = 'comfortable',
+	showTimestamps = true,
 	height,
 	maxHeight,
 	appearance = 'theme',
@@ -204,6 +219,7 @@ const LogViewer = ({
 	const consoleRef = useRef<HTMLDivElement>(null)
 	const query = useDebouncedValue(search, 250).trim().toLowerCase()
 	const dark = appearance === 'dark'
+	const compact = density === 'compact'
 
 	const counts = useMemo(() => {
 		const result: Record<LogLevel, number> = { debug: 0, info: 0, warn: 0, error: 0 }
@@ -212,8 +228,11 @@ const LogViewer = ({
 	}, [logs])
 
 	const visible = useMemo(
-		() => logs.filter(log => (level === 'all' || log.level === level) && (!query || searchText(log).includes(query))),
-		[logs, level, query]
+		() =>
+			logs.filter(
+				log => (level === 'all' || log.level === level) && (!query || searchText(log, showTimestamps).includes(query))
+			),
+		[logs, level, query, showTimestamps]
 	)
 
 	// the prop turns following on and off; scrolling and "Jump to latest" change it too
@@ -343,9 +362,16 @@ const LogViewer = ({
 								{logs.length === 0 ? emptyText : 'No entries match'}
 							</p>
 						) : (
-							<ul className="m-0 list-none divide-y divide-app-border/60 p-0">
+							<ul className={`m-0 list-none p-0 ${compact ? '' : 'divide-y divide-app-border/60'}`}>
 								{visible.map(log => (
-									<Row key={log.id} log={log} query={query} dark={dark} />
+									<Row
+										key={log.id}
+										log={log}
+										query={query}
+										dark={dark}
+										compact={compact}
+										showTimestamps={showTimestamps}
+									/>
 								))}
 							</ul>
 						)}

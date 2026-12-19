@@ -1530,6 +1530,13 @@ const props = {
 			['autoScroll', 'boolean', 'true', 'Follow the newest entry until the reader scrolls up.'],
 			['onAutoScrollChange', '(following: boolean) => void', '', 'Called when following stops or resumes.'],
 			['fontSize', 'number', '13', 'Font size of the entries, in px.'],
+			[
+				'density',
+				"'comfortable' | 'compact'",
+				"'comfortable'",
+				'`compact` tightens the rows and drops the lines between them.',
+			],
+			['showTimestamps', 'boolean', 'true', 'Show the time of each entry. While hidden, the search does not match it.'],
 			['height', 'number | string', '', 'Fixed height of the log area.'],
 			['maxHeight', 'number | string', "'24rem'", 'Maximum height of the log area (when there is no `height`).'],
 			['appearance', "'theme' | 'dark'", "'theme'", 'Follow the theme, or always a dark terminal-style console.'],

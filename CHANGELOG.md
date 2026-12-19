@@ -8,6 +8,10 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+### Added
+
+- `LogViewer`: `density="compact"` tightens the rows and drops the lines between them, and `showTimestamps={false}` hides the times (the search then skips them too) (#147).
+
 ### Changed
 
 - `Tabs`: the panel starts fresh on every switch, so a component used in two tabs no longer carries its state (sort, page, search) from one to the other. Content that relied on sharing state between tabs should keep it in the parent (#149).

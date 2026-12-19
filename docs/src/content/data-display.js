@@ -139,6 +139,12 @@ export default {
 				{
 					example: 3,
 				},
+				{
+					md: '**Busy logs.** `density="compact"` tightens the rows and drops the lines between them, so more entries fit. `showTimestamps={false}` hides the times, and the search then skips them too. Here a button in `toolbarEnd` switches them.',
+				},
+				{
+					example: 4,
+				},
 			],
 		},
 		{
