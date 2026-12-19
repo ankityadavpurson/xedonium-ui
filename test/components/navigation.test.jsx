@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import Pagination from '../../src/components/Pagination'
 import Sidebar from '../../src/components/Sidebar'
@@ -93,6 +94,19 @@ describe('Tabs', () => {
 		{ key: 'c', label: 'C', content: 'Panel C' },
 		{ key: 'd', label: 'D' },
 	]
+
+	it('starts the panel fresh on a switch, so the same component in two tabs shares no state', () => {
+		const Counter = () => {
+			const [count, setCount] = useState(0)
+			return <button onClick={() => setCount(count + 1)}>Bananas: {count}</button>
+		}
+		const same = ['Kevin', 'Bob'].map(label => ({ key: label, label, content: <Counter /> }))
+		render(<Tabs items={same} />)
+		fireEvent.click(screen.getByRole('button', { name: 'Bananas: 0' }))
+		expect(screen.getByRole('button', { name: 'Bananas: 1' })).toBeInTheDocument()
+		fireEvent.click(screen.getByRole('tab', { name: 'Bob' }))
+		expect(screen.getByRole('button', { name: 'Bananas: 0' })).toBeInTheDocument()
+	})
 
 	it('is uncontrolled by default and shows the active panel', () => {
 		render(<Tabs items={items} />)

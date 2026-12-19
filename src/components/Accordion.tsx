@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { focusEdge } from './focusClass'
 
 export interface AccordionItem {
 	key: string
@@ -83,7 +84,7 @@ const SectionView = ({
 					disabled={disabled}
 					onClick={onToggle}
 					onKeyDown={onKeyDown}
-					className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-semibold text-app-text outline-none transition hover:bg-app-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-app-strong disabled:cursor-not-allowed disabled:opacity-50"
+					className={`flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-semibold text-app-text transition hover:bg-app-card ${focusEdge} disabled:cursor-not-allowed disabled:opacity-50`}
 				>
 					<span className="min-w-0">{title}</span>
 					<Chevron open={open} />

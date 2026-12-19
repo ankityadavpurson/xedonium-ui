@@ -1,4 +1,5 @@
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import { focusText } from './focusClass'
 
 export interface RadioProps extends Omit<ComponentPropsWithoutRef<'input'>, 'type'> {
 	label?: ReactNode
@@ -16,7 +17,7 @@ const Radio = ({ label, className = '', disabled = false, ...rest }: RadioProps)
 				id={id}
 				type="radio"
 				disabled={disabled}
-				className="h-4 w-4 cursor-[inherit] accent-[rgb(var(--color-app-strong))]"
+				className={`h-4 w-4 cursor-[inherit] accent-[rgb(var(--color-app-strong))] ${focusText}`}
 				{...rest}
 			/>
 			{label}

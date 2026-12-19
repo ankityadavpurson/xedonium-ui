@@ -4,6 +4,7 @@ import Input from './Input'
 import Pagination from './Pagination'
 import Skeleton from './Skeleton'
 import SortIcon from './icons/Sort'
+import { focusEdge, focusText } from './focusClass'
 
 export interface DataGridColumn<Row extends object = Record<string, unknown>> {
 	key: string
@@ -251,7 +252,7 @@ const DataGrid = <Row extends object = Record<string, unknown>>({
 				</div>
 			)}
 			<div
-				className={`border border-app-border ${virtualized ? 'overflow-auto' : 'overflow-x-auto'}`}
+				className={`border border-app-border ${virtualized ? `overflow-auto ${focusEdge}` : 'overflow-x-auto'}`}
 				style={virtualized ? { maxHeight: height } : undefined}
 				onScroll={virtualized ? event => setScrollTop(event.currentTarget.scrollTop) : undefined}
 				{...(virtualized ? { tabIndex: 0, role: 'region', 'aria-label': caption ?? 'Table' } : {})}
@@ -297,7 +298,7 @@ const DataGrid = <Row extends object = Record<string, unknown>>({
 											<button
 												type="button"
 												onClick={() => toggleSort(column)}
-												className={`${d.sortButton} inline-flex items-center gap-1 uppercase tracking-widest transition hover:text-app-text`}
+												className={`${d.sortButton} inline-flex items-center gap-1 uppercase tracking-widest transition hover:text-app-text ${focusText}`}
 											>
 												{column.header}
 												<SortIcon direction={active ? sort?.dir : undefined} />

@@ -1,4 +1,5 @@
 import Select from './Select'
+import { focusInset } from './focusClass'
 
 export interface PaginationProps {
 	/** Current page, 1-based. */
@@ -33,7 +34,7 @@ const buildPages = (page: number, pageCount: number, siblings: number) => {
 const itemClass = (active = false, wide = false) =>
 	`inline-flex min-h-[38px] items-center justify-center ${wide ? 'min-w-16' : 'min-w-[38px]'} border px-2 py-1.5 text-xs font-semibold tracking-widest transition disabled:cursor-not-allowed disabled:opacity-50 ${
 		active
-			? 'border-app-strong bg-app-strong text-app-bg'
+			? `border-app-strong bg-app-strong text-app-bg ${focusInset}`
 			: 'border-app-border bg-app-bg text-app-text hover:border-app-strong'
 	}`
 

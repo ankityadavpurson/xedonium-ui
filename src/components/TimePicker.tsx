@@ -11,6 +11,7 @@ import useDismissable from '../hooks/useDismissable'
 import FloatingPanel from './FloatingPanel'
 import inputClass from './inputClass'
 import Label from './Label'
+import { focusEdge, focusInset } from './focusClass'
 
 export interface TimePickerProps extends Omit<
 	ComponentPropsWithoutRef<'button'>,
@@ -133,8 +134,8 @@ const Column = ({
 							}
 						}
 					}}
-					className={`px-3 py-2 text-center text-sm tabular-nums transition disabled:cursor-not-allowed disabled:opacity-30 ${
-						isSelected ? 'bg-app-strong font-semibold text-app-bg' : 'text-app-text hover:bg-app-bg'
+					className={`px-3 py-2 text-center text-sm tabular-nums transition ${focusEdge} disabled:cursor-not-allowed disabled:opacity-30 ${
+						isSelected ? `bg-app-strong font-semibold text-app-bg ${focusInset}` : 'text-app-text hover:bg-app-bg'
 					}`}
 				>
 					{option.label}

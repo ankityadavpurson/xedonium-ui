@@ -106,7 +106,7 @@ const OnThisPage = ({ rootRef, watch }) => {
 						type="button"
 						onClick={() => go(entry.id)}
 						aria-current={entry.id === active ? 'location' : undefined}
-						className={`-ml-px block w-full border-l py-1 ${entry.sub ? 'pl-6' : 'pl-3'} pr-2 text-left text-xs outline-none transition focus-visible:ring-2 focus-visible:ring-app-strong ${
+						className={`block w-full border-l py-1 ${entry.sub ? 'pl-6' : 'pl-3'} pr-2 text-left text-xs transition ${
 							entry.id === active
 								? 'border-app-strong font-semibold text-app-text'
 								: 'border-app-border text-app-muted hover:border-app-soft hover:text-app-text'

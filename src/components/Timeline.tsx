@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { focusEdge } from './focusClass'
 
 export type TimelineTone = 'default' | 'success' | 'warning' | 'danger'
 
@@ -107,7 +108,7 @@ const Timeline = ({ items, branches, orientation = 'vertical', className = '' }:
 		// a horizontal timeline scrolls sideways, so keyboard users need to focus it to scroll
 		<ol
 			tabIndex={horizontal ? 0 : undefined}
-			className={`m-0 list-none p-0 ${horizontal ? 'flex overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-app-strong' : ''} ${className}`}
+			className={`m-0 list-none p-0 ${horizontal ? `flex overflow-x-auto ${focusEdge}` : ''} ${className}`}
 		>
 			{items.map((item, row) => {
 				const lane = laneIndex(laneOf(item))

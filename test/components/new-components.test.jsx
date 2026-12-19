@@ -374,6 +374,25 @@ describe('LogViewer', () => {
 		act(() => vi.advanceTimersByTime(300))
 	}
 
+	it('tightens the rows and drops the dividers when compact', () => {
+		const { rerender } = render(<LogViewer logs={logs} />)
+		expect(screen.getByRole('list')).toHaveClass('divide-y')
+		expect(screen.getAllByRole('listitem')[0]).toHaveClass('py-2')
+		rerender(<LogViewer logs={logs} density="compact" />)
+		expect(screen.getByRole('list')).not.toHaveClass('divide-y')
+		expect(screen.getAllByRole('listitem')[0]).toHaveClass('py-0.5')
+	})
+
+	it('hides the timestamps, and the search then skips them', () => {
+		const { container, rerender } = render(<LogViewer logs={logs} />)
+		const time = container.querySelector('time').textContent
+		type(time)
+		expect(screen.getAllByRole('listitem')).toHaveLength(1)
+		rerender(<LogViewer logs={logs} showTimestamps={false} />)
+		expect(container.querySelector('time')).toBeNull()
+		expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+	})
+
 	it('filters logs by search (after a short pause) and highlights the match', () => {
 		render(<LogViewer logs={logs} />)
 		fireEvent.change(screen.getByRole('searchbox', { name: 'Search logs' }), { target: { value: 'failed' } })

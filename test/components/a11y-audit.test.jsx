@@ -6,6 +6,7 @@ import Drawer from '../../src/components/Drawer'
 import Menu from '../../src/components/Menu'
 import Popover from '../../src/components/Popover'
 import Progress from '../../src/components/Progress'
+import { focusEdge } from '../../src/components/focusClass'
 import AppBar from '../../src/components/AppBar'
 import Tree from '../../src/components/Tree'
 import Button from '../../src/components/Button'
@@ -136,10 +137,10 @@ describe('accessibility fixes from the audit', () => {
 
 	it('draws the focus outline inside Sidebar entries and AppBar links, where a scrolling parent would clip it', () => {
 		const { unmount } = render(<Sidebar items={[{ key: 'a', label: 'A', onClick: () => {} }]} />)
-		expect(screen.getByRole('button', { name: 'A' })).toHaveClass('focus-visible:-outline-offset-2')
+		expect(screen.getByRole('button', { name: 'A' })).toHaveClass(...focusEdge.split(' '))
 		unmount()
 		render(<AppBar brand="B" links={[{ label: 'Home', href: '/' }]} />)
-		expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('focus-visible:-outline-offset-2')
+		expect(screen.getByRole('link', { name: 'Home' })).toHaveClass(...focusEdge.split(' '))
 	})
 
 	it('names a text trigger by its visible text unless the label contains it', () => {

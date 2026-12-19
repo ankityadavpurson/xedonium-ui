@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { focusEdge } from './focusClass'
 
 export interface ListItem {
 	key: string | number
@@ -37,7 +38,7 @@ const List = ({ items, divided = true, className = '' }: ListProps) => (
 						<button
 							type="button"
 							onClick={item.onClick}
-							className="flex w-full items-center gap-3 px-4 py-3 transition hover:bg-app-bg"
+							className={`flex w-full items-center gap-3 px-4 py-3 transition hover:bg-app-bg ${focusEdge}`}
 						>
 							{body}
 						</button>

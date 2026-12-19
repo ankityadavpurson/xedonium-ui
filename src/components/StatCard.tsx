@@ -3,6 +3,7 @@ import type { Tone } from '../types'
 import Chip from './Chip'
 import Label from './Label'
 import { useLinkComponent } from './LinkProvider'
+import { focusEdge } from './focusClass'
 
 export type Trend = 'up' | 'down' | 'flat'
 
@@ -70,9 +71,7 @@ const StatCard = ({
 	const frame = `flex w-full border border-app-border bg-app-card text-left ${
 		compact ? 'items-center gap-3 px-3 py-2' : 'flex-col gap-1 p-4'
 	} ${
-		interactive
-			? 'transition hover:border-app-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-strong'
-			: ''
+		interactive ? `transition hover:border-app-strong ${focusEdge}` : ''
 	} ${disabled ? 'cursor-not-allowed opacity-50' : ''} ${className}`
 
 	const valueRow = (

@@ -56,7 +56,7 @@ export default {
 			name: 'Tabs',
 			blocks: [
 				{
-					md: 'Switches between panels of content in the same place, one at a time. Pass the tabs as `items`: `[{ key, label, content?, disabled? }]`. Controlled with `value` / `onChange`, or uncontrolled with\n`defaultValue`. Arrow, Home and End keys move between tabs. When there are more tabs than fit, scroll buttons appear at both ends (disabled at the ends) and the active tab is kept in view; `scrollButtons="never"` turns them off.',
+					md: 'Switches between panels of content in the same place, one at a time. Pass the tabs as `items`: `[{ key, label, content?, disabled? }]`. Controlled with `value` / `onChange`, or uncontrolled with\n`defaultValue`. Arrow, Home and End keys move between tabs. When there are more tabs than fit, scroll buttons appear at both ends (disabled at the ends) and the active tab is kept in view; `scrollButtons="never"` turns them off.\n\nOnly the active panel is rendered, and it starts fresh each time you switch: state inside it, such as the sort of a `DataGrid`, is not kept. To keep it, hold it in the parent.',
 				},
 				{
 					example: 1,

@@ -1,6 +1,7 @@
 import { forwardRef, useRef, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode } from 'react'
 import XIcon from './icons/X'
 import inputClass from './inputClass'
+import { focusEdge } from './focusClass'
 
 export interface InputProps extends Omit<ComponentPropsWithoutRef<'input'>, 'onChange' | 'value'> {
 	value?: string | number
@@ -88,7 +89,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 								type="button"
 								aria-label={clearLabel}
 								onClick={clear}
-								className="flex h-full w-9 shrink-0 items-center justify-center outline-none transition hover:text-app-text focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-app-strong"
+								className={`flex h-full w-9 shrink-0 items-center justify-center transition hover:text-app-text ${focusEdge}`}
 							>
 								<XIcon className="size-3.5" />
 							</button>

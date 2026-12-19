@@ -152,7 +152,7 @@ const CommandPalette = ({
 					onKeyDown={handleKeyDown}
 					placeholder={placeholder}
 					aria-label="Search commands"
-					className="w-full border-b border-app-border bg-transparent px-4 py-3 text-sm text-app-text outline-none placeholder:text-app-muted"
+					className="w-full border-b border-app-border bg-transparent px-4 py-3 text-sm text-app-text focus:outline-none placeholder:text-app-muted"
 				/>
 				<ul
 					id={listId}

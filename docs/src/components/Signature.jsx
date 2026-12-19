@@ -4,7 +4,7 @@ const Signature = () => (
 		href="https://ankityadav.net.in"
 		target="_blank"
 		rel="noopener noreferrer"
-		className="font-extrabold tracking-[-0.02em] text-app-text transition-colors hover:text-[#d97757]"
+		className="font-extrabold tracking-[-0.02em] text-app-text transition-colors focus-visible:outline-offset-2 hover:text-[#d97757]"
 	>
 		ankit
 		<span className="text-[#d97757]">.</span>

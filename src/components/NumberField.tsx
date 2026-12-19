@@ -10,6 +10,7 @@ import Label from './Label'
 import MinusIcon from './icons/Minus'
 import PlusIcon from './icons/Plus'
 import inputClass from './inputClass'
+import { focusEdge } from './focusClass'
 
 export interface NumberFieldProps extends Omit<
 	ComponentPropsWithoutRef<'input'>,
@@ -42,8 +43,7 @@ const decimalsOf = (n: number) => {
 
 const clamp = (n: number, min?: number, max?: number) => Math.min(Math.max(n, min ?? -Infinity), max ?? Infinity)
 
-const controlClass =
-	'relative flex w-9 shrink-0 hover:z-10 focus-visible:z-10 items-center justify-center border border-app-border bg-app-bg text-app-text outline-none transition hover:border-app-strong focus-visible:ring-2 focus-visible:ring-app-strong disabled:cursor-not-allowed disabled:opacity-50'
+const controlClass = `relative flex w-9 shrink-0 hover:z-10 focus-visible:z-10 items-center justify-center border border-app-border bg-app-bg text-app-text transition hover:border-app-strong ${focusEdge} disabled:cursor-not-allowed disabled:opacity-50`
 
 /**
  * Number input with minus / plus buttons. `onChange` receives a number (or null when emptied), never a string. Arrow

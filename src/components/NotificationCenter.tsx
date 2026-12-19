@@ -4,6 +4,7 @@ import Badge from './Badge'
 import Button from './Button'
 import FloatingPanel from './FloatingPanel'
 import { useLinkComponent } from './LinkProvider'
+import { focusEdge, focusText } from './focusClass'
 
 export interface Notification {
 	id: string | number
@@ -39,8 +40,7 @@ export interface NotificationCenterProps {
 	align?: 'start' | 'end'
 }
 
-const viewAllClass =
-	'block w-full px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-app-muted outline-none transition hover:bg-app-bg hover:text-app-text focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-app-strong'
+const viewAllClass = `block w-full px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-widest text-app-muted transition hover:bg-app-bg hover:text-app-text ${focusEdge}`
 
 const BellIcon = () => (
 	<svg
@@ -127,7 +127,7 @@ const NotificationCenter = ({
 							<button
 								type="button"
 								onClick={onMarkAllRead}
-								className="text-app-muted underline underline-offset-2 hover:text-app-text"
+								className={`text-app-muted underline underline-offset-2 hover:text-app-text ${focusText}`}
 							>
 								Mark all read
 							</button>
@@ -136,7 +136,7 @@ const NotificationCenter = ({
 							<button
 								type="button"
 								onClick={onClear}
-								className="text-app-muted underline underline-offset-2 hover:text-app-text"
+								className={`text-app-muted underline underline-offset-2 hover:text-app-text ${focusText}`}
 							>
 								Clear
 							</button>
@@ -155,7 +155,7 @@ const NotificationCenter = ({
 										if (!n.read) onMarkRead?.(n.id)
 										onSelect?.(n)
 									}}
-									className="flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-app-bg"
+									className={`flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-app-bg ${focusEdge}`}
 								>
 									<span
 										aria-hidden="true"

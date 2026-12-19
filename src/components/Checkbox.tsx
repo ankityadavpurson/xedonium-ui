@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import HelperText from './HelperText'
+import { focusEdgePeer, focusGapPeer } from './focusClass'
 
 export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<'input'>, 'onChange' | 'checked' | 'type'> {
 	label?: ReactNode
@@ -56,8 +57,10 @@ const Checkbox = ({
 			/>
 			<span
 				aria-hidden="true"
-				className={`flex h-4 w-4 shrink-0 items-center justify-center border transition peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-app-strong ${
-					filled ? 'border-app-strong bg-app-strong text-app-bg' : 'border-app-border bg-app-bg'
+				className={`flex h-4 w-4 shrink-0 items-center justify-center border transition ${
+					filled
+						? `border-app-strong bg-app-strong text-app-bg ${focusGapPeer}`
+						: `border-app-border bg-app-bg ${focusEdgePeer}`
 				}`}
 			>
 				{indeterminate ? (

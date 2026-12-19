@@ -304,7 +304,7 @@ const Video = ({
 				muted={muted}
 				playsInline
 				preload="metadata"
-				className={`block w-full bg-black ${
+				className={`block w-full bg-black [--color-app-primary:255_255_255] ${
 					fullscreen ? 'min-h-0 flex-1 object-contain' : ratio === 'video' ? 'aspect-video' : ''
 				}`}
 				onClick={toggle}
@@ -363,7 +363,7 @@ const Video = ({
 					overControls.current = false
 					wake()
 				}}
-				className={`absolute inset-x-0 bottom-0 flex flex-col [--color-app-bg:0_0_0] [--color-app-card:55_55_55] [--color-app-border:110_110_110] [--color-app-text:255_255_255] [--color-app-muted:200_200_200] [--color-app-strong:255_255_255] bg-gradient-to-t from-black/85 via-black/50 to-transparent px-2 pb-1 pt-8 transition-opacity duration-200 ${
+				className={`absolute inset-x-0 bottom-0 flex flex-col [--color-app-bg:0_0_0] [--color-app-card:55_55_55] [--color-app-border:110_110_110] [--color-app-text:255_255_255] [--color-app-muted:200_200_200] [--color-app-strong:255_255_255] [--color-app-primary:255_255_255] bg-gradient-to-t from-black/85 via-black/50 to-transparent px-2 pb-1 pt-8 transition-opacity duration-200 ${
 					showControls ? 'opacity-100' : 'pointer-events-none opacity-0'
 				}`}
 			>

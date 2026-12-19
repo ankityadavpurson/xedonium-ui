@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import type { Tone } from '../types'
+import { focusEdge, focusInset, focusOver } from './focusClass'
 
 type ChipSize = 'sm' | 'md'
 type ChipTone = 'default' | Tone
@@ -78,6 +79,8 @@ const Chip = ({
 }: ChipProps) => {
 	const label = removeLabel ?? (typeof children === 'string' ? `Remove ${children}` : 'Remove')
 	const interactive = !!onClick
+	// the chip draws the border: on it, or inside the button when the chip is filled
+	const focusLine = `${focusEdge} ${selected || (filled && tone !== 'default') ? focusInset : focusOver}`
 	const body = (
 		<>
 			{leading && <span className="inline-flex shrink-0 items-center">{leading}</span>}
@@ -97,7 +100,7 @@ const Chip = ({
 					disabled={disabled}
 					aria-pressed={selected === undefined ? undefined : !!selected}
 					onClick={onClick}
-					className={`inline-flex min-w-0 items-center gap-1.5 outline-none focus-visible:ring-2 focus-visible:ring-app-strong ${padding[size]} ${
+					className={`inline-flex min-w-0 items-center gap-1.5 ${focusLine} ${padding[size]} ${
 						disabled ? 'cursor-not-allowed' : selected || tone !== 'default' ? '' : 'hover:bg-app-bg'
 					}`}
 					{...rest}
@@ -115,7 +118,7 @@ const Chip = ({
 					disabled={disabled}
 					aria-label={label}
 					onClick={onRemove}
-					className="inline-flex items-center self-stretch pr-2 text-current opacity-70 outline-none transition hover:opacity-100 focus-visible:ring-2 focus-visible:ring-app-strong disabled:cursor-not-allowed"
+					className={`inline-flex items-center self-stretch pr-2 text-current opacity-70 transition hover:opacity-100 ${focusLine} disabled:cursor-not-allowed`}
 				>
 					<svg
 						aria-hidden="true"

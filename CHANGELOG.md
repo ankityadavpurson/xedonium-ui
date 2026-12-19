@@ -8,6 +8,22 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+### Added
+
+- `LogViewer`: `density="compact"` tightens the rows and drops the lines between them, and `showTimestamps={false}` hides the times (the search then skips them too) (#147).
+- Theme token `--xd-focus-width` sets how thick the line is that shows keyboard focus on every component. It defaults to `1px` (#145).
+
+### Changed
+
+- `Tabs`: the panel starts fresh on every switch, so a component used in two tabs no longer carries its state (sort, page, search) from one to the other. Content that relied on sharing state between tabs should keep it in the parent (#149).
+- Keyboard focus looks the same on every component, form fields included: the edge of the control lights up in `--color-app-primary`, in place of the 2px ring around it. Filled controls (a primary `Button`, the active page) show the line just inside, text links keep a small gap. The line lies inside the control, so a scrolling or `overflow: hidden` container no longer clips it, and it is an outline, so it also shows in Windows high contrast mode (#145).
+
+### Fixed
+
+- `Tabs` and `ActionMenu`: the keyboard focus outline was missing with Tailwind CSS v4 (#145).
+- `Menu` and `ContextMenu`: the item focused with the keyboard has an outline as well as the faint background (#145).
+- `Sidebar`, `TimePicker`, `Toast` and the controls of `Video`: the focus outline could have nearly the same colour as what is behind it. It now stands out in both themes (#145).
+
 ## [1.31.1] - 2026-12-19
 
 ### Fixed

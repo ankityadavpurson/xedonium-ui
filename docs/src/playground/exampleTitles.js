@@ -16,7 +16,7 @@ export default {
 	'data-display/codedisplay': ['Basic', 'Custom palette'],
 	'data-display/datagrid': ['Sorting and paging', 'Loading and responsive', 'Large data set', 'Compact density'],
 	'data-display/fileexplorer': ['Browse', 'Load on demand'],
-	'data-display/logviewer': ['Filter and search', 'Live logs', 'Log files'],
+	'data-display/logviewer': ['Filter and search', 'Live logs', 'Log files', 'Compact'],
 	'data-display/nestedtable': ['Tree rows', 'Master and detail'],
 	'data-display/pipelinegraph': ['Basic', 'Select and pan'],
 	'data-display/table': ['Basic', 'Compact'],

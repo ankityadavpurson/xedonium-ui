@@ -63,6 +63,8 @@
 	--color-status-info-text: 3 105 161;
 	--color-status-info-solid: 3 105 161;
 	--color-status-info-solid-text: 255 255 255;
+	/* Thickness of the line that shows keyboard focus, on every component. `--color-app-primary` sets its colour. */
+	--xd-focus-width: 1px;
 }
 
 html[data-theme='dark'] {
@@ -109,10 +111,10 @@ body {
 	color: rgb(var(--color-app-text));
 }
 
-/* Keyboard focus is always visible, in both themes */
+/* Keyboard focus is always visible, in both themes: a line on the edge of the element, over its border, like the form fields */
 :focus-visible {
-	outline: 2px solid rgb(var(--color-app-primary));
-	outline-offset: 2px;
+	outline: var(--xd-focus-width, 1px) solid rgb(var(--color-app-primary));
+	outline-offset: calc(var(--xd-focus-width, 1px) * -1);
 }
 
 /* Theme switch: the page crossfades (View Transitions API); element transitions pause so nothing is captured half-faded */
@@ -235,6 +237,21 @@ html[data-theme-switching] *::after {
 	border-radius: 0;
 	background: rgb(var(--color-app-strong));
 	box-shadow: 0 0 0 1px rgb(var(--color-app-strong));
+}
+
+/* Keyboard focus: the line goes around the thumb, not around the whole slider */
+.xd-slider:focus-visible {
+	outline: none;
+}
+
+.xd-slider:focus-visible::-webkit-slider-thumb {
+	outline: var(--xd-focus-width, 1px) solid rgb(var(--color-app-primary));
+	outline-offset: 3px;
+}
+
+.xd-slider:focus-visible::-moz-range-thumb {
+	outline: var(--xd-focus-width, 1px) solid rgb(var(--color-app-primary));
+	outline-offset: 3px;
 }
 
 /*

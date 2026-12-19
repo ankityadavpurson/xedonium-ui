@@ -1,6 +1,7 @@
 import { Fragment, useId, useState, type ReactNode } from 'react'
 import ChevronDownIcon from './icons/ChevronDown'
 import ChevronRightIcon from './icons/ChevronRight'
+import { focusEdge } from './focusClass'
 
 export interface NestedTableColumn<Row extends object = Record<string, unknown>> {
 	key: string
@@ -141,7 +142,7 @@ const NestedTable = <Row extends object = Record<string, unknown>>({
 				aria-controls={isOpen && renderDetails ? `${baseId}-${key}` : undefined}
 				disabled={loading}
 				onClick={() => toggle(row)}
-				className="inline-flex h-6 w-6 shrink-0 items-center justify-center text-app-muted outline-none transition hover:text-app-text focus-visible:ring-2 focus-visible:ring-app-strong disabled:cursor-wait"
+				className={`inline-flex h-6 w-6 shrink-0 items-center justify-center text-app-muted transition hover:text-app-text ${focusEdge} disabled:cursor-wait`}
 			>
 				{loading ? (
 					<Spinner />

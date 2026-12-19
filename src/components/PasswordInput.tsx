@@ -4,6 +4,7 @@ import Label from './Label'
 import EyeIcon from './icons/Eye'
 import EyeOffIcon from './icons/EyeOff'
 import inputClass from './inputClass'
+import { focusEdge } from './focusClass'
 
 export interface PasswordInputProps extends Omit<ComponentPropsWithoutRef<'input'>, 'onChange' | 'value' | 'type'> {
 	label?: ReactNode
@@ -64,7 +65,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
 						aria-label={visible ? 'Hide password' : 'Show password'}
 						aria-pressed={visible}
 						onClick={() => setVisible(v => !v)}
-						className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-app-muted outline-none transition hover:text-app-text focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-app-strong disabled:cursor-not-allowed disabled:opacity-50"
+						className={`absolute inset-y-0 right-0 flex w-10 items-center justify-center text-app-muted transition hover:text-app-text ${focusEdge} disabled:cursor-not-allowed disabled:opacity-50`}
 					>
 						{visible ? <EyeOffIcon /> : <EyeIcon />}
 					</button>

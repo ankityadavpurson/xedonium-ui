@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { focusFieldWithin } from './focusClass'
 
 export interface FileUploadProps {
 	label?: string
@@ -72,7 +73,7 @@ const FileUpload = ({
 					setDragging(false)
 					if (!disabled) update(multiple ? e.dataTransfer.files : Array.from(e.dataTransfer.files).slice(0, 1), true)
 				}}
-				className={`flex flex-col items-center justify-center gap-1 border border-dashed px-4 py-8 text-center text-sm text-app-muted transition focus-within:ring-2 focus-within:ring-app-strong ${
+				className={`flex flex-col items-center justify-center gap-1 border border-dashed px-4 py-8 text-center text-sm text-app-muted transition ${focusFieldWithin} ${
 					dragging ? 'border-app-strong bg-app-tint/10' : 'border-app-border bg-app-bg'
 				} ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:border-app-strong'}`}
 			>

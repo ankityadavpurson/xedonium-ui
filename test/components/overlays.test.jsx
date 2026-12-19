@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { useRef, useState } from 'react'
+import { focusEdge } from '../../src/components/focusClass'
 import ActionMenu from '../../src/components/ActionMenu'
 import AppBar from '../../src/components/AppBar'
 import AppShell from '../../src/components/AppShell'
@@ -207,11 +208,8 @@ describe('ActionMenu', () => {
 		fireEvent.click(screen.getByRole('button', { name: 'Actions' }))
 		const backgrounds = ['app-bg', 'status-warning/10', 'status-danger/10']
 		screen.getAllByRole('menuitem').forEach((item, index) => {
-			expect(item).toHaveClass(
-				'focus-visible:outline',
-				'focus-visible:-outline-offset-2',
-				`focus-visible:bg-${backgrounds[index]}`
-			)
+			expect(item).toHaveClass(...focusEdge.split(' '), `focus-visible:bg-${backgrounds[index]}`)
+			expect(item).not.toHaveClass('outline-none')
 		})
 	})
 

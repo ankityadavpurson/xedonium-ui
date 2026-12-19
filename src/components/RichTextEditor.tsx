@@ -91,6 +91,7 @@ import UndoIcon from './icons/Undo2'
 import UnlinkIcon from './icons/Unlink'
 import inputClass from './inputClass'
 import toolbarButtonClass from './toolbarButtonClass'
+import { focusEdge, focusFieldWithin, focusText } from './focusClass'
 
 export type ToolbarItem =
 	| 'undo'
@@ -212,7 +213,7 @@ const CONTENT_CLASS = [
 	'[&_blockquote]:my-3 [&_blockquote]:border-l-4 [&_blockquote]:border-app-border [&_blockquote]:pl-4 [&_blockquote]:text-app-muted',
 	'[&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:whitespace-pre-wrap [&_pre]:border [&_pre]:border-app-border [&_pre]:bg-app-card [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs',
 	'[&_code]:border [&_code]:border-app-border [&_code]:bg-app-card [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.85em] [&_pre_code]:border-0 [&_pre_code]:p-0',
-	'[&_a]:text-app-link [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-app-link-hover [&_img]:my-2 [&_img]:h-auto [&_img]:max-w-full [&_img]:cursor-pointer [&_hr]:my-4 [&_hr]:border-app-border',
+	'[&_a]:text-app-link [&_a]:underline [&_a]:underline-offset-2 [&_a:focus-visible]:outline-offset-2 [&_a:hover]:text-app-link-hover [&_img]:my-2 [&_img]:h-auto [&_img]:max-w-full [&_img]:cursor-pointer [&_hr]:my-4 [&_hr]:border-app-border',
 	'[&_table]:my-3 [&_table]:max-w-full [&_table:not([width])]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-app-border [&_td]:p-2 [&_th]:border [&_th]:border-app-border [&_th]:bg-app-card [&_th]:p-2 [&_th]:text-left',
 ].join(' ')
 
@@ -363,7 +364,7 @@ const ImageOverlay = ({ image, wrapper, onSize, onRemove }: ImageOverlayProps) =
 							setImageWidth(image, width)
 							onSize(true)
 						}}
-						className="h-8 px-2 text-xs font-semibold text-app-text outline-none transition hover:bg-app-bg focus-visible:ring-2 focus-visible:ring-app-strong"
+						className={`h-8 px-2 text-xs font-semibold text-app-text transition hover:bg-app-bg ${focusEdge}`}
 					>
 						{name}
 					</button>
@@ -373,7 +374,7 @@ const ImageOverlay = ({ image, wrapper, onSize, onRemove }: ImageOverlayProps) =
 					aria-label="Remove image"
 					onMouseDown={event => event.preventDefault()}
 					onClick={onRemove}
-					className="h-8 border-l border-app-border px-2 text-xs font-semibold text-red-700 outline-none transition hover:bg-app-bg focus-visible:ring-2 focus-visible:ring-app-strong dark:text-red-400"
+					className={`h-8 border-l border-app-border px-2 text-xs font-semibold text-red-700 transition hover:bg-app-bg ${focusEdge} dark:text-red-400`}
 				>
 					Remove
 				</button>
@@ -427,7 +428,7 @@ const Swatches = ({
 					aria-label={`${label} ${color}`}
 					onClick={() => onPick(color)}
 					style={{ backgroundColor: color }}
-					className="h-6 w-6 border border-app-border outline-none transition hover:scale-110 focus-visible:ring-2 focus-visible:ring-app-strong"
+					className={`h-6 w-6 border border-app-border transition hover:scale-110 ${focusText}`}
 				/>
 			))}
 		</div>
@@ -1058,7 +1059,7 @@ const RichTextEditor = ({
 			)}
 			<div
 				className={`flex flex-col border bg-app-bg text-sm text-app-text ${fullScreen ? 'min-h-0 flex-1' : ''} ${error ? 'border-status-danger' : 'border-app-border'} ${
-					disabled ? 'opacity-50' : 'focus-within:border-app-strong focus-within:ring-2 focus-within:ring-app-strong'
+					disabled ? 'opacity-50' : focusFieldWithin
 				}`}
 			>
 				{showToolbar && (
@@ -1115,7 +1116,7 @@ const RichTextEditor = ({
 										onMouseDown={event => event.preventDefault()}
 										onFocus={() => setRoving(index)}
 										onClick={event => action(item, event.currentTarget)}
-										className={`${toolbarButtonClass(!!pressed || panel === item)} disabled:cursor-not-allowed disabled:opacity-40 outline-none focus-visible:ring-2 focus-visible:ring-app-strong`}
+										className={`${toolbarButtonClass(!!pressed || panel === item)} disabled:cursor-not-allowed disabled:opacity-40`}
 									>
 										{meta.icon}
 									</button>
@@ -1157,7 +1158,7 @@ const RichTextEditor = ({
 						onKeyUp={refresh}
 						onMouseUp={refresh}
 						style={fullScreen ? undefined : { minHeight: size(minHeight), maxHeight: size(maxHeight) }}
-						className={`overflow-y-auto break-words px-3 py-3 outline-none ${fullScreen ? 'h-full' : ''} ${CONTENT_CLASS}`}
+						className={`overflow-y-auto break-words px-3 py-3 focus:outline-none ${fullScreen ? 'h-full' : ''} ${CONTENT_CLASS}`}
 					/>
 					{image && image.isConnected && wrapperRef.current && (
 						<ImageOverlay image={image} wrapper={wrapperRef.current} onSize={sized} onRemove={removeImage} />

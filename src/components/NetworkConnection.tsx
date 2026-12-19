@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import useNetworkStatus, { type NetworkState, type UseNetworkStatusOptions } from '../hooks/useNetworkStatus'
 import type { Tone } from '../types'
 import SOLID_TONES from '../utils/solidTones'
+import { focusCurrent, focusText } from './focusClass'
 
 export type NetworkConnectionStatus = 'connected' | 'connecting' | 'disconnected' | 'error'
 
@@ -140,10 +141,8 @@ const NetworkConnection = ({
 		<button
 			type="button"
 			onClick={retry}
-			className={`text-xs font-semibold uppercase tracking-widest underline underline-offset-2 outline-none focus-visible:ring-2 ${
-				solidBanner
-					? 'text-current hover:opacity-80 focus-visible:ring-current'
-					: 'text-app-muted hover:text-app-text focus-visible:ring-app-strong'
+			className={`text-xs font-semibold uppercase tracking-widest underline underline-offset-2 ${focusText} ${
+				solidBanner ? `text-current hover:opacity-80 ${focusCurrent}` : 'text-app-muted hover:text-app-text'
 			}`}
 		>
 			Retry
