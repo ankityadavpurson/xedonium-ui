@@ -8,7 +8,7 @@ export default {
 			name: 'Tooltip',
 			blocks: [
 				{
-					md: 'Shows on hover and keyboard focus. `placement` is `top`, `bottom`, `left`, `right` or `auto` (best fit), optionally with `-start` / `-end`; it flips when there is no room. On a `Button`, use `tooltip` and `tooltipPlacement`. For SVG shapes wrap them with `as="g"`, and add `followPointer` to place the tooltip at the mouse (the pie chart does this).\n\n`onlyIfTruncated` shows the tooltip only when text inside the trigger is cut off, for example a label with an ellipsis.\n\nThe wrapper is an `inline-flex` span, so it is as wide as the trigger. For a full-width trigger, such as a sidebar row, pass `fullWidth`; a display class in `className` (`block`, `flex`) also replaces `inline-flex`.\n\nThe open tip has `role="tooltip"`, and the trigger is described by the same text, so screen readers read it. In tests, hover and use `getByRole(\'tooltip\')`, or read it without hovering with `getTooltipText` from [`xedonium/testing`](/setup/testing).',
+					md: 'A short hint about an element, shown on hover and keyboard focus. `placement` is `top`, `bottom`, `left`, `right` or `auto` (best fit), optionally with `-start` / `-end`; it flips when there is no room. On a `Button`, use `tooltip` and `tooltipPlacement`. For SVG shapes wrap them with `as="g"`, and add `followPointer` to place the tooltip at the mouse (the pie chart does this).\n\n`onlyIfTruncated` shows the tooltip only when text inside the trigger is cut off, for example a label with an ellipsis.\n\nThe wrapper is an `inline-flex` span, so it is as wide as the trigger. For a full-width trigger, such as a sidebar row, pass `fullWidth`; a display class in `className` (`block`, `flex`) also replaces `inline-flex`.\n\nThe open tip has `role="tooltip"`, and the trigger is described by the same text, so screen readers read it. In tests, hover and use `getByRole(\'tooltip\')`, or read it without hovering with `getTooltipText` from [`xedonium/testing`](/setup/testing).',
 				},
 				{
 					example: 1,
@@ -20,7 +20,7 @@ export default {
 			name: 'ActionMenu',
 			blocks: [
 				{
-					md: '`items: [{ key, label, description?, badge?, tone?, disabled?, hasDialog?, href?, target?, external?, onClick? }]`. Closes on outside click and\nEscape.\n\nItems can have an `icon`, shown before the label and hidden from screen readers.',
+					md: 'A button that opens a dropdown list of page actions, such as Edit, Export or Delete. `trigger` is the button content and `items` are the actions. Choosing an item, clicking outside or pressing Escape closes the menu.\n\nEach item has a `key`, a `label` and an `onClick`. It can also have an `icon` (hidden from screen readers), a `description` under the label and a `badge` at the end. `tone` is `warning` or `danger` for actions that need care, `disabled` turns an item off, and `hasDialog` tells screen readers that it opens a dialog. All fields are in the [ActionMenuItem](#actionmenuitem) table.\n\nFor `shortcut` hints, dividers or nested menus, use [Menu](/components/navigation/menu).',
 				},
 				{
 					example: 1,
@@ -137,7 +137,7 @@ export default {
 			name: 'Toast',
 			blocks: [
 				{
-					md: 'Drive it with [`useTimedToast`](/hooks/usetimedtoast); render `<Toast toasts={toasts} onClose={hideToast} />` once. Several toasts stack (newest at the bottom); beyond `max` (default 5) the oldest is dropped. Types: `success`, `danger` (or `error`), `warning`, `info`. Pass `actions: [{ label, onClick }]` for buttons (use `duration: 0` so it stays until the user acts), `link` for a link, and `onClose` for a dismiss button. `position` places the stack in any of nine spots, from `top-left` to `bottom-right`. The live region is always mounted so\nscreen readers announce changes.',
+					md: 'A brief message that pops up over the page, such as a confirmation after saving. Drive it with [`useTimedToast`](/hooks/usetimedtoast); render `<Toast toasts={toasts} onClose={hideToast} />` once. Several toasts stack (newest at the bottom); beyond `max` (default 5) the oldest is dropped. Types: `success`, `danger` (or `error`), `warning`, `info`. Pass `actions: [{ label, onClick }]` for buttons (use `duration: 0` so it stays until the user acts), `link` for a link, and `onClose` for a dismiss button. `position` places the stack in any of nine spots, from `top-left` to `bottom-right`. The live region is always mounted so\nscreen readers announce changes.',
 				},
 				{ example: 1 },
 			],

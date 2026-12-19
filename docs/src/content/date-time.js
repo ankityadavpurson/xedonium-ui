@@ -8,7 +8,7 @@ export default {
 			name: 'Calendar',
 			blocks: [
 				{
-					md: 'Arrow keys move by day or week, PageUp / PageDown by month, Home / End to the week edges. `min` / `max` disable days,\n`weekStartsOn` is 0 (Sunday) or 1 (Monday).',
+					md: 'A month calendar for picking a day. `value` is a `Date` (or `null`) and `onChange` receives the picked one.\n\nArrow keys move by day or week, PageUp / PageDown by month, Home / End to the week edges. `min` / `max` disable days,\n`weekStartsOn` is 0 (Sunday) or 1 (Monday).',
 				},
 				{
 					md: '**Default** (`jumpMode="none"`): the title is plain text and you page month by month with the arrows.',
@@ -29,7 +29,7 @@ export default {
 			name: 'DatePicker',
 			blocks: [
 				{
-					md: '`DateTimePicker` puts a date and a time picker side by side with one `Date` value, as a replacement for `<input type="datetime-local">`. Picking a date keeps the time and the other way round; `min` and `max` limit the time on the boundary day too.',
+					md: '`DatePicker` is a labelled date field that opens a calendar. `value` is a `Date` or `null`, and `onChange` receives the picked `Date`.\n\n`DateTimePicker` puts a date and a time picker side by side with one `Date` value, as a replacement for `<input type="datetime-local">`. Picking a date keeps the time and the other way round; `min` and `max` limit the time on the boundary day too.',
 				},
 				{
 					example: 1,
@@ -44,7 +44,7 @@ export default {
 			name: 'DateRangePicker',
 			blocks: [
 				{
-					md: 'Click the start, then the end (either order). The value is `{ start, end }`.',
+					md: 'A labelled field for picking a start and an end date from one calendar panel. Click the start, then the end (either order). The value is `{ start, end }`.',
 				},
 				{
 					example: 1,

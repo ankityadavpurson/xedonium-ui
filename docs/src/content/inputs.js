@@ -36,7 +36,7 @@ export default {
 			name: 'Button',
 			blocks: [
 				{
-					md: 'Variants: `default`, `secondary`, `flat`, `success`, `danger`, `warning`. Pass `tooltip` for a styled tooltip instead of the native `title`.\n\nChildren are laid out in a row with a gap, so an icon next to the text sits beside it: `<Button><PlusIcon />New</Button>`.',
+					md: 'A button that runs an action, such as saving a form or opening a dialog. Variants: `default`, `secondary`, `flat`, `success`, `danger`, `warning`. Pass `tooltip` for a styled tooltip instead of the native `title`.\n\nChildren are laid out in a row with a gap, so an icon next to the text sits beside it: `<Button><PlusIcon />New</Button>`.',
 				},
 				{
 					example: 1,
@@ -258,7 +258,7 @@ export default {
 			name: 'Checkbox',
 			blocks: [
 				{
-					md: "`onChange` receives the new boolean. `indeterminate` shows the mixed state.\n\n`description` adds a muted line under the label and links it to the input with `aria-describedby`, without changing the checkbox's accessible name.",
+					md: "A labelled box to tick for an on / off choice. `onChange` receives the new boolean. `indeterminate` shows the mixed state.\n\n`description` adds a muted line under the label and links it to the input with `aria-describedby`, without changing the checkbox's accessible name.",
 				},
 				{
 					example: 1,
@@ -270,7 +270,7 @@ export default {
 			name: 'Radio',
 			blocks: [
 				{
-					md: '`Radio` is the single control; `RadioGroup` manages a set and calls `onChange` with the chosen value.',
+					md: 'Radio buttons pick one option from a short list. `Radio` is the single control; `RadioGroup` manages a set and calls `onChange` with the chosen value.',
 				},
 				{
 					example: 1,
@@ -297,7 +297,7 @@ export default {
 			name: 'Slider',
 			blocks: [
 				{
-					md: '`min`, `max`, `step` and `showValue`; `onChange` receives a number. `orientation="vertical"` stands it upright (`length` sets its height in px). `buffered` adds a lighter band up to a second value, like the loaded part of a video. Pass `valueLabel` to show a formatted value in a popover above the thumb while it is dragged or moved with the keyboard.',
+					md: 'A draggable control for picking a number from a range. `min`, `max` and `step` set the range, `showValue` prints the current value, and `onChange` receives a number. `orientation="vertical"` stands it upright (`length` sets its height in px). `buffered` adds a lighter band up to a second value, like the loaded part of a video. Pass `valueLabel` to show a formatted value in a popover above the thumb while it is dragged or moved with the keyboard.',
 				},
 				{
 					example: 1,

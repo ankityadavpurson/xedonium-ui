@@ -20,7 +20,7 @@ export default {
 			name: 'Sidebar',
 			blocks: [
 				{
-					md: '`items: [{ key, label, icon?, href?, onClick?, badge?, children? }]`. `collapsed` shows icons only.\n\nAn item with `section: true` is a caption such as "Main Menu" (a divider when collapsed). Labels cut off by the width show a tooltip. `bordered={false}` removes the separators, `density` is `dense`, `default` or `comfortable`, and `headerClassName` / `listClassName` replace the header and list padding.\n\n`onCollapsedChange` adds a collapse / expand toggle to the header. While collapsed, the header shows `collapsedHeader` (just the logo, say), which turns into the expand button on hover and keyboard focus, with a tooltip. `collapseLabel` and `expandLabel` rename the two buttons.',
+					md: 'Vertical navigation for an app, with icons, badges and nested groups. Pass the entries as `items`: `[{ key, label, icon?, href?, onClick?, badge?, children? }]`, where `children` makes a group. `activeKey` marks the current item and `collapsed` shows icons only.\n\nAn item with `section: true` is a caption such as "Main Menu" (a divider when collapsed). Labels cut off by the width show a tooltip. `bordered={false}` removes the separators, `density` is `dense`, `default` or `comfortable`, and `headerClassName` / `listClassName` replace the header and list padding.\n\n`onCollapsedChange` adds a collapse / expand toggle to the header. While collapsed, the header shows `collapsedHeader` (just the logo, say), which turns into the expand button on hover and keyboard focus, with a tooltip. `collapseLabel` and `expandLabel` rename the two buttons.',
 				},
 				{
 					example: 1,
@@ -59,7 +59,7 @@ export default {
 			name: 'Dashboard and StatCard',
 			blocks: [
 				{
-					md: '`StatCard` can also be a link or a button: `href` (with `linkComponent` / `linkProp` for a router) or `onClick` makes the whole tile clickable. `icon` sits top right, `status` adds a small chip coloured by `statusTone`, `disabled` marks a restricted tile, and `loading` shows a placeholder for the value.',
+					md: '`Dashboard` lays out an overview page, and `StatCard` is a tile on it that shows one figure.\n\n`StatCard` can also be a link or a button: `href` (with `linkComponent` / `linkProp` for a router) or `onClick` makes the whole tile clickable. `icon` sits top right, `status` adds a small chip coloured by `statusTone`, `disabled` marks a restricted tile, and `loading` shows a placeholder for the value.',
 				},
 				{
 					example: 1,
@@ -74,7 +74,7 @@ export default {
 			name: 'CommandPalette',
 			blocks: [
 				{
-					md: 'Open it from a shortcut with [`useKeyboardShortcuts`](/hooks/usekeyboardshortcuts). Arrow keys move, Enter runs, Escape closes.\n\nFor server-side search pass `onQueryChange`, `loading` and the fetched `commands` (each can have a `group`); the palette then does not filter them again unless you set `filter`. `highlight` marks the matched text.',
+					md: 'A search box over the page for finding and running commands from the keyboard. Open it from a shortcut with [`useKeyboardShortcuts`](/hooks/usekeyboardshortcuts). Arrow keys move, Enter runs, Escape closes.\n\nFor server-side search pass `onQueryChange`, `loading` and the fetched `commands` (each can have a `group`); the palette then does not filter them again unless you set `filter`. `highlight` marks the matched text.',
 				},
 				{
 					example: 1,
@@ -104,7 +104,7 @@ export default {
 			name: 'NotificationCenter',
 			blocks: [
 				{
-					md: '`onViewAll` (or `viewAllHref`, a link) adds a "View all" action at the bottom of the dropdown; it closes the dropdown first, then calls your handler. `maxItems` shows only the newest few and the action then reads "View all (12)", with the total. Customize the text with `viewAllLabel`; `linkComponent` / `linkProp` make `viewAllHref` a router link.',
+					md: 'A bell button that opens a dropdown list of notifications.\n\n`onViewAll` (or `viewAllHref`, a link) adds a "View all" action at the bottom of the dropdown; it closes the dropdown first, then calls your handler. `maxItems` shows only the newest few and the action then reads "View all (12)", with the total. Customize the text with `viewAllLabel`; `linkComponent` / `linkProp` make `viewAllHref` a router link.',
 				},
 				{
 					example: 1,

@@ -50,7 +50,7 @@ export default {
 			name: 'Carousel',
 			blocks: [
 				{
-					md: 'Each child is a slide. Controlled via `index` + `onIndexChange` or uncontrolled via `defaultIndex`. `autoPlay` (ms)\npauses on hover and focus; `loop={false}` stops at the ends. Arrow keys work while it has focus. The previous and next buttons are icon buttons with tooltips, centred on the slides; the dots below jump to a slide.',
+					md: 'A slideshow that shows one slide at a time, such as images or cards. Each child is a slide. Controlled via `index` + `onIndexChange` or uncontrolled via `defaultIndex`. `autoPlay` (ms)\npauses on hover and focus; `loop={false}` stops at the ends. Arrow keys work while it has focus. The previous and next buttons are icon buttons with tooltips, centred on the slides; the dots below jump to a slide.',
 				},
 				{
 					example: 1,
@@ -74,7 +74,7 @@ export default {
 			name: 'Image',
 			blocks: [
 				{
-					md: '`ratio`: `square`, `video`, `photo`. `fit` is `cover` (the default, fills the box) or `contain` (shows the whole image).',
+					md: 'An image with lazy loading, an optional fixed shape and a fallback box if it fails to load. `ratio` is `square`, `video` or `photo`. `fit` is `cover` (the default, fills the box) or `contain` (shows the whole image).',
 				},
 				{
 					example: 1,
