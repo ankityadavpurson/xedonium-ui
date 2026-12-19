@@ -8,6 +8,10 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+### Changed
+
+- `Tabs`: the panel starts fresh on every switch, so a component used in two tabs no longer carries its state (sort, page, search) from one to the other. Content that relied on sharing state between tabs should keep it in the parent (#149).
+
 ## [1.31.1] - 2026-12-19
 
 ### Fixed

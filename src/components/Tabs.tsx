@@ -172,7 +172,9 @@ const Tabs = ({ items, value, defaultValue, onChange, scrollButtons = 'auto', cl
 				)}
 			</div>
 			{current?.content !== undefined && (
+				// keyed, so a component in the same place of two tabs does not carry its state over
 				<div
+					key={current.key}
 					role="tabpanel"
 					id={`${baseId}-panel-${current.key}`}
 					aria-labelledby={`${baseId}-tab-${current.key}`}
