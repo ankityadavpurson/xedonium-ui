@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ComponentType, ElementType, ReactNode } from 'react'
+import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
 
 /** The three sizes most components share. */
 export type Size = 'sm' | 'md' | 'lg'
@@ -60,9 +60,3 @@ export type Placement =
 	| 'left-end'
 	| 'right-start'
 	| 'right-end'
-
-/** Props for components that render a router link: pass `linkComponent={Link} linkProp="to"` for react-router. */
-export interface LinkOptions {
-	linkComponent?: ElementType | ComponentType<never>
-	linkProp?: string
-}

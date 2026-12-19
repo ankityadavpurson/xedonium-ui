@@ -114,9 +114,6 @@ const GRAMMARS: Record<string, [Rule[], RegExp]> = {
 	yml: YAML,
 }
 
-/** Language names (lowercase) that get syntax colors. */
-export const HIGHLIGHTED_LANGUAGES = Object.keys(GRAMMARS)
-
 /** Token kinds, in the order the default palette (`--xd-tok-*` in styles.css) defines them. */
 export const TOKEN_KINDS: TokenKind[] = ['comment', 'string', 'keyword', 'tag', 'attr', 'number', 'fn']
 

@@ -604,12 +604,6 @@ export const guideSections = [
 
 export const guidePath = (section, entry) => `${section.path}/${entry.id}`
 
-export const findGuide = (sectionSlug, id) => {
-	const section = guideSections.find(s => s.slug === sectionSlug)
-	const entry = section?.items.find(item => item.id === id)
-	return entry ? { section, entry } : null
-}
-
 /** Hooks and theme pieces whose "used by" list names one of these components (for the "Related" line on a component page) */
 export const relatedGuides = names =>
 	guideSections.flatMap(section =>
