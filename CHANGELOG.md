@@ -8,6 +8,12 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+### Fixed
+
+- `DataGrid`: no longer crashes when `columns` changes and the sorted column is gone. The rows show in their original order, and the sort applies again if the column comes back (#148).
+- `Field`: `className` is added to the input's built-in classes instead of replacing them, and an `id` of your own keeps the label linked to the input (#146).
+- `ActionMenu`: the item focused with the keyboard has a background and an outline inside the item, in every tone. The outline used to be clipped to stray lines (#144).
+
 ## [1.31.0] - 2026-12-09
 
 ### Added

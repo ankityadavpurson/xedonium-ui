@@ -197,6 +197,24 @@ describe('ActionMenu', () => {
 		expect(screen.queryByRole('menu')).toBeNull()
 	})
 
+	it('shows keyboard focus inside the item in every tone, where the panel cannot clip it', () => {
+		const items = [
+			{ key: 'a', label: 'Peel' },
+			{ key: 'b', label: 'Throw', tone: 'warning' },
+			{ key: 'c', label: 'Eat', tone: 'danger', href: '/eat' },
+		]
+		render(<ActionMenu label="Actions" trigger="Actions" items={items} />)
+		fireEvent.click(screen.getByRole('button', { name: 'Actions' }))
+		const backgrounds = ['app-bg', 'status-warning/10', 'status-danger/10']
+		screen.getAllByRole('menuitem').forEach((item, index) => {
+			expect(item).toHaveClass(
+				'focus-visible:outline',
+				'focus-visible:-outline-offset-2',
+				`focus-visible:bg-${backgrounds[index]}`
+			)
+		})
+	})
+
 	it('closes on Escape (focusing the trigger) and outside click', () => {
 		render(
 			<ActionMenu
