@@ -47,10 +47,14 @@ export interface ActionMenuProps {
 }
 
 const TONES: Record<'default' | 'warning' | 'danger', string> = {
-	default: 'text-app-text hover:bg-app-bg',
-	warning: 'text-status-warning-text hover:bg-status-warning/10',
+	default: 'text-app-text hover:bg-app-bg focus-visible:bg-app-bg',
+	warning: 'text-status-warning-text hover:bg-status-warning/10 focus-visible:bg-status-warning/10',
 	danger: 'text-status-danger-text hover:bg-status-danger/10 focus-visible:bg-status-danger/10',
 }
+
+// Drawn inside the item: the panel's overflow-hidden would clip an outline around it
+const FOCUS =
+	'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-strong'
 
 /**
  * Dropdown of page actions. Closes on outside click and Escape (focus returns to the trigger).
@@ -139,7 +143,7 @@ const ActionMenu = ({
 				look="actions"
 			/>
 		)
-		const itemClass = `flex w-full items-center gap-2 border-b border-app-border bg-app-card px-3 py-2.5 text-left transition last:border-b-0 ${TONES[item.tone || 'default']}`
+		const itemClass = `flex w-full items-center gap-2 border-b border-app-border bg-app-card px-3 py-2.5 text-left outline-none transition last:border-b-0 ${FOCUS} ${TONES[item.tone || 'default']}`
 		if (item.href === undefined) {
 			return (
 				<button

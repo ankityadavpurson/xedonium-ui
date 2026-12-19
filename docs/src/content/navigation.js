@@ -56,7 +56,7 @@ export default {
 			name: 'Tabs',
 			blocks: [
 				{
-					md: '`items: [{ key, label, content?, disabled? }]`. Controlled with `value` / `onChange`, or uncontrolled with\n`defaultValue`. Arrow, Home and End keys move between tabs. When there are more tabs than fit, scroll buttons appear at both ends (disabled at the ends) and the active tab is kept in view; `scrollButtons="never"` turns them off.',
+					md: 'Switches between panels of content in the same place, one at a time. Pass the tabs as `items`: `[{ key, label, content?, disabled? }]`. Controlled with `value` / `onChange`, or uncontrolled with\n`defaultValue`. Arrow, Home and End keys move between tabs. When there are more tabs than fit, scroll buttons appear at both ends (disabled at the ends) and the active tab is kept in view; `scrollButtons="never"` turns them off.',
 				},
 				{
 					example: 1,
@@ -68,7 +68,7 @@ export default {
 			name: 'Breadcrumb',
 			blocks: [
 				{
-					md: 'The last item is the current page. Supports `linkComponent` / `linkProp` for routers.',
+					md: 'A trail of links that shows where the current page sits in the site. Pass the links as `items`: `[{ label, href? }]`; the last item is the current page. Supports `linkComponent` / `linkProp` for routers.',
 				},
 				{
 					example: 1,
@@ -80,7 +80,7 @@ export default {
 			name: 'Pagination',
 			blocks: [
 				{
-					md: '`page` is 1-based; `onChange` receives the new page. Add `pageSizeOptions`, `pageSize` and `onPageSizeChange` for a "Per page" select. Changing the size is up to you: usually go back to page 1 and recompute `pageCount`.\n\nThe buttons are 38px tall to line up with the per-page select, and Prev and Next share one width.',
+					md: 'Buttons for moving through a long list one page at a time. `page` is 1-based; `onChange` receives the new page. Add `pageSizeOptions`, `pageSize` and `onPageSizeChange` for a "Per page" select. Changing the size is up to you: usually go back to page 1 and recompute `pageCount`.\n\nThe buttons are 38px tall to line up with the per-page select, and Prev and Next share one width.',
 				},
 				{
 					example: 1,
@@ -92,7 +92,7 @@ export default {
 			name: 'Stepper',
 			blocks: [
 				{
-					md: '`current` is the 0-based active step.',
+					md: 'Shows progress through a process with several steps, such as a checkout. Pass the steps as `steps`: `[{ label, description? }]`. `current` is the 0-based active step; the ones before it are done.',
 				},
 				{
 					example: 1,

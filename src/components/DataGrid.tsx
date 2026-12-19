@@ -189,8 +189,9 @@ const DataGrid = <Row extends object = Record<string, unknown>>({
 					)
 				)
 			: rows
-		if (sort) {
-			const column = columns.find(c => c.key === sort.key) as DataGridColumn<Row>
+		// The sorted column can be gone after `columns` changes: the rows then keep their own order
+		const column = sort && columns.find(c => c.key === sort.key)
+		if (sort && column) {
 			result = [...result].sort(
 				(a, b) => compare(valueOf(a, column), valueOf(b, column)) * (sort.dir === 'asc' ? 1 : -1)
 			)

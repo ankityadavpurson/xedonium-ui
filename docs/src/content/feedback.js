@@ -8,7 +8,7 @@ export default {
 			name: 'Alert',
 			blocks: [
 				{
-					md: '`tone`: `info`, `success`, `warning`, `danger`. `onClose` makes it dismissible.',
+					md: 'An inline message that stays on the page, such as a warning above a form. `tone` is `info`, `success`, `warning` or `danger`. `onClose` makes it dismissible.',
 				},
 				{
 					example: 1,
@@ -26,7 +26,7 @@ export default {
 			name: 'Progress',
 			blocks: [
 				{
-					md: '**Linear.** `variant="linear"` (the default) draws a bar: `value` is 0-100, `showValue` prints the percentage beside the label and `label` goes above. Without a `value` the bar slides back and forth; `size` does not apply.',
+					md: 'Shows how far along a task is, or that it is still running.\n\n**Linear.** `variant="linear"` (the default) draws a bar: `value` is 0-100, `showValue` prints the percentage beside the label and `label` goes above. Without a `value` the bar slides back and forth; `size` does not apply.',
 				},
 				{
 					example: 1,
@@ -43,6 +43,9 @@ export default {
 			slug: 'skeleton',
 			name: 'Skeleton',
 			blocks: [
+				{
+					md: 'A pulsing placeholder in the shape of content that is still loading. Size it with classes in `className`, such as `h-4 w-40`. `circle` makes it round, for an avatar, and `lines` draws a paragraph with that many lines of text. It is hidden from screen readers.',
+				},
 				{
 					example: 1,
 				},

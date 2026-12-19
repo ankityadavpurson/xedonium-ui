@@ -432,6 +432,14 @@ describe('Input adornments', () => {
 })
 
 describe('Field', () => {
+	it('adds className to the built-in classes', () => {
+		render(<Field label="Bananas" value="" onChange={() => {}} className="h-20" />)
+		expect(screen.getByLabelText('Bananas')).toHaveClass('h-20', 'border', 'border-app-border', 'px-3')
+	})
+	it('keeps the label linked when it gets its own id', () => {
+		render(<Field id="bananas" label="Bananas" value="" onChange={() => {}} />)
+		expect(screen.getByLabelText('Bananas')).toHaveAttribute('id', 'bananas')
+	})
 	it('labels the input and reports values', () => {
 		const onChange = vi.fn()
 		render(<Field label="Email" value="" onChange={onChange} placeholder="you@x" />)

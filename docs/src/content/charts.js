@@ -9,6 +9,9 @@ export default {
 			name: 'LineChart',
 			blocks: [
 				{
+					md: 'Shows how values change across a sequence, such as months, with one line per series. `labels` names the positions along the x axis, and each entry in `series` (`{ name, values, color? }`) has one value per label. Hover a point for its value.',
+				},
+				{
 					example: 1,
 				},
 				{
@@ -30,7 +33,7 @@ export default {
 			name: 'AreaChart',
 			blocks: [
 				{
-					md: 'Same props as `LineChart` with the area under each line filled, including `smooth`.',
+					md: 'A line chart with the area under each line filled. It takes the same props as `LineChart`, including `smooth`.',
 				},
 				{
 					example: 1,
@@ -45,7 +48,7 @@ export default {
 			name: 'BarChart',
 			blocks: [
 				{
-					md: 'Series are grouped by default; add `stacked` to stack them.',
+					md: 'Compares values across categories with vertical bars. `labels` names the categories, and each entry in `series` (`{ name, values, color? }`) has one value per label. Several series are grouped side by side; add `stacked` to stack them.',
 				},
 				{
 					example: 1,
@@ -63,7 +66,7 @@ export default {
 			name: 'PieChart',
 			blocks: [
 				{
-					md: '`data: [{ label, value, color? }]`. Add `donut` (and optionally `center`) for a ring. Hover a slice for its label, value and share in a tooltip that follows the mouse.',
+					md: 'Shows how a total splits into parts, one slice each. Pass the slices as `data`: `[{ label, value, color? }]`. Add `donut` (and optionally `center`) for a ring. Hover a slice for its label, value and share in a tooltip that follows the mouse.',
 				},
 				{
 					example: 1,

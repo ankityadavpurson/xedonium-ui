@@ -8,7 +8,7 @@ export default {
 			name: 'Accordion',
 			blocks: [
 				{
-					md: '`items: [{ key, title, content, disabled? }]`. One section is open at a time unless `multiple` is set. Control it with `value` (array of open keys) and `onChange`, or use `defaultValue`. The headers are `h3` headings; set `headingLevel` (2 to 6) so they follow the heading above without skipping a level.',
+					md: 'A stack of headers that each open and close a section of content. Pass the sections as `items`: `[{ key, title, content, disabled? }]`. One section is open at a time unless `multiple` is set. Control it with `value` (array of open keys) and `onChange`, or use `defaultValue`. The headers are `h3` headings; set `headingLevel` (2 to 6) so they follow the heading above without skipping a level.',
 				},
 				{
 					example: 1,
@@ -74,7 +74,7 @@ export default {
 			name: 'Card',
 			blocks: [
 				{
-					md: "On narrow screens the header wraps, so `actions` drop below a long title or subtitle instead of squeezing it.\n\nThe title is an `h3` by default. Set `headingLevel` (2 to 6) so it follows the heading above the card without skipping a level, for example `headingLevel={2}` under the page's `h1`.",
+					md: "A bordered surface that groups related content, with an optional header (title, subtitle and `actions`) and footer. On narrow screens the header wraps, so `actions` drop below a long title or subtitle instead of squeezing it.\n\nThe title is an `h3` by default. Set `headingLevel` (2 to 6) so it follows the heading above the card without skipping a level, for example `headingLevel={2}` under the page's `h1`.",
 				},
 				{
 					example: 1,
@@ -86,7 +86,7 @@ export default {
 			name: 'Table',
 			blocks: [
 				{
-					md: '`columns: [{ key, header, render?(row), align? }]`; `rowKey` (default `id`) names the unique field.',
+					md: 'A simple table for showing rows of data. `columns` describes the columns: `[{ key, header, render?(row), align? }]`; `rowKey` (default `id`) names the unique field.',
 				},
 				{
 					example: 1,
@@ -191,7 +191,7 @@ export default {
 			name: 'Tree',
 			blocks: [
 				{
-					md: '`nodes: [{ key, label, children? }]`. Keyboard: Up / Down move, Right expands or enters, Left collapses or goes to\nthe parent, Enter selects. Pass `defaultExpanded` (keys), or control it with `expanded` + `onExpandedChange`.',
+					md: 'A nested list whose branches expand and collapse, such as folders or categories. Pass the items as `nodes`: `[{ key, label, children? }]`.\n\nKeyboard: Up / Down move, Right expands or enters, Left collapses or goes to\nthe parent, Enter selects. Pass `defaultExpanded` (keys), or control it with `expanded` + `onExpandedChange`.',
 				},
 				{
 					example: 1,
@@ -203,7 +203,7 @@ export default {
 			name: 'Timeline',
 			blocks: [
 				{
-					md: '`tone`: `default`, `success`, `warning`, `danger`.',
+					md: 'A list of events in order, such as an activity log or order history. Pass the events as `items`: `[{ key, title, description?, time?, tone? }]`. `tone` colours the dot: `default`, `success`, `warning` or `danger`.',
 				},
 				{
 					example: 1,
@@ -244,6 +244,9 @@ export default {
 			slug: 'list',
 			name: 'List',
 			blocks: [
+				{
+					md: 'A vertical list of rows, such as people or files. Pass the rows as `items`: `[{ key, primary, secondary?, leading?, trailing?, onClick? }]`. `primary` is the main text with `secondary` under it, and `leading` and `trailing` sit at the two ends, for example an avatar and a status. A row with `onClick` becomes a button. `divided={false}` removes the lines between rows.',
+				},
 				{
 					example: 1,
 				},

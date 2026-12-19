@@ -32,7 +32,7 @@ export default {
 			name: 'Grid',
 			blocks: [
 				{
-					md: '`cols` is 1-6 or 12 and collapses on small screens unless `responsive={false}`.',
+					md: 'Lays out its children in equal columns with CSS grid. `cols` is 1-6 or 12 and collapses on small screens unless `responsive={false}`.',
 				},
 				{
 					example: 1,
@@ -43,6 +43,9 @@ export default {
 			slug: 'divider',
 			name: 'Divider',
 			blocks: [
+				{
+					md: 'A thin line that separates content. It is horizontal by default, and `label` puts text in the middle of it, such as "or" between two sign-in options. `orientation="vertical"` separates items in a row.',
+				},
 				{
 					example: 1,
 				},

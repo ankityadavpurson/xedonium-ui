@@ -924,6 +924,25 @@ describe('DataGrid', () => {
 		expect(screen.getByText(`${rows.length} rows`)).toBeInTheDocument()
 	})
 
+	it('ignores the sort while the sorted column is not in columns', () => {
+		const name = { key: 'name', header: 'Name' }
+		const bananas = { key: 'bananas', header: 'Bananas', sortable: true }
+		const minions = [
+			{ id: 1, name: 'Kevin', bananas: 9 },
+			{ id: 2, name: 'Bob', bananas: 3 },
+		]
+		const names = () => screen.getAllByRole('cell', { name: /Kevin|Bob/ }).map(cell => cell.textContent)
+		const { rerender } = render(<DataGrid columns={[name, bananas]} rows={minions} />)
+		fireEvent.click(screen.getByRole('button', { name: 'Bananas' }))
+		expect(names()).toEqual(['Bob', 'Kevin'])
+
+		rerender(<DataGrid columns={[name]} rows={minions} />)
+		expect(names()).toEqual(['Kevin', 'Bob'])
+
+		rerender(<DataGrid columns={[name, bananas]} rows={minions} />)
+		expect(names()).toEqual(['Bob', 'Kevin'])
+	})
+
 	describe('virtualized', () => {
 		const many = Array.from({ length: 10000 }, (_, i) => ({
 			id: i + 1,

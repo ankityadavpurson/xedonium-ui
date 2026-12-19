@@ -468,6 +468,8 @@ const props = {
 			['type', 'string', "'text'", 'Native input type.'],
 			['autoComplete', 'string', "'off'", 'Native autocomplete attribute.'],
 			['required', 'boolean', 'true', 'Sets aria-required.'],
+			['id', 'string', '', 'Id of the <input>, which the label points to. Generated when not set.'],
+			['className', 'string', "''", 'Classes added to the <input>.'],
 			['...inputProps', '', '', 'Passed to the <input>.'],
 		],
 	},

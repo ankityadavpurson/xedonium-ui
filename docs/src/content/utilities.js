@@ -54,6 +54,9 @@ export default {
 			name: 'useKeyboardShortcuts',
 			blocks: [
 				{
+					md: 'A hook that runs functions from keyboard shortcuts anywhere on the page. Pass an object that maps each shortcut, such as `mod+k`, to its function. Pass `false` as the second argument to pause them.',
+				},
+				{
 					example: 1,
 				},
 				{
