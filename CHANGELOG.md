@@ -8,6 +8,8 @@ messages (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Each release 
 
 ## [Unreleased]
 
+## [1.31.1] - 2026-12-19
+
 ### Fixed
 
 - `DataGrid`: no longer crashes when `columns` changes and the sorted column is gone. The rows show in their original order, and the sort applies again if the column comes back (#148).
